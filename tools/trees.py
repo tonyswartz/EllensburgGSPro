@@ -6,7 +6,8 @@
 Writes handoff/trees.csv. Heights and crowns are from November 2019, when broadleaf trees were
 dropping leaves. That is used to split evergreen from broadleaf: lidar reaches the ground through bare crowns.
 Position, height and crown are measured. kind is inferred. species_guess is a guess from shape, place and what
-is common around Ellensburg; nobody has checked it on site. Leave out rows marked GONE.
+is common around Ellensburg; nobody has checked it on site. Leave out rows whose
+species_guess starts with GONE or PART OF.
 to_play_m is the distance to the nearest tee, fairway, bunker or green, so far-off trees can be planted more simply.
 Run tools/buildings.py first: roofs are taken out using its list.
 """
@@ -33,10 +34,21 @@ PHOTO_SHIFTS = {"2019": (0.65, 0.0), "2023": (0.65, -0.45)}  # move each photo o
 
 ROAD_LINE = ((680152.0, 5210033.0), (680865.0, 5209492.0))  # wires beside Thorp Highway, as in buildings.py
 
-# Seen by eye in the 2021 and 2023 photos: position and what it is.
+# Checked by eye on the 2021 and 2023 photos: position and what it is. Every tree near holes 8 and 9 was looked at; the rest only for obvious gaps.
 SEEN = [(680374.3, 5210040.5, "GONE: removed between July 2021 and July 2023"), (680366.6, 5210043.7, "GONE: removed between July 2021 and July 2023"),
         (680409.0, 5209847.0, "GONE: removed between September 2019 and July 2021"), (680415.0, 5209839.0, "GONE: removed between September 2019 and July 2021"),
-        (680421.0, 5209843.0, "GONE: removed between September 2019 and July 2021"), (680488.0, 5210209.6, "Colorado blue spruce")]
+        (680421.0, 5209843.0, "GONE: removed between September 2019 and July 2021"), (680413.9, 5209966.7, "GONE: removed between July 2021 and July 2023"),
+        (680488.0, 5210209.6, "Colorado blue spruce"),
+        # no lidar returns near the ground, so limbs of the tree named, not trees
+        (680372.0, 5210126.7, "PART OF the tree at 680365.4, 5210130.7: no trunk of its own"),
+        (680370.0, 5210097.3, "PART OF the tree at 680364.8, 5210090.2: no trunk of its own"),
+        (680403.4, 5209981.9, "PART OF the tree at 680397.2, 5209985.6: no trunk of its own"),
+        (680398.1, 5209979.3, "PART OF the tree at 680397.2, 5209985.6: no trunk of its own")]
+
+# Position and note, for crowns whose centre is over the water.
+CHECKED = [(680334.7, 5210268.0, "crown hangs over the canal: put the trunk on the bank near 680338.0, 5210269.1"),
+           (680341.1, 5210263.9, "crown hangs over the canal: put the trunk on the bank near 680343.4, 5210262.8")]
+BROADLEAF = [(680334.7, 5210268.0), (680354.5, 5210267.1), (680363.6, 5210265.7), (680379.8, 5210263.5), (680407.4, 5209960.0)]  # dense, but round and leafy in the photos
 
 
 def blur(a, k=1):
@@ -156,8 +168,12 @@ def work(job):
         under = ground_hits[core].sum() / max(1, ground_hits[core].sum() + hits[core].sum())
         slim = height > 2.2 * crown and height > 8 and np.percentile(h[pts], 5) < 3  # branches near the ground, so not a piece of a big crown
         kind = "column" if slim else "evergreen" if under < 0.15 else "broadleaf" if under > 0.25 else "unsure"
+        if kind == "evergreen" and height >= 6 and crown > 0.8 * height:
+            kind = "unsure"  # too wide for a pine; a dense broadleaf that kept its leaves looks the same to lidar
+        leafy = any(np.hypot(ce - x, cn - y) < 1 for x, y in BROADLEAF)
+        kind = "broadleaf" if leafy else kind
         near_canal = canals.Distance(ogr.CreateGeometryFromWkt(f"POINT({p[pts][:, 0].mean()} {p[pts][:, 1].mean()})")) < 25
-        species = ("Lombardy poplar" if slim else "ponderosa pine" if kind == "evergreen" else
+        species = ("Lombardy poplar" if slim else "willow or cottonwood" if leafy else "ponderosa pine" if kind == "evergreen" else
                    "black cottonwood" if near_canal and height > 13 else "green ash" if kind == "broadleaf" else "open")
         e, nn = W + (b.mean() + 0.5) * R, N - (a.mean() + 0.5) * R
         for x, y, what in SEEN:
@@ -165,7 +181,7 @@ def work(job):
                 species, note = what, "seen in the photos"
                 break
         else:
-            note = ""
+            note = next((what for x, y, what in CHECKED if np.hypot(e - x, nn - y) < 1), "")
         if height < 6:
             species = "shrub or young tree"
         out.append({"e": round(W + (b.mean() + 0.5) * R, 1), "n": round(N - (a.mean() + 0.5) * R, 1),
