@@ -1,0 +1,14 @@
+{
+ "crs": "EPSG:26910 metres",
+ "how": "Each tee sits on its pad at the point closest to the card distance, at least 1 m inside the edge. The card doesn't say how it was measured; straight line to the green's centre is assumed. Which pad each set uses is worked out from distance, not seen on site.",
+ "tees": [
+  {"hole": 8, "set": "white", "pad": "8 rear, white and red", "e": 680362.92, "n": 5210255.83},
+  {"hole": 8, "set": "blue", "pad": "8 forward right, blue and yellow", "e": 680367.22, "n": 5210238.92},
+  {"hole": 9, "set": "white", "pad": "9 front, blue and white", "e": 680429.82, "n": 5209951.8},
+  {"hole": 9, "set": "blue", "pad": "9 front, blue and white", "e": 680426.82, "n": 5209957.8},
+  {"hole": 17, "set": "red", "pad": "8 rear, white and red", "e": 680363.92, "n": 5210254.83},
+  {"hole": 17, "set": "yellow", "pad": "8 forward right, blue and yellow", "e": 680366.22, "n": 5210241.42},
+  {"hole": 18, "set": "red", "pad": "9 back, red", "e": 680448.92, "n": 5209927.39},
+  {"hole": 18, "set": "yellow", "pad": "9 yellow", "e": 680421.68, "n": 5209979.91}
+ ]
+}

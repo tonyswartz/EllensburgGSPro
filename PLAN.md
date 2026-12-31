@@ -8,6 +8,9 @@ Quality is judged only on GSPro's own screen.
 **Reference holes: 8 and 9.** They sit side by side by the canal, and between them have a par 4, a par 3, bunkers at both
 greens, water and trees. Their greens also serve holes 17 and 18.
 
+**Target look, from Tony:** green, just not perfect. A small, privately owned local course with low play and a small crew.
+Green fairways and greens, some worn and dry spots, nothing manicured like a resort.
+
 ## Two tracks
 
 | Track | Owner | Needs | Work |
@@ -31,7 +34,7 @@ greens, water and trees. Their greens also serve holes 17 and 18.
 | `course_data/frame.json` | both | The one square everything lines up to |
 | `handoff/course.svg` | Survey | Shapes in OPCD colours, 1 mm = 1 m, north up, closed, no overlaps in one colour |
 | `handoff/greens/` | Survey | Green and bunker heights to check the Unity ground against |
-| `handoff/tees_pins.json` | Survey | Positions in the square's metres, with card distance and mismatch |
+| `course_data/tees.json`, `course_data/pins.json` | Survey | Positions in EPSG:26910 metres. `tools/shapes.py check` lists distances against the card |
 | `handoff/trees.csv` | Survey | Position, height, crown width, species and how sure we are |
 | `handoff/surroundings/` | Survey | Buildings, fences, nets, power lines, hills |
 | `captures/` | Build | GSPro screenshots, with frame rate, resolution and graphics card |

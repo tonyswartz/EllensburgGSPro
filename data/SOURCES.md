@@ -17,10 +17,20 @@ Checked 2026-12-30. Download the survey files with `python3 tools/fetch_survey.p
 - Tilt across whole greens: 1.4% (hole 6) to 3.6% (holes 2 and 4). Height range within a green: 0.30 m to 0.77 m.
 - The 2019 and 2011 surveys differ by 2 cm on the fairways (median).
 - Height at 47.0190, -120.6250: 1,589.91 ft here, 1,589.94 ft from the USGS elevation service.
-- The 2023 photo and the lidar line up to about one photo pixel (0.6 m). The 2019 and 2023 photos match each other.
+- The photos sit slightly off the lidar, so they are moved to meet it: 2023 by 0.65 m east and 0.45 m south, 2021 by 0.85 m east and 0.75 m south, 2019 by 0.65 m east. Measured in six areas. The lidar position is the master.
 - Median height inside the course outline: 1,576 ft.
 
 The green figures use OpenStreetMap's green outlines, which are rough. Re-measure with our own traces.
+
+## Holes 8 and 9
+
+- Green 8 is 298 m2 and green 9 is 215 m2. Green 8 was traced separately on the 2021 and 2023 photos, and the outlines differ by 0.4 m.
+- The fitted green and bunker heights were tested on about 12,000 survey points kept out of the fit: 68% within 1 cm, 95% within about 2 cm.
+- Bunker floors are 0.22 m to 0.41 m below the turf around them.
+- The lidar shows raised tee pads at the card distances for every tee on 8, 9, 17 and 18 except the hole 18 yellow. That one has no pad, is a guess, and is 2 yards short of the card.
+- Which tee set uses which pad is worked out from distance. Nobody has confirmed it on site.
+- Fairway 8 has a clear mown edge near the green. Further back its edge is estimated from where green turf turns dry. Fairway 9 is estimated.
+- Pins are estimates at the flattest spots.
 
 ## Not good enough, or missing
 

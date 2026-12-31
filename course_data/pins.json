@@ -1,0 +1,14 @@
+{
+ "crs": "EPSG:26910 metres, NAVD88 heights",
+ "note": "Estimates. One per quarter of the green, at the flattest spot at least 3 m from the edge. slope_pct is the steepest reading within 1 m. The club's real pins are not known.",
+ "pins": [
+  {"green": 8, "pin": "a", "e": 680460.38, "n": 5209953.62, "height": 485.273, "slope_pct": 3.4},
+  {"green": 8, "pin": "b", "e": 680472.38, "n": 5209951.12, "height": 485.494, "slope_pct": 3.0},
+  {"green": 8, "pin": "c", "e": 680465.88, "n": 5209944.62, "height": 485.695, "slope_pct": 3.5},
+  {"green": 8, "pin": "d", "e": 680472.12, "n": 5209942.38, "height": 485.763, "slope_pct": 3.2},
+  {"green": 9, "pin": "a", "e": 680373.38, "n": 5210079.12, "height": 485.572, "slope_pct": 1.3},
+  {"green": 9, "pin": "b", "e": 680377.62, "n": 5210079.12, "height": 485.562, "slope_pct": 4.3},
+  {"green": 9, "pin": "c", "e": 680373.88, "n": 5210069.62, "height": 485.337, "slope_pct": 3.0},
+  {"green": 9, "pin": "d", "e": 680379.38, "n": 5210069.62, "height": 485.268, "slope_pct": 1.3}
+ ]
+}
