@@ -1,0 +1,136 @@
+{
+ "source": "Club scorecard printed 06/2025, shown on https://www.ellensburggolfclub.com/ (read 2026-12-30)",
+ "note": "Nine greens played twice. Holes 10-18 use the same greens as 1-9 from different tees.",
+ "men": {
+  "rating": 70.7,
+  "slope": 126,
+  "par": 71,
+  "yards": 6360
+ },
+ "ladies": {
+  "rating": 72.8,
+  "slope": 122,
+  "par": 73,
+  "yards": 5606
+ },
+ "not_published": [
+  "green speed",
+  "green firmness",
+  "rating per nine"
+ ],
+ "local_rules": [
+  "A ball that hits a power line is replayed with no penalty",
+  "Out of bounds is white stakes marked OB, or boundary fences",
+  "Lateral hazards are white stakes with red tops"
+ ],
+ "holes": [
+  {
+   "hole": 1,
+   "green": 1,
+   "men": {"tee": "white", "yards": 350, "par": 4, "handicap": 7},
+   "ladies": {"tee": "blue", "yards": 346, "par": 4, "handicap": 9}
+  },
+  {
+   "hole": 2,
+   "green": 2,
+   "men": {"tee": "white", "yards": 351, "par": 4, "handicap": 11},
+   "ladies": {"tee": "blue", "yards": 327, "par": 4, "handicap": 5}
+  },
+  {
+   "hole": 3,
+   "green": 3,
+   "men": {"tee": "white", "yards": 436, "par": 4, "handicap": 1},
+   "ladies": {"tee": "blue", "yards": 386, "par": 4, "handicap": 1}
+  },
+  {
+   "hole": 4,
+   "green": 4,
+   "men": {"tee": "white", "yards": 293, "par": 4, "handicap": 15},
+   "ladies": {"tee": "blue", "yards": 272, "par": 4, "handicap": 11}
+  },
+  {
+   "hole": 5,
+   "green": 5,
+   "men": {"tee": "white", "yards": 188, "par": 3, "handicap": 9},
+   "ladies": {"tee": "blue", "yards": 119, "par": 3, "handicap": 15}
+  },
+  {
+   "hole": 6,
+   "green": 6,
+   "men": {"tee": "white", "yards": 459, "par": 4, "handicap": 3},
+   "ladies": {"tee": "blue", "yards": 421, "par": 5, "handicap": 7}
+  },
+  {
+   "hole": 7,
+   "green": 7,
+   "men": {"tee": "white", "yards": 486, "par": 5, "handicap": 5},
+   "ladies": {"tee": "blue", "yards": 410, "par": 5, "handicap": 3}
+  },
+  {
+   "hole": 8,
+   "green": 8,
+   "men": {"tee": "white", "yards": 355, "par": 4, "handicap": 13},
+   "ladies": {"tee": "blue", "yards": 336, "par": 4, "handicap": 13}
+  },
+  {
+   "hole": 9,
+   "green": 9,
+   "men": {"tee": "white", "yards": 146, "par": 3, "handicap": 17},
+   "ladies": {"tee": "blue", "yards": 138, "par": 3, "handicap": 17}
+  },
+  {
+   "hole": 10,
+   "green": 1,
+   "men": {"tee": "red", "yards": 342, "par": 4, "handicap": 12},
+   "ladies": {"tee": "yellow", "yards": 342, "par": 4, "handicap": 10}
+  },
+  {
+   "hole": 11,
+   "green": 2,
+   "men": {"tee": "red", "yards": 432, "par": 4, "handicap": 2},
+   "ladies": {"tee": "yellow", "yards": 335, "par": 4, "handicap": 6}
+  },
+  {
+   "hole": 12,
+   "green": 3,
+   "men": {"tee": "red", "yards": 516, "par": 5, "handicap": 10},
+   "ladies": {"tee": "yellow", "yards": 421, "par": 5, "handicap": 2}
+  },
+  {
+   "hole": 13,
+   "green": 4,
+   "men": {"tee": "red", "yards": 336, "par": 4, "handicap": 8},
+   "ladies": {"tee": "yellow", "yards": 307, "par": 4, "handicap": 12}
+  },
+  {
+   "hole": 14,
+   "green": 5,
+   "men": {"tee": "red", "yards": 183, "par": 3, "handicap": 18},
+   "ladies": {"tee": "yellow", "yards": 169, "par": 3, "handicap": 16}
+  },
+  {
+   "hole": 15,
+   "green": 6,
+   "men": {"tee": "red", "yards": 545, "par": 5, "handicap": 4},
+   "ladies": {"tee": "yellow", "yards": 432, "par": 5, "handicap": 8}
+  },
+  {
+   "hole": 16,
+   "green": 7,
+   "men": {"tee": "red", "yards": 410, "par": 4, "handicap": 6},
+   "ladies": {"tee": "yellow", "yards": 390, "par": 5, "handicap": 4}
+  },
+  {
+   "hole": 17,
+   "green": 8,
+   "men": {"tee": "red", "yards": 353, "par": 4, "handicap": 14},
+   "ladies": {"tee": "yellow", "yards": 339, "par": 4, "handicap": 14}
+  },
+  {
+   "hole": 18,
+   "green": 9,
+   "men": {"tee": "red", "yards": 179, "par": 3, "handicap": 16},
+   "ladies": {"tee": "yellow", "yards": 116, "par": 3, "handicap": 18}
+  }
+ ]
+}

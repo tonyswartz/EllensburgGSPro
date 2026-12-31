@@ -1,0 +1,44 @@
+# Plan
+
+Fidelity to the real course first, then looks. Two holes are finished and approved in GSPro before the rest are built.
+Quality is judged only on GSPro's own screen.
+
+**The course in GSPro:** 18 holes on nine greens. Holes 1-9 use the white and blue tees, holes 10-18 the red and yellow.
+
+**Reference holes: 8 and 9.** They sit side by side by the canal, and between them have a par 4, a par 3, bunkers at both
+greens, water and trees. Their greens also serve holes 17 and 18.
+
+## Two tracks
+
+| Track | Owner | Needs | Work |
+|---|---|---|---|
+| Survey | Tony's Opus | Mac | Traces, terrain checks, tees and pins, trees, surroundings, GreenKeeper sheet |
+| Build | Jacob's Opus | Windows PC with GSPro, OPCD account | OPCD tools, Blender, Unity, Arborist, GreenKeeper, GSPro pictures and frame rate |
+
+## Order
+
+1. Survey: course shapes for holes 8 and 9 as an OPCD SVG. Build: accounts, versions, and the terrain package for the square in `course_data/frame.json`.
+2. Build: a rough 8 and 9 running in GSPro. This proves the tools before anyone polishes.
+3. Survey: greens, bunkers, tees, trees and surroundings for 8 and 9, each with a measured check.
+4. Build: finished 8 and 9. Both: compare GSPro pictures with real photos and fix. Tony hits the test shots.
+5. The other seven greens and all 18 tees, the same way.
+6. Beta: GKD file, zip, cover picture, credits, tester note. Tony does every sign-in, licence and upload.
+
+## Files that pass between the tracks
+
+| File | Made by | What it is |
+|---|---|---|
+| `course_data/frame.json` | both | The one square everything lines up to |
+| `handoff/course.svg` | Survey | Shapes in OPCD colours, 1 mm = 1 m, north up, closed, no overlaps in one colour |
+| `handoff/greens/` | Survey | Green and bunker heights to check the Unity ground against |
+| `handoff/tees_pins.json` | Survey | Positions in the square's metres, with card distance and mismatch |
+| `handoff/trees.csv` | Survey | Position, height, crown width, species and how sure we are |
+| `handoff/surroundings/` | Survey | Buildings, fences, nets, power lines, hills |
+| `captures/` | Build | GSPro screenshots, with frame rate, resolution and graphics card |
+
+## Rules
+
+- Say what is measured, what is a guess and what is untested.
+- This repo is public. Never commit OPCD, Arborist, Unity Store or GSPro files, club artwork, or website and Street View photos.
+- Ask before installing software, adding a GSPro folder or controlling a PC's screen. Leave GSPro alone while someone is playing.
+- Keep the last good version, and add each lesson to `LESSONS.md`.

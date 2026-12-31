@@ -2,9 +2,13 @@
 
 Building [Ellensburg Golf Club](https://www.ellensburggolf.com/) as a playable course in [GSPro](https://gsprogolf.com/) golf simulator.
 
-**Course:** 9 holes · Par 35 · ~3,075 yds (blue) · Ellensburg, WA
-**Location:** 3231 Thorp Hwy S, Ellensburg, WA 98926 · 47.0193°N, 120.6294°W · ~1,510–1,545 ft
+**Course:** 9 greens played as 18 from different tees · Par 71 · 6,360 yds (men's white and red)
+**Location:** 3231 Thorp Hwy S, Ellensburg, WA 98926 · 47.0193°N, 120.6294°W · about 1,575 ft (lidar)
 A semi-arid Central Washington course along the Yakima River, Ponderosa pines, and persistent Kittitas Valley wind.
+
+> **Read this first (2026-12-30).** [`PLAN.md`](PLAN.md) and [`data/SOURCES.md`](data/SOURCES.md) replace the plan and data status further down.
+> `course_data/scorecard.json` is the club's own card. The yardages, ratings, hole positions and "confirmed" labels in
+> `course_data/holes.md` and `course_data/greenkeeper_v4.json` are wrong or guessed, so don't build from them.
 
 ---
 
