@@ -33,8 +33,42 @@ NEWER = [("white barn", [[680243, 5209897], [680255, 5209887], [680236, 5209865]
          ("white shed north of the canal, in the lidar at about 2.2 m but under the size limit", [[680301, 5210417], [680306, 5210421], [680321, 5210404], [680316, 5210401]])]
 
 
+# Read off the lidar roof and the 2023 photo by hand, because the clubhouse is dug in on its road side and the automatic outline missed half of it.
+BY_HAND = [("clubhouse, flat roof", [[680220.0, 5210032.6], [680233.1, 5210048.4], [680235.9, 5210045.6], [680232.0, 5210040.0], [680242.0, 5210030.6], [680240.5, 5210027.5], [680257.0, 5210013.9], [680250.4, 5210006.8], [680239.5, 5210014.0], [680221.9, 5210028.6]], 493.0, 490.1),
+           ("clubhouse, north wing", [[680233.1, 5210048.4], [680235.5, 5210051.1], [680246.4, 5210043.3], [680244.0, 5210040.5], [680235.9, 5210045.6]], 492.7, 489.8)]
+
+# Single power poles: position and height above the ground. Crossarms sit at the top.
+POLES = [[680222.9, 5209979.4, 13.8], [680233.1, 5209993.0, 11.0], [680406.8, 5209823.9, 14.7], [680535.4, 5209728.4, 14.1], [680263.2, 5210368.5, 10.1], [680293.3, 5210154.0, 10.2], [680356.1, 5210215.5, 10.3],
+         [680564.8, 5209948.7, 10.4], [680566.8, 5209833.2, 10.1], [680776.0, 5209708.7, 10.1], [680282.6, 5210402.9, 9.9], [680408.9, 5209764.8, 14.3]]
+
+# Traced by eye from the 2023 photo. No height was measured; about 1.2 m is usual for a rail fence.
+FENCES = [("white rail fence across the highway from hole 1", [[680230.5, 5209979.5], [680290.0, 5209933.2], [680275.0, 5209919.0]])]
+
+# Old golf carts Tony asked for. The clubhouse ones stand where carts are parked in every photo from 2017 to 2023. The hole 7 spot is a guess.
+CARTS = [("rusty cart in the clubhouse lot, across from the hole 1 tees", 680255.0, 5210043.5), ("second rusty cart, by the teal building", 680271.5, 5210028.0),
+         ("broken-down cart at the bottom of the hill on hole 7, by the big tree and off the fairway", 680538.0, 5210226.0)]
+
+
 def near(a, k):
     return sum(np.roll(np.roll(a, i, 0), j, 1) for i in range(-k, k + 1) for j in range(-k, k + 1))
+
+
+def outline(mask, spread, one, n1, mean):
+    """Corners of the roof: grow the found area to the eaves, then trace it."""
+    roof = mask.copy()
+    for _ in range(3):
+        level = near(np.where(roof, mean, 0), 1) / np.maximum(near(roof * 1, 1), 1)
+        roof |= (near(roof * 1, 1) > 0) & (n1 > 0) & (abs(mean - level) < 0.7) & (one > 0.7)
+    roof = near(roof * 1, 1) >= 5
+    grid = gdal.GetDriverByName("MEM").Create("", roof.shape[1], roof.shape[0], 1, gdal.GDT_Byte)
+    grid.SetGeoTransform((W, R, 0, N, 0, -R))
+    grid.GetRasterBand(1).WriteArray(roof.astype("uint8"))
+    src = (ogr.GetDriverByName("MEM") or ogr.GetDriverByName("Memory")).CreateDataSource("s")
+    layer = src.CreateLayer("s")
+    layer.CreateField(ogr.FieldDefn("v", ogr.OFTInteger))
+    gdal.Polygonize(grid.GetRasterBand(1), grid.GetRasterBand(1), layer, 0)
+    best = max((f.GetGeometryRef().Clone() for f in layer), key=lambda s: s.GetArea())
+    return [[round(x, 1), round(y, 1)] for x, y in (q[:2] for q in best.SimplifyPreserveTopology(1.0).GetGeometryRef(0).GetPoints()[:-1])]
 
 
 def main():
@@ -109,7 +143,9 @@ def main():
         photo = img[:3, q[:, 0].astype(int), q[:, 1].astype(int)]
         found.append({"id": len(found) + 1, "corners": np.round(corners, 1).tolist(), "size_m": np.round(sorted(hi - lo, reverse=True), 1).tolist(),
                       "eave_m": round(float(np.percentile(roof, 10)), 1), "ridge_m": round(float(np.percentile(roof, 98)), 1),
-                      "fills_rectangle": round(float(fill), 2), "roof_rgb_2023": np.median(photo, 1).astype(int).tolist()})
+                      "fills_rectangle": round(float(fill), 2), "outline": outline(mask, spread, one, n1, hz / np.maximum(n1, 1)), "roof_rgb_2023": np.median(photo, 1).astype(int).tolist()})
+    found = [x for x in found if not ogr.CreateGeometryFromWkt("POLYGON((" + ",".join(f"{c} {d}" for c, d in BY_HAND[0][1] + BY_HAND[0][1][:1]) + "))").Contains(ogr.CreateGeometryFromWkt(f"POINT({np.mean([c[0] for c in x['corners']])} {np.mean([c[1] for c in x['corners']])})"))]
+    model = gdal.Warp("", os.path.join(survey, "usgs_1m_ground.tif"), format="MEM", dstSRS="EPSG:26910", outputBounds=(W, S, E, N), xRes=1, yRes=1, resampleAlg="bilinear").ReadAsArray()
     a, b = np.array(ROAD_LINE)
     u = (b - a) / np.hypot(*(b - a))
     along, side = (p[:, :2] - a) @ u, (p[:, 1] - a[1]) * u[0] - (p[:, 0] - a[0]) * u[1]
@@ -134,8 +170,11 @@ def main():
             bridges.append({"name": q["properties"]["name"], "deck_navd88_m": round(float(np.median(deck)), 2) if len(deck) > 30 else None, "points": len(deck)})
     print("bridges", bridges)
     doc = {"crs": "EPSG:26910 metres. Heights are above the ground beside each item.",
-           "note": "Measured from the November 2019 lidar and the July 2023 photo. Rectangles simplify L-shaped buildings. Poles, fences and nets are not in here.",
-           "power_line": {"what": "Wires beside Thorp Highway, next to hole 1. Points are [east, north, height].", "points": wire}, "bridges": bridges, "buildings": found,
+           "note": "Measured from the November 2019 lidar and the July 2023 photo. corners is the smallest rectangle, which simplifies L-shapes; outline follows the roof. poles are [east, north, height]. The one fence is traced by eye. Nets are not in here.",
+           "power_line": {"what": "Wires beside Thorp Highway, next to hole 1. Points are [east, north, height].", "points": wire}, "poles": POLES, "bridges": bridges, "buildings": found,
+           "buildings_by_hand": [{"what": n, "corners": c, "roof_navd88_m": top, "ground_on_the_course_side_navd88_m": low} for n, c, top, low in BY_HAND],
+           "fences": [{"what": n, "line": c} for n, c in FENCES],
+           "old_golf_carts": [{"what": n, "e": x, "n": y, "ground_navd88_m": round(float(model[int(N - y), int(x - W)]), 2)} for n, x, y in CARTS],
            "built_after_2019": [{"what": n, "corners": c, "height": "unknown unless the name says"} for n, c in NEWER]}
     text = re.sub(r"\[\s+([-\d.,\s]+?)\s+\]", lambda m: "[" + re.sub(r"\s+", " ", m.group(1)) + "]", json.dumps(doc, indent=1))
     with open(os.path.join(ROOT, "handoff", "surroundings.json"), "w") as f:

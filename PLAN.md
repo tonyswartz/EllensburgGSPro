@@ -24,7 +24,7 @@ Green fairways and greens, some worn and dry spots, nothing manicured like a res
 2. Build: a rough 8 and 9 running in GSPro. This proves the tools before anyone polishes.
 3. Survey: greens, bunkers, tees, trees and surroundings for 8 and 9, each with a measured check.
 4. Build: finished 8 and 9. Both: compare GSPro pictures with real photos and fix. Tony hits the test shots.
-5. The other seven holes. Survey: measured ahead on 2026-12-30, so the files are ready. Build: starts when 8 and 9 look right in GSPro.
+5. The other seven holes. Survey: measured ahead on 2026-12-30, so the files are ready. Build: open. Tony played 8 and 9 on Bay 2 on 2026-12-31 and said to build everything, with trees and houses.
 6. Beta: GKD file, zip, cover picture, credits, tester note. Tony does every sign-in, licence and upload.
 
 ## Files that pass between the tracks
@@ -33,12 +33,13 @@ Green fairways and greens, some worn and dry spots, nothing manicured like a res
 |---|---|---|
 | `course_data/frame.json` | both | The one square everything lines up to |
 | `handoff/holes_8_9.svg` | Survey | **Use this for the pilot.** Holes 8 and 9 and the canal in the full 1,400 m frame. V4 colours, 1 mm = 1 m, north up, solid shapes, Bunker and Lake on top |
-| `handoff/course.svg` | Survey | The same for the whole course. For reference until 8 and 9 are approved |
+| `handoff/course.svg` | Survey | The same for the whole course. **Use this now** |
 | `handoff/greens/` | Survey | Green and bunker heights to check the Unity ground against |
 | `course_data/tees.json`, `course_data/pins.json` | Survey | Positions in EPSG:26910 metres. `tools/shapes.py check` lists distances against the card |
 | `handoff/trees.csv` | Survey | Position, height, crown width, species and how sure we are |
 | `handoff/surroundings.json` | Survey | Buildings, bridge decks, power line |
 | `handoff/ground_8_9.zip` | Survey | One seamless 0.25 m ground grid for holes 8 and 9. Use it in place of the 1 m terrain there, so bunkers keep their depth |
+| `handoff/ground_course.zip` | Survey | The same grid for all nine holes. Inside the 8 and 9 patch it is identical, apart from that patch's outer 6 m, where the old one fades out |
 | `handoff/terrain_1400m.zip` | Survey | Ground mesh, Unity heightmap and aerial picture of the agreed square |
 | `shapes/*.geojson` | Survey | The master shapes, with a source and confidence for each |
 | `captures/` | Build | GSPro screenshots, with frame rate, resolution and graphics card |
