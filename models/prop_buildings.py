@@ -1,7 +1,8 @@
 """Roof geometry from handoff and lidar. Fenestration and finishes are illustrative."""
-from math import atan2, hypot, atan
+from math import atan2, hypot, atan, pi
 from mathutils import Matrix, Vector
 from prop_mesh import Mesh, HOUSE
+from prop_carts import cart
 
 # Horizontal midpoint of roof extents, vertical datum at low exposed foundation.
 CLUB = (680239.07, 5210028.95, 488.10)
@@ -33,7 +34,25 @@ def window(m, x, bottom, width, height, door=False):
         box((x+side*(width/2+.022),.16,z),(.05,.045,height+.07),"trim")
 
 
-def clubhouse(data, low):
+def entry(m, x, floor, width=2.74):
+    """Shallow metal canopy on timber brackets and a pair of wall lights."""
+    box = m.box
+    box((x,.55,floor+2.34),(width,1.19,.14),"frame")
+    box((x,.57,floor+2.44),(width+.08,1.22,.07),"metal")
+    if m.low:
+        return
+    for s in (-1,1):
+        u = x+s*(width/2-.17)
+        box((u,.11,floor+1.19),(.122,.22,2.33),"wood")
+        m.beam((u,.15,floor+1.94),(u,.82,floor+2.29),.087,"wood")
+        v = x+s*.814
+        box((v,.195,floor+1.77),(.139,.16,.312),"lamp")
+        for z in (1.60,1.94):
+            box((v,.195,floor+z),(.178,.19,.05),"black")
+    box((x,1.15,floor+2.32),(width+.06,.08,.086),"trim")
+
+
+def main_building(data, low):
     m = Mesh(low,HOUSE)
     box = m.box
     for wing,part in enumerate(data['buildings_by_hand']):
@@ -52,13 +71,18 @@ def clubhouse(data, low):
             box((0,.10,roof-.185),(w+.20,.26,.205),"frame")
             box((0,.112,roof-.052-.003*i),(w+.23,.29,.092),"trim")
             box((0,.034,ground+.196),(w,.084,.54),"brick")
+            # A continuous fascia with projecting gutter and a contrasting drip edge.
+            box((0,.17,roof-.277),(w,.19,.097),"wood")
             if not low:
+                box((0,.269,roof-.174),(w,.125,.112),"frame")
+                box((0,.32,roof-.111),(w,.054,.027),"sill")
                 box((0,.055,ground+.481),(w,.121,.057),"sill")
                 for s in (-1,1):
                     box((s*(w/2-.09),.064,ground+1.32),(.146,.155,2.65),"trim")
                 if w>9:
                     x = w/2-.37
                     box((x,.146,(roof-.2)/2),(.086,.088,roof-.2),"frame")
+                    m.beam((x,.238,roof-.18),(x,.146,roof-.40),.093,"frame")
                     for z in (ground+.56,ground+2.22):
                         box((x,.145,z),(.103,.109,.042),"sill")
             if wing:
@@ -66,6 +90,7 @@ def clubhouse(data, low):
                     for j in range(5):
                         window(m,(j-2)*2.38,ground+.77,1.7,1.33)
                 if i == 3:
+                    entry(m,-1.9,ground)
                     window(m,-1.9,ground+.01,1.01,2.21,True)
                     window(m,1.02,ground+.78,2.19,1.37)
                 if i == 2:
@@ -78,13 +103,32 @@ def clubhouse(data, low):
                     door = (i,j) in ((3,3),(5,1))
                     window(m,x,ground+(.055 if door else .705),
                            1.14 if door else (w-1.01)/count-.41,2.16 if door else 1.51,door)
-                    if not low and door:
-                        for s in (-1,1):
-                            box((x+s*.964,.18,ground+1.95),(.18,.19,.321),"lamp")
-                            box((x+s*.964,.18,ground+2.12),(.225,.236,.091),"black")
-                        box((x,.488,ground+2.389),(2.74,1.04,.144),"frame")
-                        box((x,.489,ground+2.48),(2.79,1.09,.054),"trim")
-            # Concrete walk along the long course wall. Footings disappear in the bank.
+                    if door:
+                        entry(m,x,ground+.05)
+                    elif not low and i in (3,5) and j%3 == 0:
+                        # Shaded cedar infill panels under selected windows.
+                        for k in range(3):
+                            box((x,.092,ground+.12+.142*k),
+                                ((w-1.01)/count-.37,.071,.121),"wood")
+                    if not low and j and i in (3,5):
+                        u = x-(w-1.01)/count/2
+                        box((u,.11,ground+1.29),(.105,.203,2.58),"frame")
+                        box((u,.226,ground+1.29),(.067,.047,2.58),"wood")
+            if i == 4:
+                box((0,.05,ground+1.56),(w-.48,.109,1.94),"wood")
+                if not low:
+                    for k in range(-6,7):
+                        box((k*.205,.124,ground+1.56),(.047,.051,1.946),"sill")
+            if not low and (i==3 or i==5):
+                for x in (-w*.31, w*.32):
+                    # A low striped awning over paired windows.
+                    if i==3 and x>0 or i==5 and x<0:
+                        continue
+                    box((x,.385,ground+2.38),(4.75,.79,.107),"frame")
+                    box((x,.762,ground+2.291),(4.75,.07,.117),"frame")
+                    for k in range(-8,9):
+                        box((x+k*.275,.808,ground+2.297),(.089,.031,.106),"trim")
+            # Concrete walk along the long course wall.
             if i == 5:
                 box((0,1.11,ground-.132),(w,2.25,.467),"slab")
                 for x in (-2.8,3.3,8.17):
@@ -115,20 +159,90 @@ def clubhouse(data, low):
     return m
 
 
+# Teal's local +X faces the white tee. +Y runs along the ridge toward the NW.
+TEAL_FRAME = Matrix.Rotation(atan2(.7766,.63),4,'Z')
+BAY_BACK, BAY_FRONT, BAY_END = 1.20, 5.52, 6.42
+SLAB, UPPER = .085, 2.40
+PARKED = ((3.91,-4.93,.024), (3.73,-3.18,-.061), (3.98,.48,.073), (3.80,4.04,-.04))
+
+
+def parked_cart(m, pose, n):
+    """Reuse the cart LOD1 mesh with the building palette to keep a single material."""
+    x,y,angle = pose
+    transform = TEAL_FRAME @ Matrix.Translation((x,y,SLAB)) @ Matrix.Rotation(pi/2+angle,4,'Z')
+    body = ("frame","trim","sill","frame")[n]
+    if m.low:
+        # At a distance retain only the silhouette, cowl, bench and canopy.
+        m.transform = transform
+        m.box((0,0,.32),(1.12,2.16,.19),"black")
+        m.box((0,-.76,.59),(1.12,.66,.42),body)
+        m.box((0,.54,.58),(1.12,.86,.48),body)
+        m.box((0,.63,1.03),(1.10,.12,.31),"sill")
+        for side in (-1,1):
+            for u in (-.79,.79):
+                m.beam((side*.384,u,.226),(side*.576,u,.226),.452,"black",8)
+            m.beam((side*.518,-.649,.78),(side*.518,-.502,1.76),.041,"black")
+            m.beam((side*.518,.68,.71),(side*.518,.76,1.76),.041,"black")
+        m.box((0,.063,1.795),(1.23,1.89,.09),"trim")
+        return
+    source = cart(n%2,True)
+    offset = len(m.vertices)
+    m.vertices.extend(transform @ v for v in source.vertices)
+    m.faces.extend(tuple(offset+i for i in f) for f in source.faces)
+    colors = dict(body=body, top="trim", seat="sill", steel="vent", black="black",
+                  rubber="black", shadow="black", rim="slab", lamp="lamp", red="brick",
+                  amber="wood", pipe="black", trim="metal", mat="vent", rust="brick", pad="wood")
+    for u,v in zip(source.uv[::2],source.uv[1::2]):
+        tile = source.palette[int(v*4)*4+int(u*4)]
+        row,col = divmod(m.palette.index(colors[tile]),4)
+        m.uv.extend(((col+(u*4)%1)/4, (row+(v*4)%1)/4))
+
+
+def cart_bays(m):
+    m.transform = TEAL_FRAME
+    box = m.box
+    back,front,end = BAY_BACK,BAY_FRONT,BAY_END
+    # Retaining wall and side walls terminate behind the open faces.
+    box(((back-front)/2,0,UPPER/2),(front+back,end*2,UPPER),"slab")
+    box((back+.035,0,1.14),(.09,2*end-.08,2.28),"black")
+    box(((front+back)/2,0,SLAB/2),(front-back,2*end,SLAB),"slab")
+    box(((front+back)/2,0,UPPER-.09),(front-back,2*end,.18),"shade")
+    for s in (-1,1):
+        box(((front+back)/2,s*(end-.099),1.14),(front-back,.198,2.28),"brick")
+    box((front,0,2.242),(.369,2*end,.237),"frame")
+    for y in (-6.18,-2.06,2.06,6.18):
+        box((front-.118,y,1.13),(.259,.253,2.216),"wood")
+        box((front-.107,y,.33),(.41,.423,.66),"brick")
+        box((front-.107,y,.672),(.457,.472,.071),"sill")
+        if not m.low:
+            box((front-.09,y,2.059),(.348,.399,.149),"wood")
+            box((front+.055,y,1.58),(.103,.134,.276),"lamp")
+            box((front+.055,y,1.747),(.156,.185,.068),"black")
+            for s in (-1,1):
+                if abs(y+s*.67)<end:
+                    m.beam((front-.121,y,1.72),(front-.121,y+s*.67,2.16),.119,"wood")
+    if not m.low:
+        for y in (-4.12,0,4.12):
+            box((3.31,y,2.19),(1.22,.177,.069),"trim")
+            box((back+.12,y,1.43),(.09,1.04,.56),"vent")
+    for n,pose in enumerate(PARKED):
+        parked_cart(m,pose,n)
+
+
 def teal(low):
     m = Mesh(low,HOUSE)
     box = m.box
     # Normal of the NW-SE ridge in UTM. Half run 6.05 m, pitch 1:3.
-    local = Matrix.Rotation(atan2(.7766,.63),4,'Z')
+    local = TEAL_FRAME
     m.transform = local
     peak = 494.625-TEAL[2]
     half = 6.05
     depth = 13.9
-    wall = 5.52
-    end = 6.42
+    wall, end = BAY_FRONT, BAY_END
     h = peak-wall/3-.145
-    box((0,0,.34),(2*wall,2*end,.68),"slab")
-    box((0,0,(h+.68)/2),(2*wall,2*end,h-.68),"wall")
+    cart_bays(m)
+    m.transform = local
+    box((0,0,(h+UPPER)/2),(2*wall,2*end,h-UPPER),"wall")
     # Roof infill, extruded toward -Y.
     m.loft([[(-wall,y,h),(wall,y,h),(0,y,peak-.145)] for y in (end,-end)],"wall")
     angle = atan(1/3)
@@ -148,30 +262,40 @@ def teal(low):
     for i,(a,b) in enumerate(zip(corners,corners[1:]+corners[:1])):
         side,w = frame(a,b)
         m.transform = local @ side
+        box((0,.092,UPPER),(w+.05,.21,.138),"wood")
+        box((0,.081,h-.093),(w+.07,.188,.161),"frame")
         for s in (-1,1):
-            box((s*(w/2-.068),.034,h/2),(.168,.117,h),"trim")
+            box((s*(w/2-.087),.061,(h+UPPER)/2),(.148,.129,h-UPPER),"trim")
         if i in (1,3):
             box((0,.063,h+.439),(1.059,.13,.694),"vent")
-            box((0,.057,h-.086),(w,.141,.138),"trim")
-            for x in (-3.74,0,3.74):
-                window(m,x,2.96,1.644,1.049)
+            for x in (-3.54,0,3.54):
+                window(m,x,3.011,2.22,1.311)
+            if not low:
+                for s in (-1,1):
+                    m.beam((0,.133,h+1.642),(s*3.35,.133,h),.116,"wood")
+                box((0,.138,h+.803),(.117,.15,1.60),"wood")
             continue
         if i == 0:
-            for x in (-4.34,-1.56,1.56,4.34):
-                window(m,x,3.049,1.941,1.135)
+            # Southwest patio at about 490.1 m. Shallow landing and glazed entry.
+            box((0,.705,UPPER-.169),(3.53,1.49,.329),"slab")
+            window(m,0,UPPER+.018,1.183,2.078,True)
+            entry(m,0,UPPER-.073)
+            for x in (-4.96,-2.68,2.68,4.96):
+                window(m,x,3.05,1.826,1.29)
             continue
-        # The lower, cart-lot side faces the 1st tee.
-        for x in (-3.97,0,3.97):
-            box((x,.056,1.698),(3.67,.15,3.396),"frame")
-            box((x,.138,1.596),(3.31,.076,3.149),"door")
-            for j in range(-1,2):
-                box((x+j*.95,.191,2.603),(.84,.053,.396),"glass")
+        # Three wide banks of windows above the open cart bays.
+        box((0,.174,2.495),(w+.144,.44,.078),"trim")
+        for x in (-4.12,0,4.12):
+            for s in (-1,1):
+                window(m,x+s*.925,2.914,1.705,1.466)
+            box((x,.096,2.688),(3.638,.15,.24),"wood")
             if not low:
-                for j in range(1,6):
-                    box((x,.186,j*.53-.016),(3.318,.035,.033),"shade")
-                box((x,.248,.865),(.362,.08,.049),"black")
-                box((x,.272,3.794),(.396,.29,.17),"lamp")
-                box((x,.274,3.915),(.454,.342,.094),"frame")
+                for k in range(-5,6):
+                    box((x+k*.306,.185,2.688),(.038,.054,.241),"sill")
+        for y in (-6.18,-2.06,2.06,6.18):
+            box((y,.14,3.626),(.145,.255,2.212),"frame")
+            if not low:
+                m.beam((y,.156,4.231),(y,.52,4.604),.097,"wood")
         for s in (-1,1):
-            box((s*6.011,.173,h/2),(.12,.122,h),"seam")
+            box((s*6.315,.192,h/2),(.103,.104,h),"seam")
     return m

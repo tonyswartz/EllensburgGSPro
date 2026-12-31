@@ -1,4 +1,4 @@
-"""Run with blender -b --factory-startup --python-exit-code 1 -P models/course_props.py -- build|check [render_dir]."""
+"""Run with blender -b --factory-startup --python-exit-code 1 -P models/course_props.py -- build|build-buildings|check [render_dir]."""
 from pathlib import Path
 import json
 import csv
@@ -13,7 +13,8 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT))
 from prop_mesh import atlas
 from prop_carts import cart
-from prop_buildings import clubhouse, teal, CLUB, TEAL
+from prop_buildings import (main_building, teal, CLUB, TEAL, TEAL_FRAME,
+                            BAY_BACK, BAY_FRONT, BAY_END, SLAB, PARKED)
 
 SURVEY = json.loads((ROOT.parent/"handoff"/"surroundings.json").read_text())
 ASSETS = ("Fir", "Clay", "Flats", "Clubhouse", "Teal")
@@ -28,7 +29,7 @@ def build(index, low, path, texture):
     if index < 3:
         mesh = cart(index,low)
     elif index == 3:
-        mesh = clubhouse(SURVEY,low)
+        mesh = main_building(SURVEY,low)
     else:
         mesh = teal(low)
     obj = mesh.object(path.stem,texture)
@@ -65,6 +66,23 @@ def check(index, low, path, texture):
             for e,n in part["corners"]:
                 target = Vector((CLUB[0]-e, CLUB[1]-n, part["roof_navd88_m"]-CLUB[2]))
                 assert min((v.co-target).length for v in data.vertices) < .001
+    if index == 4:
+        # Cast from the tee side after reimport. A solid face at the old garage
+        # door line, a missing cart or a floor above the tires fails this check.
+        def hit(x, y, z, direction):
+            to_mesh = Matrix.Diagonal((-1,-1,1,1)) @ TEAL_FRAME
+            origin = to_mesh @ Vector((x,y,z))
+            ray = to_mesh.to_3x3() @ Vector(direction)
+            ok, point, _, _ = obj.ray_cast(origin,ray)
+            assert ok
+            return to_mesh.inverted() @ point
+        for x,y,_ in PARKED:
+            nose = hit(7,y,SLAB+.59,(-1,0,0))
+            assert x+.78 < nose.x < min(BAY_FRONT,x+1.20), nose
+        for y in (-4.10,-1.19,2.96):
+            assert hit(7,y,.55,(-1,0,0)).x < BAY_BACK+.20
+            assert abs(hit(5.27,y,1,(0,0,-1)).z-SLAB) < .001
+        assert abs(hit(0,0,8,(0,0,-1)).z+TEAL[2]-494.664)<.001
     mat, = data.materials
     img, = [node.image for node in mat.node_tree.nodes if node.type == 'TEX_IMAGE']
     assert Path(bpy.path.abspath(img.filepath)).resolve() == texture
@@ -76,7 +94,9 @@ def check(index, low, path, texture):
     size = [max(p[i] for p in bounds)-min(p[i] for p in bounds) for i in range(3)]
     print(path.stem,tri,"triangles",*[round(v,4) for v in size],"center",center,flush=True)
     assert abs(min(v.z for v in bounds))<.001 and abs(center.x)<.07 and abs(center.y)<.02
-    expected = (1.23,2.36,1.85) if index<3 else ((38.70,44.85,5.37) if index==3 else (18.47,18.2,6.86))
+    # The main building's metal gutters project beyond the low-detail fascia.
+    main_bounds = (38.70,44.85,5.37) if low else (38.735,44.872,5.37)
+    expected = (1.23,2.36,1.85) if index<3 else (main_bounds if index==3 else (18.47,18.2,6.86))
     assert all(abs(d-t)<(.10 if index<3 else .015) for d,t in zip(size,expected))
     if index<3:
         assert tri<2000 if low else 5000<=tri<=8000
@@ -139,9 +159,23 @@ def placement(mode):
         path.write_text(rows.getvalue())
     assert path.read_text() == rows.getvalue()
 
+    # Footprint for trimming the interpolated bank out of the parking bays.
+    outline = io.StringIO()
+    writer = csv.writer(outline,lineterminator="\n")
+    writer.writerow(["easting_m","northing_m","x_from_west_m","z_from_south_m","terrain_navd88_m","terrain_unity_y"])
+    for x,y in ((BAY_BACK,-BAY_END),(BAY_FRONT,-BAY_END),(BAY_FRONT,BAY_END),(BAY_BACK,BAY_END)):
+        delta = TEAL_FRAME @ Vector((x,y,0))
+        e,n = TEAL[0]+delta.x, TEAL[1]+delta.y
+        writer.writerow([round(e,3),round(n,3),round(e-679878.31,3),round(n-5209551.51,3),
+                         TEAL[2],round(TEAL[2]-457.663157545,6)])
+    path = ROOT/"teal_bays.csv"
+    if mode in ("build","build-buildings"):
+        path.write_text(outline.getvalue())
+    assert path.read_text() == outline.getvalue()
+
 
 def main(mode, render_dir=None):
-    assert mode in ('build','check')
+    assert mode in ('build','build-buildings','check')
     placement(mode)
     if render_dir:
         Path(render_dir).mkdir(parents=True,exist_ok=True)
@@ -152,14 +186,14 @@ def main(mode, render_dir=None):
             atlas(texture,i)
         for low in (False,True):
             path = folder/f"{name}_LOD{int(low)}.fbx"
-            if mode=='build':
+            if mode=='build' or (mode=='build-buildings' and i>=3):
                 build(i,low,path,texture)
             obj,tri = check(i,low,path,texture)
             if low:
                 assert tri < full*.55
             else:
                 full = tri
-            if render_dir:
+            if render_dir and (mode!='build-buildings' or i>=3):
                 render(obj,i,Path(render_dir)/(path.stem+'.png'))
 
 
