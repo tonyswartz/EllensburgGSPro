@@ -6,3 +6,6 @@
 - 2026-12-30: Compare every tree and building with the newest photo. Since the 2019 lidar, two big crowns by hole 9 have gone and five buildings have gone up.
 - 2026-12-30: Shifting an image grid with `np.roll` wraps round to the far edge and invented trees there. Keep the border empty, and check results against a second picture of the same data.
 - 2026-12-30: An automatic green outline followed a tree's shadow. Look at every outline close up on at least two photos.
+- 2026-12-30: Paths were labelled "measured" but had only been traced by eye, and were up to 2.5 m off. Lay every traced line over the lidar brightness before calling it measured.
+- 2026-12-30: When two photo tiles overlap, the blank edge of one can paint over the other. Tell gdal that 0 means no data, and look at the finished picture.
+- 2026-12-30: V4 gives Bunker and Lake an 18 cm inset that fails on sharp corners. `tools/shapes.py svg` rounds them and checks that the inset survives.

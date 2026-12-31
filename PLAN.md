@@ -32,12 +32,13 @@ Green fairways and greens, some worn and dry spots, nothing manicured like a res
 | File | Made by | What it is |
 |---|---|---|
 | `course_data/frame.json` | both | The one square everything lines up to |
-| `handoff/course.svg` | Survey | Shapes in OPCD colours, 1 mm = 1 m, north up, closed, no overlaps in one colour |
+| `handoff/holes_8_9.svg` | Survey | **Use this for the pilot.** Holes 8 and 9 and the canal in the full 1,400 m frame. V4 colours, 1 mm = 1 m, north up, solid shapes, Bunker and Lake on top |
+| `handoff/course.svg` | Survey | The same for the whole course. For reference until 8 and 9 are approved |
 | `handoff/greens/` | Survey | Green and bunker heights to check the Unity ground against |
 | `course_data/tees.json`, `course_data/pins.json` | Survey | Positions in EPSG:26910 metres. `tools/shapes.py check` lists distances against the card |
 | `handoff/trees.csv` | Survey | Position, height, crown width, species and how sure we are |
 | `handoff/surroundings.json` | Survey | Buildings, bridge decks, power line |
-| `handoff/terrain_1500m.zip` | Survey | Ground mesh, Unity heightmap and aerial picture of the square. Remade when the size is known |
+| `handoff/terrain_1400m.zip` | Survey | Ground mesh, Unity heightmap and aerial picture of the agreed square |
 | `shapes/*.geojson` | Survey | The master shapes, with a source and confidence for each |
 | `captures/` | Build | GSPro screenshots, with frame rate, resolution and graphics card |
 
