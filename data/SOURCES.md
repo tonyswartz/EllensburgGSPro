@@ -32,6 +32,15 @@ The green figures use OpenStreetMap's green outlines, which are rough. Re-measur
 - Fairway 8 has a clear mown edge near the green. Further back its edge is estimated from where green turf turns dry. Fairway 9 is estimated.
 - Pins are estimates at the flattest spots.
 
+## Trees and surroundings near holes 8 and 9
+
+- `handoff/trees.csv` has 130 trees and shrubs. Position, height and crown width are measured. Evergreen or broadleaf is worked out from how much lidar passed through the crown in November. The species is a guess for Ellensburg, except the blue spruce, which shows in the photo.
+- Two rows are marked GONE: large crowns by the bridge were there in July 2021 and cleared by July 2023. Leave them out.
+- The two very tall, thin objects (24 m and 20 m) are kept as trees. They narrow towards the top and have branches from the ground up, so they aren't poles. No power poles were found near holes 8 and 9.
+- `handoff/surroundings.json` has 32 buildings within about 300 m, and the wires beside Thorp Highway, about 12 to 13 m up, next to hole 1.
+- Five buildings went up after the 2019 survey. They are traced from the 2023 photo and have no measured height.
+- Not done: fences, nets, the bridge deck height, tee signs, and the hills beyond the lidar we downloaded.
+
 ## Not good enough, or missing
 
 - OpenStreetMap has the nine hole lines, fairways and greens. It has no tees, bunkers, water, paths or power lines.

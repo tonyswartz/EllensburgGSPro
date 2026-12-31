@@ -1,0 +1,44 @@
+{
+ "what": "Figures for GreenKeeper. Pars, handicaps, tees and yards per hole are in scorecard.json, positions in tees.json and pins.json.",
+ "altitude_ft": {
+  "value": 1576,
+  "status": "measured: median height inside the course outline, NAVD88"
+ },
+ "men": {
+  "tees": "white on 1-9, red on 10-18",
+  "rating": 70.7,
+  "slope": 126,
+  "par": 71,
+  "status": "club scorecard, 06/2025"
+ },
+ "ladies": {
+  "tees": "blue on 1-9, yellow on 10-18",
+  "rating": 72.8,
+  "slope": 122,
+  "par": 73,
+  "status": "club scorecard, 06/2025"
+ },
+ "green_speed_stimp": {
+  "value": 9,
+  "status": "estimate: nothing published. Players on 18Birdies call the speed medium"
+ },
+ "firmness": {
+  "greens": "medium",
+  "fairways": "medium to firm",
+  "status": "estimate: dry summer climate, small crew, dry patches in the photos"
+ },
+ "water": [
+  {
+   "what": "canal along holes 8 and 9",
+   "type": "lateral hazard",
+   "status": "shape measured. Lateral follows the card's local rules, but the stakes have not been seen"
+  }
+ ],
+ "out_of_bounds": {
+  "rule": "white stakes marked OB, or boundary fences",
+  "status": "from the card. No line is mapped yet"
+ },
+ "to_settle": [
+  "Hole 6 is par 4 for men and par 5 for ladies, hole 16 likewise. Check whether GreenKeeper allows a par per tee set"
+ ]
+}
