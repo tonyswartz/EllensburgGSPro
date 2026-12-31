@@ -13,19 +13,19 @@ Four FBX files in [surroundings](surroundings/), **already in position**. Nothin
 
 1. Copy the whole `surroundings` folder into the project, PNG files included. Scale factor 1, file units on.
 2. Drag all four into the scene. Position X and Z are those of the south-west corner of the 1,400 m square (679878.31 E, 5209551.51 N). If that corner is 0, 0 in your scene, both are 0. No rotation, scale 1.
-3. **Position Y = 474.0 minus the NAVD88 height of Y = 0 in your scene.** If your zero is 474.0, Y is 0.
-4. Check three spots (metres from the south-west corner, before any Y change):
+3. **Position Y = 0** in the build track's fitted scene, where Y = 0 is 457.663157545 m NAVD88. For any other zero, use 457.663157545 minus that height.
+4. Check three spots (metres from the south-west corner):
 
    | Object | X | Y | Z |
    |---|---:|---:|---:|
-   | `highway_pole_04` | 344.21 | 20.75 | 427.42 |
-   | `canal_bridge_by_green_1` | 661.74 | 12.78 | 276.94 |
-   | `building_04` | 417.27 | 11.9 | 850.52 |
+   | `highway_pole_04` | 344.21 | 37.09 | 427.42 |
+   | `canal_bridge_by_green_1_deck` | 661.74 | 29.12 | 276.94 |
+   | `building_04` | 417.27 | 28.23 | 850.52 |
 
    All the others are in [positions.json](surroundings/positions.json). If the spots come out turned half way round or mirrored, tell us and we will export again.
 5. Mark them static so the shared materials batch together.
 
-Each building, pole and wire span is its own object with its pivot on the ground, so one can be moved, hidden or swapped. The clubhouse and teal building are separate: see [COURSE_PROPS.md](COURSE_PROPS.md). Building 12 is left out here for that reason.
+Each building, pole, wire span and bridge deck is its own object, so one can be moved, hidden or swapped. The clubhouse and teal building are separate: see [COURSE_PROPS.md](COURSE_PROPS.md). Building 12 is left out here for that reason.
 
 ## Measured and guessed
 
@@ -42,6 +42,6 @@ All shapes and textures are made by our own scripts under the [repo licence](../
 
 ```sh
 python3 tools/model_data.py --survey survey     # measures roofs and wires, needs the survey files
-blender -b --factory-startup --python-exit-code 1 --python tools/models.py -- --zero 474.0
+blender -b --factory-startup --python-exit-code 1 --python tools/models.py -- --zero 457.663157545
 blender -b --factory-startup --python-exit-code 1 --python tools/check_models.py
 ```

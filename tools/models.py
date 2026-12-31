@@ -1,9 +1,9 @@
 """Build the houses, power line, bridges and fence as FBX files for Unity, already in position.
 
-  /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python-exit-code 1 --python tools/models.py -- [--zero 474.0]
+  /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python-exit-code 1 --python tools/models.py -- [--zero 457.663157545]
 
 Reads handoff/model_data.json (tools/model_data.py), handoff/surroundings.json and shapes/. Writes models/surroundings/.
-In Unity 0,0,0 is the south-west corner of the 1,400 m square, +X is east, +Z is north, and --zero is the NAVD88 height of Y = 0.
+In Unity 0,0,0 is the south-west corner of the 1,400 m square, +X is east, +Z is north, and --zero is the NAVD88 height of Y = 0 (the default is the build track's fitted scene, issue 2, 2026-12-31).
 Measured: positions, footprints, roof shapes and heights, poles and wires along the highway, bridge decks and their low side rails.
 Guessed: wall colours, windows, doors, crossarms on the other poles, fence height, and everything named *_height_guessed.
 """
@@ -327,7 +327,7 @@ def pole(s, at, top, across, mats, arms):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--zero", type=float, default=474.0)
+    ap.add_argument("--zero", type=float, default=457.663157545)
     zero = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []).zero
     os.makedirs(OUT, exist_ok=True)
     data = json.load(open(os.path.join(ROOT, "handoff", "model_data.json")))
@@ -396,13 +396,16 @@ def main():
         if (c[1] - c[0]).length < (c[2] - c[1]).length:
             c = c[1:] + c[:1]
         mid = sum(c, Vector()) / 4
-        s = Shape(info["name"].replace(" ", "_"), mid)
+        name = info["name"].replace(" ", "_") if "green" in info["name"] else "canal_bridge_by_9"
+        s = Shape(name + "_deck", mid)  # on its own, so it can be swapped or given a collider
         x, y = (c[1] - c[0]) / 2, (c[2] - c[1]) / 2
         if x.cross(y).z < 0:
             y = -y
         n = round(x.length * 2 / .25)
         for k in range(n):  # planks across, with a small gap
             s.box(mid + x * ((k + .5) / n * 2 - 1) - UP * .04, y, -x * (.94 / n), UP * .04, mats["deck_wood"])
+        groups["bridges_and_fence"].append(s.build())
+        s = Shape(name + "_sides", mid)
         for t in (-.75, 0, .75):
             s.box(mid + y * t - UP * .23, x, y.normalized() * .1, UP * .15, mats["pole_wood"])
         for t in (-1, 1):  # low rail each side, 0.4 m in the raw points
