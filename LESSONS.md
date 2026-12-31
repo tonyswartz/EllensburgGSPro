@@ -14,3 +14,4 @@
 - 2026-12-31: Look at each tree on the newest photo before planting it. The tree picked to go first on hole 9 had been cut down, and the first look missed it.
 - 2026-12-31: Power poles and wires pass a "tall and slim" tree test. Check how much of the height is filled: a wire has returns only at the top.
 - 2026-12-31: Heights measured from filled-in ground go wrong on a building dug into a bank. Half the clubhouse was missed that way. Lay every building outline over the photo.
+- 2026-12-31: The automatic rectangle for the teal building stops short of the actual eaves on the bank. Fit both raw roof planes and use absolute elevations for placement. See [the model measurements](models/COURSE_PROPS.md).
