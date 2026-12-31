@@ -18,12 +18,14 @@ HOUSE = dict(wall="d4cbb3", metal="4caeaa", cap="deded2", trim="f1e8d3",
              lamp="edd5a1", vent="656c67", brick="9c8069", sill="c4b59c")
 
 
-def atlas(path, variant):
+def atlas(path, variant, colors=None):
     palette = (CART if variant < 3 else HOUSE).copy()
     if variant == 1:
         palette.update(body="98433a", seat="c8bca3", top="d7cdb5", trim="eadabd")
     if variant == 2:
         palette.update(body="91afae", seat="8a7454", top="bdaf90", rim="988469")
+    if colors is not None:
+        palette = colors
     rng = np.random.default_rng(815 + variant)
     y, x = np.mgrid[0:256, 0:256] / 256
 
