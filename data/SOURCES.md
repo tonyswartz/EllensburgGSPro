@@ -73,7 +73,10 @@ The hole 4 back tees and the 7 white tee were cleared or rebuilt after the 2019 
 - `handoff/trees.csv` covers the whole course and the woods around it: 1,930 trees and shrubs. `to_play_m` is the distance to the nearest tee, fairway, bunker or green. Position, height and crown width are measured. In the woods, crowns that touch may be split or joined wrongly.
 - Evergreen or broadleaf is worked out from how much lidar passed through the crown in November. The species is a guess for Ellensburg, except the blue spruce by hole 8.
 - **The first list for holes 8 and 9 had six trees that don't exist.** The program wrapped around the edge of its window and made ghosts. That is fixed. Use the current file.
-- Five rows are marked GONE: two crowns by the hole 9 bridge, and three trees beside the highway on hole 1. Leave them out. Only the trees near play were checked for this.
+- Six rows are marked GONE: three crowns by hole 9 (one of them beside the 9 tees, there in July 2021 and bare ground in July 2023) and three trees beside the highway on hole 1. Leave them out.
+- Four rows are marked PART OF. They have no lidar returns near the ground, so they are limbs of the tree named there. Leave them out too. Both marks are in the `species_guess` column.
+- On 2026-12-31 the 98 rows within 30 m of play on holes 8 and 9 were looked at one by one on the 2021 and 2023 photos. The other holes have only had the first look for missing trees, so expect more GONE rows there.
+- A dense broadleaf that still had its leaves in November 2019 looks like an evergreen to the lidar. Evergreens wider than 0.8 of their height are now marked `unsure`. Five by the 8 rear tee and the 9 tees are marked broadleaf because they are round and leafy in the photos.
 - A few rows say "may be a pole or post".
 - `handoff/surroundings.json` has 77 buildings, the wires beside Thorp Highway about 12 to 13 m up, and the deck heights of both canal bridges. Seven more buildings are traced from the photo, six of them built after the lidar.
 - Not done: fences, nets, tee signs, the out-of-bounds line, and the hills beyond the square.
