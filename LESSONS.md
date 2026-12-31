@@ -15,3 +15,5 @@
 - 2026-12-31: Power poles and wires pass a "tall and slim" tree test. Check how much of the height is filled: a wire has returns only at the top.
 - 2026-12-31: Heights measured from filled-in ground go wrong on a building dug into a bank. Half the clubhouse was missed that way. Lay every building outline over the photo.
 - 2026-12-31: The automatic rectangle for the teal building stops short of the actual eaves on the bank. Fit both raw roof planes and use absolute elevations for placement. See [the model measurements](models/COURSE_PROPS.md).
+- 2026-12-31: Look at the raw points before guessing. The highway wires were first noted as "wires at about 13 m", but the lidar holds all 13 poles, 5 wires and their sag.
+- 2026-12-31: Export every FBX with Blender's usual axis header (`-Z` forward, `Y` up) and turn the mesh instead. Blender's importer hides a wrong turn, so check the numbers in the file, then stand all the models together over the aerial photo.

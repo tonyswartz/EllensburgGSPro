@@ -48,3 +48,4 @@ gps/test_*.svg
 
 # Survey downloads
 survey/
+!models/**/*.png
