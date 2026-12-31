@@ -2036,6 +2036,23 @@
    "ground_navd88_m": 480.4
   }
  ],
+ "sounds": [
+  {
+   "what": "peacocks across the highway from hole 1",
+   "e": 680320.0,
+   "n": 5209880.0
+  },
+  {
+   "what": "cows mooing in the field right of the hole 3 fairway",
+   "e": 680820.0,
+   "n": 5210185.0
+  },
+  {
+   "what": "river by green 4, at the nearest point of the bank",
+   "e": 680764.6,
+   "n": 5210552.4
+  }
+ ],
  "built_after_2019": [
   {
    "what": "white barn",

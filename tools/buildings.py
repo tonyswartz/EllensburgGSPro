@@ -48,6 +48,10 @@ FENCES = [("white rail fence across the highway from hole 1", [[680230.5, 520997
 CARTS = [("rusty cart in the clubhouse lot, across from the hole 1 tees", 680255.0, 5210043.5), ("second rusty cart, by the teal building", 680271.5, 5210028.0),
          ("broken-down cart at the bottom of the hill on hole 7, at the end of the dirt track along the north side", 680500.5, 5210263.0)]
 
+# Background sounds Tony asked for on 2026-12-31, all things you hear there. The river spot is measured; the other two are guesses.
+SOUNDS = [("peacocks across the highway from hole 1", 680320.0, 5209880.0), ("cows mooing in the field right of the hole 3 fairway", 680820.0, 5210185.0),
+          ("river by green 4, at the nearest point of the bank", 680764.6, 5210552.4)]
+
 
 def near(a, k):
     return sum(np.roll(np.roll(a, i, 0), j, 1) for i in range(-k, k + 1) for j in range(-k, k + 1))
@@ -175,6 +179,7 @@ def main():
            "buildings_by_hand": [{"what": n, "corners": c, "roof_navd88_m": top, "ground_on_the_course_side_navd88_m": low} for n, c, top, low in BY_HAND],
            "fences": [{"what": n, "line": c} for n, c in FENCES],
            "old_golf_carts": [{"what": n, "e": x, "n": y, "ground_navd88_m": round(float(model[int(N - y), int(x - W)]), 2)} for n, x, y in CARTS],
+           "sounds": [{"what": n, "e": x, "n": y} for n, x, y in SOUNDS],
            "built_after_2019": [{"what": n, "corners": c, "height": "unknown unless the name says"} for n, c in NEWER]}
     text = re.sub(r"\[\s+([-\d.,\s]+?)\s+\]", lambda m: "[" + re.sub(r"\s+", " ", m.group(1)) + "]", json.dumps(doc, indent=1))
     with open(os.path.join(ROOT, "handoff", "surroundings.json"), "w") as f:
