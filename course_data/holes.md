@@ -1,3 +1,5 @@
+> **Do not build from this file.** Checked 2026-12-30: the yardages, tees and ratings here don't match the club's card, and the hole 1 "GPS" points come from this repo's made-up sample tracks. Use `scorecard.json`.
+
 # Ellensburg Golf Club -- Hole-by-Hole Specification
 
 **Course:** Ellensburg Golf Club

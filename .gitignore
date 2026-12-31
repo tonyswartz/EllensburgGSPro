@@ -45,3 +45,6 @@ temp/
 
 # GPS converter test outputs
 gps/test_*.svg
+
+# Survey downloads
+survey/
