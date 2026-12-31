@@ -73,6 +73,10 @@ def main():
     for i, q in enumerate(data["power_line"]["poles"]):
         at, v = seen[f"highway_pole_{i + 1:02d}"]
         assert np.abs(at - (q["e"] - w, q["ground"] - z0, q["n"] - s)).max() < .02
+    for name, h in (("canal_bridge_by_green_1", 486.78), ("canal_bridge_by_9", 487.0)):
+        top = seen[name + "_deck"][1][:, 1].max()
+        assert abs(top + z0 - h) < .001
+        print(f"{name}: deck top at Y {top:.5f}")
     print("poles at the measured spots; triangles", {k: r["triangles"] for k, r in rep["files"].items()})
     if "--pictures" not in args:
         return
@@ -93,7 +97,7 @@ def main():
     lost = [i.name for i in bpy.data.images if not i.has_data and not i.size[0]]
     print("pictures not found:", lost)
     sc = bpy.context.scene
-    W = np.load(os.path.join(out, "ground.npy"))  # x, y, z grid in the square's metres
+    W = np.load(os.path.join(out, "ground.npy")) + (0, 0, 474.0 - z0)  # x, y, z grid in the square's metres
     n = W.shape[0]
     m = bpy.data.meshes.new("ground")
     m.from_pydata(W.reshape(-1, 3).tolist(), [], [(i * n + j, i * n + j + 1, (i + 1) * n + j + 1, (i + 1) * n + j) for i in range(n - 1) for j in range(n - 1)])
@@ -120,6 +124,7 @@ def main():
     sc.view_settings.view_transform = "Standard"
     sc.render.resolution_x, sc.render.resolution_y = 1600, 900
     for name, eye, look, lens in json.load(open(os.path.join(out, "views.json"))):
+        eye, look = (Vector(v) + Vector((0, 0, 474.0 - z0)) for v in (eye, look))  # the views were written for a zero of 474
         cam.location, cam.data.lens = eye, lens
         cam.rotation_euler = (Vector(look) - Vector(eye)).to_track_quat("-Z", "Y").to_euler()
         sc.render.filepath = os.path.join(out, name + ".png")
