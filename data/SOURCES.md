@@ -42,6 +42,7 @@ The tilt and height-range figures above use OpenStreetMap's rough green outlines
 - Path lines on every hole were redone on 2026-12-30. The first ones were traced by eye and sat 0.5 to 2 m off in places, up to about 2.5 m at the hole 9 bridge. They are now snapped to the dark strip each path leaves in the 2019 lidar brightness, and were looked at on the 2023 photo. In the open most sit within about 0.2 m of its middle, the gravel lane within about 1 m. Under trees they are less sure. Six lines have no clear strip and are traced from the photo: the confidence field on each shape says which.
 - Both canal bridges were redrawn from the lidar heights of the deck. The one by hole 9 had been about 2 m too far north. Its deck height is now 487.00 m, from 378 points.
 - The paths are gravel (Tony, on issue 2, 2026-12-30). They keep OPCD's Concrete colour and `concrete_*` names in the SVG, and get a gravel material in the build. The cart tracks are worn grass and are not in the SVG.
+- The ground around the clubhouse was traced on 2026-12-31 after Tony said most of it is gravel (`shapes/clubhouse.geojson`): cart lot, patio, car park and a dark strip that is only in the 2023 photo. Edges were drawn by eye on the 2021 and 2023 photos and are good to about a metre. The photos can't tell gravel from worn asphalt in the car park. The patio is paler and is probably concrete.
 - The rough in the SVG is a 25 m band around everything in play, carried up to the water. That is a choice, not a survey: no rough line shows in the photos.
 
 ### Tees

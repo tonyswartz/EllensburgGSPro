@@ -5,6 +5,7 @@
 Reads the raw numbers in each file, flips X like Unity does, and compares with handoff/model_data.json.
 """
 import csv
+import glob
 import json
 import math
 import os
@@ -106,6 +107,31 @@ def main():
     mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (.09, .15, .035, 1)
     mat.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0
     m.materials.append(mat)
+    # Gravel wherever the traced paths and lots are.
+    stone = bpy.data.materials.new("gravel")
+    stone.use_nodes = True
+    nodes, links = stone.node_tree.nodes, stone.node_tree.links
+    noise, ramp, spot = nodes.new("ShaderNodeTexNoise"), nodes.new("ShaderNodeValToRGB"), nodes.new("ShaderNodeTexCoord")
+    noise.inputs["Scale"].default_value, noise.inputs["Detail"].default_value = 38, 6
+    ramp.color_ramp.elements[0].position, ramp.color_ramp.elements[1].position = .3, .7
+    ramp.color_ramp.elements[0].color, ramp.color_ramp.elements[1].color = (.20, .18, .15, 1), (.40, .36, .295, 1)
+    links.new(spot.outputs["Object"], noise.inputs["Vector"])
+    links.new(noise.outputs["Fac"], ramp.inputs["Fac"])
+    links.new(ramp.outputs["Color"], nodes["Principled BSDF"].inputs["Base Color"])
+    nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0
+    m.materials.append(stone)
+    mid = (W[:-1, :-1, :2] + W[1:, 1:, :2]).reshape(-1, 2) / 2
+    kind = np.zeros(len(mid), int)
+    for path in glob.glob(os.path.join(ROOT, "shapes", "*.geojson")):
+        for f in json.load(open(path))["features"]:
+            if f["properties"]["surface"] == "path":
+                p = np.array(f["geometry"]["coordinates"][0]) - (w, s)
+                odd = np.zeros(len(mid), bool)
+                for (ax, ay), (bx, by) in zip(p[:-1], p[1:]):
+                    if ay != by:
+                        odd ^= ((ay > mid[:, 1]) != (by > mid[:, 1])) & (mid[:, 0] < (bx - ax) * (mid[:, 1] - ay) / (by - ay) + ax)
+                kind[odd] = 1
+    m.polygons.foreach_set("material_index", kind)
     m.polygons.foreach_set("use_smooth", [True] * len(m.polygons))
     sc.collection.objects.link(g)
     sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN"))
