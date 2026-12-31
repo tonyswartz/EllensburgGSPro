@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Make the ground mesh, a Unity heightmap and an aerial picture of the whole square.
 
-    python3 tools/terrain.py --size 1500 [--step 2]
+    python3 tools/terrain.py [--size 1400] [--step 2]
 
 Writes handoff/terrain_<size>m.zip. The square is centred on course_data/frame.json.
 Ground is the public USGS 1 m model made from the same November 2019 lidar as everything else here.
@@ -31,7 +31,8 @@ def centre():
     wgs.ImportFromEPSG(4326)
     wgs.SetAxisMappingStrategy(osr.OAMS_TRADITIONAL_GIS_ORDER)
     utm.ImportFromEPSG(26910)
-    return osr.CoordinateTransformation(wgs, utm).TransformPoint(f["center_lon"], f["center_lat"])[:2]
+    x, y, _ = osr.CoordinateTransformation(wgs, utm).TransformPoint(f["center_lon"], f["center_lat"])
+    return x, y, f["size_m"]
 
 
 def model(survey, x, y):
@@ -72,10 +73,11 @@ def check(survey, path):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--survey", default=os.path.join(ROOT, "survey"))
-    ap.add_argument("--size", type=int, required=True)
+    ap.add_argument("--size", type=int, help="metres, default from frame.json")
     ap.add_argument("--step", type=float, default=2.0)
     a = ap.parse_args()
-    x, y = centre()
+    x, y, size = centre()
+    a.size = a.size or size
     west, south, size = x - a.size / 2, y - a.size / 2, a.size
     path = model(a.survey, x, y)
     check(a.survey, path)
@@ -101,7 +103,7 @@ def main():
         np.round((t[::-1] - base) / top * 65535).clip(0, 65535).astype("<u2").tofile(os.path.join(tmp, "heightmap_1025.raw"))
         parts = [os.path.join(a.survey, f) for f in sorted(os.listdir(a.survey)) if f.startswith("naip_2023")]
         w, s = west - PHOTO_SHIFT[0], south - PHOTO_SHIFT[1]
-        img = gdal.Warp("", parts, format="MEM", dstSRS="EPSG:26910", outputBounds=(w, s, w + size, s + size), xRes=0.5, yRes=0.5, resampleAlg="cubic")
+        img = gdal.Warp("", parts, format="MEM", dstSRS="EPSG:26910", outputBounds=(w, s, w + size, s + size), xRes=0.5, yRes=0.5, resampleAlg="cubic", srcNodata=0)
         gdal.Translate(os.path.join(tmp, "aerial_2023.jpg"), img, format="JPEG", bandList=[1, 2, 3], creationOptions=["QUALITY=88"])
         note = {"square": {"west": round(west, 2), "south": round(south, 2), "size_m": size, "crs": "EPSG:26910"}, "height_zero_navd88_m": base,
                 "ground.obj": f"{n} x {n} points, {a.step:g} m apart. After Blender's default OBJ import: X = -(m east of the west edge), Y = -(m north of the south edge), Z up.",

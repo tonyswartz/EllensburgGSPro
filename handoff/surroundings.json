@@ -49,12 +49,12 @@
   {
    "name": "canal bridge by green 1",
    "deck_navd88_m": 486.78,
-   "points": 447
+   "points": 571
   },
   {
    "name": "canal bridge",
-   "deck_navd88_m": 486.97,
-   "points": 97
+   "deck_navd88_m": 487.0,
+   "points": 378
   }
  ],
  "buildings": [

@@ -3,10 +3,10 @@
  "vertical": "NAVD88 metres",
  "svg_scale": "1 mm = 1 m, north up",
  "square": {
-  "center_lat": 47.02027,
-  "center_lon": -120.62383,
-  "size_m": null,
-  "status": "PROPOSED centre. Size is set once the OPCD web app shows which sizes it offers: the smallest of at least 1400 m."
+  "center_lat": 47.02112,
+  "center_lon": -120.62379,
+  "size_m": 1400,
+  "status": "AGREED 2026-12-30 on issue 2: OPCD's map accepted this centre and size. No terrain ordered yet."
  },
  "course_extent_utm": {
   "west": 680203.2,

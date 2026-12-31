@@ -2,10 +2,12 @@
 """Check the course shapes, or write them as an SVG for OPCD.
 
     python3 tools/shapes.py check
-    python3 tools/shapes.py svg --size 1500
+    python3 tools/shapes.py svg                 the whole course, handoff/course.svg
+    python3 tools/shapes.py svg --holes 8,9     the pilot, handoff/holes_8_9.svg
 
 Shapes live in shapes/*.geojson, in EPSG:26910 metres. The SVG is framed to the
-square in course_data/frame.json, 1 mm = 1 m, north up. Needs the gdal Python module.
+square in course_data/frame.json, 1 mm = 1 m, north up. It follows OPCD's V4 rules: solid
+shapes, Bunker and Lake on top, clean overlaps, nothing near the square's edge. Needs the gdal Python module.
 """
 import argparse
 import glob
@@ -18,9 +20,15 @@ from osgeo import ogr, osr
 ogr.UseExceptions()
 osr.UseExceptions()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# UNCONFIRMED: taken from a public OPCD project's notes. Replace once OPCD's own list is posted (step B4).
-COLOURS = {"rough": "#278438", "water": "#0000C0", "fairway": "#43E561", "tee": "#A0E5B8", "bunker": "#E5E5AA", "green": "#BCE5A4"}
-LEFT_OUT = {"path": "no confirmed OPCD colour yet", "bridge": "a built object, not a ground shape", "ditch": "wet or dry is not known"}
+# OPCD V4 palette, posted by the build track on issue 2, 2026-12-30.
+COLOURS = {"rough": "#278438", "fairway": "#43E561", "path": "#BEBEBB", "tee": "#A0E5B8", "green": "#BCE5A4", "bunker": "#E5E5AA", "water": "#0000C0"}
+ORDER = list(COLOURS)  # bottom to top: V4 wants Bunker and Lake above everything else
+LABEL = {"path": "concrete", "water": "lake"}
+ROUND = {"bunker": 0.5, "water": 1.0}  # corner radius in metres. These two get an 18 cm inset, which fails on sharp corners
+EDGE = 20  # metres kept clear inside the square's edge
+GAP = 0.6  # two surfaces closer than this are joined, the lower one running under the upper
+ROUGH = 25  # metres of rough around everything in play. A choice, not a survey: no rough line shows in the photos
+LEFT_OUT = {"bridge": "a built object, added in Unity", "ditch": "wet or dry is not known", "gravel lane and cart tracks": "not paved"}
 
 
 def load(name):
@@ -75,45 +83,150 @@ def check():
     return bad
 
 
-def svg(size, out):
-    frame = load("course_data/frame.json")["square"]
+def polygons(g):
+    if g is None or g.IsEmpty():
+        return []
+    if g.GetGeometryName() == "POLYGON":
+        return [g.Clone()]
+    return [q for i in range(g.GetGeometryCount()) for q in polygons(g.GetGeometryRef(i))]
+
+
+def joined(parts):
+    out = ogr.Geometry(ogr.wkbMultiPolygon)
+    for g in parts:
+        for q in polygons(g):
+            out.AddGeometry(q)
+    return out.UnionCascaded() if out.GetGeometryCount() else out
+
+
+def solid(g):
+    """The same area without holes: V4 does not allow hollow shapes."""
+    out = []
+    for q in polygons(g):
+        p = ogr.Geometry(ogr.wkbPolygon)
+        p.AddGeometry(q.GetGeometryRef(0))
+        out.append(p)
+    return joined(out)
+
+
+def rounded(g, r):
+    return g.Buffer(r, 12).Buffer(-2 * r, 12).Buffer(r, 12)
+
+
+def nodes(g):
+    """Outline points with none closer together than 5 cm, and no closing repeat."""
+    pts = []
+    for p in g.GetGeometryRef(0).GetPoints()[:-1]:
+        if not pts or math.dist(p[:2], pts[-1]) >= 0.05:
+            pts.append((round(p[0], 2), round(p[1], 2)))
+    while math.dist(pts[0], pts[-1]) < 0.05:
+        pts.pop()
+    return pts
+
+
+def frame():
+    f = load("course_data/frame.json")["square"]
     wgs, utm = osr.SpatialReference(), osr.SpatialReference()
     wgs.ImportFromEPSG(4326)
     wgs.SetAxisMappingStrategy(osr.OAMS_TRADITIONAL_GIS_ORDER)
     utm.ImportFromEPSG(26910)
-    x, y, _ = osr.CoordinateTransformation(wgs, utm).TransformPoint(frame["center_lon"], frame["center_lat"])
-    west, north = x - size / 2, y + size / 2
-    layers = {k: [] for k in COLOURS}
-    square = ogr.CreateGeometryFromWkt(f"POLYGON(({west} {north},{west + size} {north},{west + size} {north - size},{west} {north - size},{west} {north}))")
-    layers["rough"].append(f'<path id="rough" d="M0,0H{size}V{size}H0Z"/>')
+    x, y, _ = osr.CoordinateTransformation(wgs, utm).TransformPoint(f["center_lon"], f["center_lat"])
+    return x, y, f["size_m"]
+
+
+def layers(size, holes=None):
+    """Solid shapes per surface for OPCD, bottom to top. holes: only these holes and the canal beside them."""
+    x, y, _ = frame()
+    h = size / 2 - EDGE
+    inside = ogr.CreateGeometryFromWkt(f"POLYGON(({x - h} {y - h},{x + h} {y - h},{x + h} {y + h},{x - h} {y + h},{x - h} {y - h}))")
+    got = {k: [] for k in ORDER}
     for p, g in shapes():
-        if p["surface"] in LEFT_OUT:
+        k = p["surface"]
+        if k not in got or p["name"] == "gravel lane" or p["name"].startswith("cart track"):
             continue
-        g = g.Intersection(square)
-        d = ""
-        for part in [g] if g.GetGeometryName() == "POLYGON" else [g.GetGeometryRef(k) for k in range(g.GetGeometryCount())]:
-            for i in range(part.GetGeometryCount()):
-                pts = part.GetGeometryRef(i).GetPoints()[:-1]
-                d += "M" + "L".join(f"{a[0] - west:.2f},{north - a[1]:.2f}" for a in pts) + "Z"
-        if not d:
+        if holes and not (p["hole"] in holes or p["name"] == "canal"):
             continue
-        layers[p["surface"]].append(f'<path id="{p["name"].replace(" ", "_").replace(",", "")}" d="{d}"/>')
-    body = "\n".join(f'<g inkscape:groupmode="layer" inkscape:label="{k}" id="layer_{k}" fill="{COLOURS[k]}" fill-rule="evenodd" stroke="none">\n'
-                     + "\n".join(v) + "\n</g>" for k, v in layers.items())
+        got[k].append(g)
+    out = {}
+    for k in ORDER[1:]:
+        g = joined(got[k])
+        if k in ("fairway", "path"):  # pieces of one surface that nearly meet become one
+            g = g.Buffer(0.8).Buffer(-0.8)
+        out[k] = solid(rounded(g.Intersection(inside), ROUND.get(k, 0.3)))
+    for i, k in enumerate(ORDER[1:]):
+        low = out[k]
+        for up in (out[u] for u in ORDER[i + 2:]):
+            for q in polygons(up):
+                if low.Distance(q) < GAP:
+                    low = solid(low.Union(q.Intersection(low.Buffer(1.5))).Buffer(GAP / 2 + 0.05).Buffer(-GAP / 2 - 0.05))
+        out[k] = low
+    # Rough: a band around everything in play, carried up to any water within 15 m and 2 m under it.
+    # Pieces with nothing in play are dropped, so no thin strips are left on a far bank.
+    play = joined([out[k] for k in ORDER[1:-1]])
+    lake = out["water"]
+    band = play.Buffer(ROUGH + 15).Buffer(-15).Union(lake).Buffer(15).Buffer(-15).Intersection(play.Buffer(ROUGH + 25))
+    keep = [solid(q.Buffer(2)).Intersection(q.Union(lake)) for q in polygons(band.Difference(lake)) if q.Intersects(play)]
+    out["rough"] = solid(rounded(joined(keep), 1).Intersection(inside)).SimplifyPreserveTopology(0.1)
+    return {k: [q for q in polygons(out[k].SimplifyPreserveTopology(0.01)) if q.GetArea() > (0.5 if k == "bunker" else 5)] for k in ORDER}
+
+
+def faults(got, size):
+    """Everything in the finished layers that breaks one of V4's shape rules."""
+    x, y, _ = frame()
+    bad = []
+    flat = [(k, i, g) for k in ORDER for i, g in enumerate(got[k], 1)]
+    for k, i, g in flat:
+        name, e = f"{k} {i}", g.GetEnvelope()
+        if not g.IsValid() or g.GetGeometryCount() != 1:
+            bad.append(f"{name}: not one simple closed outline")
+        if min(e[0] - x, x - e[1], e[2] - y, y - e[3]) < EDGE - 0.1 - size / 2:
+            bad.append(f"{name}: too close to the square's edge")
+        n = nodes(g)
+        if min(math.dist(a, b) for a, b in zip(n, n[1:] + n[:1])) < 0.045:
+            bad.append(f"{name}: repeated nodes")
+        if k in ROUND:
+            inset = polygons(g.Buffer(-0.18))
+            if len(inset) != 1 or len(polygons(g.Buffer(0.12))[0].GetGeometryRef(0).GetPoints()) < 4:
+                bad.append(f"{name}: the 18 cm inset breaks it up")
+    for n, (k, i, g) in enumerate(flat):
+        for m, j, h in flat[n + 1:]:
+            d = g.Distance(h)
+            if k == m and d < (1 if k == "rough" else 0.3):
+                bad.append(f"{k} {i} and {j}: {d:.2f} m apart")
+            elif k != m and 0 < d < GAP - 0.05:
+                bad.append(f"{k} {i} and {m} {j}: {d:.2f} m gap")
+            elif k != m and d == 0 and not polygons(g.Intersection(h).Buffer(-0.15)):
+                bad.append(f"{k} {i} and {m} {j}: only just touch")
+    return bad
+
+
+def svg(size, out, holes=None):
+    x, y, _ = frame()
+    west, north = x - size / 2, y + size / 2
+    got = layers(size, holes)
+    bad = faults(got, size)
+    body = []
+    for k in ORDER:
+        label = LABEL.get(k, k)
+        lines = [f'<path id="{label}_{i}" d="M' + "L".join(f"{a - west:.2f},{north - b:.2f}" for a, b in nodes(g)) + 'Z"/>' for i, g in enumerate(got[k], 1)]
+        body.append(f'<g inkscape:groupmode="layer" inkscape:label="{label}" id="layer_{label}" fill="{COLOURS[k]}" stroke="none">\n' + "\n".join(lines) + "\n</g>")
     with open(out, "w") as f:
         f.write(f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" '
-                f'width="{size}mm" height="{size}mm" viewBox="0 0 {size} {size}">\n{body}\n</svg>\n')
-    print("wrote", out, "for a", size, "m square. Left out:", LEFT_OUT)
+                f'width="{size}mm" height="{size}mm" viewBox="0 0 {size} {size}">\n' + "\n".join(body) + "\n</svg>\n")
+    print("wrote", out, f"for a {size} m square:", {LABEL.get(k, k): len(v) for k, v in got.items()}, "Left out:", LEFT_OUT)
+    print("shape faults:", len(bad), *bad, sep="\n  ")
+    return len(bad)
 
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("what", choices=["check", "svg"])
-    a.add_argument("--size", type=int)
-    a.add_argument("--out", default=os.path.join(ROOT, "handoff", "course.svg"))
+    a.add_argument("--size", type=int, default=frame()[2], help="metres, default from frame.json")
+    a.add_argument("--holes", help="only these holes, such as 8,9")
+    a.add_argument("--out")
     a = a.parse_args()
     if a.what == "check":
-        raise SystemExit(1 if check() else 0)
-    if not a.size:
-        raise SystemExit("--size is the square's width in metres")
-    svg(a.size, a.out)
+        raise SystemExit(check() > 0)
+    holes = {int(h) for h in a.holes.split(",")} if a.holes else None
+    name = "holes_" + a.holes.replace(",", "_") if holes else "course"
+    raise SystemExit(svg(a.size, a.out or os.path.join(ROOT, "handoff", name + ".svg"), holes) > 0)

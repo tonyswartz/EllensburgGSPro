@@ -19,7 +19,7 @@ import subprocess
 import urllib.request
 
 WEST, SOUTH, EAST, NORTH = -120.6310, 47.0142, -120.6168, 47.0263
-PHOTO_BOX = ("-120.640", "47.0275", "-120.612", "47.012")
+PHOTO_BOX = ("-120.640", "47.0290", "-120.612", "47.012")  # west, north, east, south: the whole 1400 m square
 LIDAR = ["WA_EasternCascades_1_2019", "WA_KittitasCounty_2011"]
 PHOTO_YEARS = ("2017", "2019", "2021", "2023")
 
@@ -48,7 +48,7 @@ def lidar(name, out):
 
 
 def photos():
-    body = json.dumps({"collections": ["naip"], "bbox": [WEST, SOUTH, EAST, NORTH], "limit": 100}).encode()
+    body = json.dumps({"collections": ["naip"], "bbox": [float(PHOTO_BOX[i]) for i in (0, 3, 2, 1)], "limit": 100}).encode()
     req = urllib.request.Request("https://planetarycomputer.microsoft.com/api/stac/v1/search", body,
                                  {"Content-Type": "application/json"})
     items = json.load(urllib.request.urlopen(req, timeout=60))["features"]

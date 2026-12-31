@@ -39,7 +39,10 @@ The tilt and height-range figures above use OpenStreetMap's rough green outlines
 - The bunker pits in the lidar match the sand in the photos. Floors are 0.06 m to 0.45 m below the turf around them. The shallowest are the small pots on holes 1 and 2.
 - All green and bunker heights, on every hole, were tested on survey points kept out of the fit: 68% within about 1 cm, 95% within about 2 cm (3 cm at the practice green).
 - Fairway edges you can see in the photos: hole 1 left, hole 3 apart from its west end, hole 4 left. The rest are estimated from colour and mowing stripes. Holes 2, 5 and 7 are the weakest.
-- Path lines are measured. Widths come from lidar brightness where it was clear, and are estimated elsewhere. The confidence field on each shape says which.
+- Path lines on every hole were redone on 2026-12-30. The first ones were traced by eye and sat 0.5 to 2 m off in places, up to about 2.5 m at the hole 9 bridge. They are now snapped to the dark strip each path leaves in the 2019 lidar brightness, and were looked at on the 2023 photo. In the open most sit within about 0.2 m of its middle, the gravel lane within about 1 m. Under trees they are less sure. Six lines have no clear strip and are traced from the photo: the confidence field on each shape says which.
+- Both canal bridges were redrawn from the lidar heights of the deck. The one by hole 9 had been about 2 m too far north. Its deck height is now 487.00 m, from 378 points.
+- Whether the grey paths are asphalt or packed gravel can't be told from the survey. The lane and cart tracks look unpaved, so they are not in the SVG.
+- The rough in the SVG is a 25 m band around everything in play, carried up to the water. That is a choice, not a survey: no rough line shows in the photos.
 
 ### Tees
 
@@ -77,7 +80,7 @@ The hole 4 back tees and the 7 white tee were cleared or rebuilt after the 2019 
 
 ## Terrain package
 
-- `handoff/terrain_1500m.zip` has a ground mesh for Blender, a Unity heightmap and an aerial picture of the provisional 1,500 m square.
+- `handoff/terrain_1400m.zip` has a ground mesh for Blender, a Unity heightmap and an aerial picture of the 1,400 m square agreed with the build track.
 - The ground was checked against about 200,000 raw survey points on the course: 68% within 2 cm, 95% within 7 cm. The larger misses are on banks and bunker lips, so use `handoff/greens/` there.
 - Nobody has opened it in Blender or Unity yet. OPCD supplies the real terrain. This is for lining shapes up, and as a fallback.
 
