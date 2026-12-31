@@ -101,3 +101,9 @@ The hole 4 back tees and the 7 white tee were cleared or rebuilt after the 2019 
 - No newer public photo than July 2023 was found. A 2025 flight was not ruled out.
 - Not published anywhere we found: green speed, firmness, mowing widths, tree species.
 - 0.6 m photos show bunkers and mowing lines, but not tee markers or stakes.
+
+## Far hills
+
+- Heights: USGS 3DEP 1/3 arc-second elevation, tiles n47 and n48, w120 to w122, read on 2026-12-31. US public domain.
+- Colours: USDA NAIP aerial photos through the USGS National Map image service (`USGSNAIPImagery`), read on 2026-12-31. US public domain. Credit: USGS and USDA.
+- `tools/far_hills.py` turns both into `models/far_hills/`. See [models/FAR_HILLS.md](../models/FAR_HILLS.md).
