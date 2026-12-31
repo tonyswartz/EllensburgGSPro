@@ -44,9 +44,9 @@ POLES = [[680222.9, 5209979.4, 13.8], [680233.1, 5209993.0, 11.0], [680406.8, 52
 # Traced by eye from the 2023 photo. No height was measured; about 1.2 m is usual for a rail fence.
 FENCES = [("white rail fence across the highway from hole 1", [[680230.5, 5209979.5], [680290.0, 5209933.2], [680275.0, 5209919.0]])]
 
-# Old golf carts Tony asked for. The clubhouse ones stand where carts are parked in every photo from 2017 to 2023. The hole 7 spot is a guess.
+# Old golf carts Tony asked for. The clubhouse ones stand where carts are parked in every photo from 2017 to 2023. Tony marked the hole 7 spot on the photo on 2026-12-31.
 CARTS = [("rusty cart in the clubhouse lot, across from the hole 1 tees", 680255.0, 5210043.5), ("second rusty cart, by the teal building", 680271.5, 5210028.0),
-         ("broken-down cart at the bottom of the hill on hole 7, by the big tree and off the fairway", 680538.0, 5210226.0)]
+         ("broken-down cart at the bottom of the hill on hole 7, at the end of the dirt track along the north side", 680500.5, 5210263.0)]
 
 
 def near(a, k):
