@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Find buildings, the canal bridge and the roadside power line near holes 8 and 9.
+"""Find buildings, the canal bridges' deck heights and the roadside power line on and around the course.
 
     python3 tools/buildings.py [--survey survey]
 
 Writes handoff/surroundings.json. Buildings are smooth surfaces over 2.2 m tall that lidar can't pass through.
 """
 import argparse
+import glob
 import json
 import os
 import re
@@ -13,11 +14,12 @@ import subprocess
 import tempfile
 
 import numpy as np
-from osgeo import gdal
+from osgeo import gdal, ogr
 
 gdal.UseExceptions()
+ogr.UseExceptions()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-W, S, E, N = 680150, 5209560, 680760, 5210400
+W, S, E, N = 680020, 5209480, 681120, 5210830
 R = 0.5
 ROAD_LINE = ((680152.0, 5210033.0), (680865.0, 5209492.0))  # rough ends of the wires beside Thorp Highway
 
@@ -26,7 +28,9 @@ NEWER = [("white barn", [[680243, 5209897], [680255, 5209887], [680236, 5209865]
          ("teal barn", [[680256, 5209883], [680266, 5209873], [680253, 5209856], [680241, 5209865]]),
          ("long greenhouse, north", [[680636, 5209723], [680657, 5209703], [680651, 5209697], [680630, 5209717]]),
          ("small greenhouse", [[680663, 5209699], [680671, 5209690], [680667, 5209686], [680655, 5209694]]),
-         ("long greenhouse, south", [[680654, 5209693], [680677, 5209674], [680672, 5209667], [680648, 5209686]])]
+         ("long greenhouse, south", [[680654, 5209693], [680677, 5209674], [680672, 5209667], [680648, 5209686]]),
+         ("white trailer by the hole 3 tees", [[680596.5, 5210114], [680605.5, 5210118.5], [680607.5, 5210115], [680598.5, 5210110.5]]),
+         ("white shed north of the canal, in the lidar at about 2.2 m but under the size limit", [[680301, 5210417], [680306, 5210421], [680321, 5210404], [680316, 5210401]])]
 
 
 def near(a, k):
@@ -116,10 +120,23 @@ def main():
         if k.sum() >= 15:
             m = a + u * np.median(along[k]) + np.array([-u[1], u[0]]) * np.median(side[k])
             wire.append([round(float(m[0]), 1), round(float(m[1]), 1), round(float(np.median(h[k])), 1)])
+    bridges = []
+    for path in sorted(glob.glob(os.path.join(ROOT, "shapes", "*.geojson"))):
+        for q in json.load(open(path))["features"]:
+            if q["properties"]["surface"] != "bridge":
+                continue
+            shape = ogr.CreateGeometryFromJson(json.dumps(q["geometry"]))
+            x0, x1, y0, y1 = shape.GetEnvelope()
+            box = (p[:, 3] == 17) & (p[:, 0] > x0) & (p[:, 0] < x1) & (p[:, 1] > y0) & (p[:, 1] < y1)
+            deck = np.array([t[2] for t in p[box] if shape.Contains(ogr.CreateGeometryFromWkt(f"POINT({t[0]} {t[1]})"))])
+            low = np.percentile(deck, 15) if len(deck) else np.nan
+            deck = deck[deck < low + 0.4]  # the rails sit above the deck
+            bridges.append({"name": q["properties"]["name"], "deck_navd88_m": round(float(np.median(deck)), 2) if len(deck) > 30 else None, "points": len(deck)})
+    print("bridges", bridges)
     doc = {"crs": "EPSG:26910 metres. Heights are above the ground beside each item.",
            "note": "Measured from the November 2019 lidar and the July 2023 photo. Rectangles simplify L-shaped buildings. Poles, fences and nets are not in here.",
-           "power_line": {"what": "Wires beside Thorp Highway, next to hole 1. Points are [east, north, height].", "points": wire}, "buildings": found,
-           "built_after_2019": [{"what": n, "corners": c, "height": "unknown, not in the lidar"} for n, c in NEWER]}
+           "power_line": {"what": "Wires beside Thorp Highway, next to hole 1. Points are [east, north, height].", "points": wire}, "bridges": bridges, "buildings": found,
+           "built_after_2019": [{"what": n, "corners": c, "height": "unknown unless the name says"} for n, c in NEWER]}
     text = re.sub(r"\[\s+([-\d.,\s]+?)\s+\]", lambda m: "[" + re.sub(r"\s+", " ", m.group(1)) + "]", json.dumps(doc, indent=1))
     with open(os.path.join(ROOT, "handoff", "surroundings.json"), "w") as f:
         f.write(text + "\n")

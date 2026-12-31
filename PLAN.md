@@ -24,7 +24,7 @@ Green fairways and greens, some worn and dry spots, nothing manicured like a res
 2. Build: a rough 8 and 9 running in GSPro. This proves the tools before anyone polishes.
 3. Survey: greens, bunkers, tees, trees and surroundings for 8 and 9, each with a measured check.
 4. Build: finished 8 and 9. Both: compare GSPro pictures with real photos and fix. Tony hits the test shots.
-5. The other seven greens and all 18 tees, the same way.
+5. The other seven holes. Survey: measured ahead on 2026-12-30, so the files are ready. Build: starts when 8 and 9 look right in GSPro.
 6. Beta: GKD file, zip, cover picture, credits, tester note. Tony does every sign-in, licence and upload.
 
 ## Files that pass between the tracks
@@ -36,7 +36,9 @@ Green fairways and greens, some worn and dry spots, nothing manicured like a res
 | `handoff/greens/` | Survey | Green and bunker heights to check the Unity ground against |
 | `course_data/tees.json`, `course_data/pins.json` | Survey | Positions in EPSG:26910 metres. `tools/shapes.py check` lists distances against the card |
 | `handoff/trees.csv` | Survey | Position, height, crown width, species and how sure we are |
-| `handoff/surroundings/` | Survey | Buildings, fences, nets, power lines, hills |
+| `handoff/surroundings.json` | Survey | Buildings, bridge decks, power line |
+| `handoff/terrain_1500m.zip` | Survey | Ground mesh, Unity heightmap and aerial picture of the square. Remade when the size is known |
+| `shapes/*.geojson` | Survey | The master shapes, with a source and confidence for each |
 | `captures/` | Build | GSPro screenshots, with frame rate, resolution and graphics card |
 
 ## Rules

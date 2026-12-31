@@ -20,7 +20,7 @@ osr.UseExceptions()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # UNCONFIRMED: taken from a public OPCD project's notes. Replace once OPCD's own list is posted (step B4).
 COLOURS = {"rough": "#278438", "water": "#0000C0", "fairway": "#43E561", "tee": "#A0E5B8", "bunker": "#E5E5AA", "green": "#BCE5A4"}
-LEFT_OUT = {"path": "no confirmed OPCD colour yet", "bridge": "a built object, not a ground shape"}
+LEFT_OUT = {"path": "no confirmed OPCD colour yet", "bridge": "a built object, not a ground shape", "ditch": "wet or dry is not known"}
 
 
 def load(name):
@@ -57,7 +57,7 @@ def check():
             print("NOT VALID:", p["name"])
     for i, (p, g) in enumerate(items):
         for q, h in items[i + 1:]:
-            if g.Intersects(h) and (a := g.Intersection(h).GetArea()) > 0.05 and "bridge" not in (p["surface"], q["surface"]):
+            if g.Intersects(h) and (a := g.Intersection(h).GetArea()) > 0.05 and not {"bridge", "ditch"} & {p["surface"], q["surface"]}:
                 bad += 1
                 print(f"OVERLAP: {p['name']} and {q['name']}, {a:.2f} m2")
     for p, g in items:
@@ -70,7 +70,7 @@ def check():
             bad += 1
             print("NOT ON ITS PAD:", t["hole"], t["set"])
     for hole, name, pad, yards, card in tee_distances():
-        print(f"hole {hole:2} {name:7} {yards:6.1f} yd  card {card}  {yards - card:+5.1f}  {pad}")
+        print(f"hole {hole:2} {name:7} {yards:6.1f} yd  card {card}  {yards - card:+5.1f}  {pad}{'   MISMATCH' if abs(yards - card) > 1.5 else ''}")
     print("\nproblems:", bad)
     return bad
 
@@ -84,14 +84,19 @@ def svg(size, out):
     x, y, _ = osr.CoordinateTransformation(wgs, utm).TransformPoint(frame["center_lon"], frame["center_lat"])
     west, north = x - size / 2, y + size / 2
     layers = {k: [] for k in COLOURS}
+    square = ogr.CreateGeometryFromWkt(f"POLYGON(({west} {north},{west + size} {north},{west + size} {north - size},{west} {north - size},{west} {north}))")
     layers["rough"].append(f'<path id="rough" d="M0,0H{size}V{size}H0Z"/>')
     for p, g in shapes():
         if p["surface"] in LEFT_OUT:
             continue
+        g = g.Intersection(square)
         d = ""
-        for i in range(g.GetGeometryCount()):
-            pts = g.GetGeometryRef(i).GetPoints()[:-1]
-            d += "M" + "L".join(f"{a[0] - west:.2f},{north - a[1]:.2f}" for a in pts) + "Z"
+        for part in [g] if g.GetGeometryName() == "POLYGON" else [g.GetGeometryRef(k) for k in range(g.GetGeometryCount())]:
+            for i in range(part.GetGeometryCount()):
+                pts = part.GetGeometryRef(i).GetPoints()[:-1]
+                d += "M" + "L".join(f"{a[0] - west:.2f},{north - a[1]:.2f}" for a in pts) + "Z"
+        if not d:
+            continue
         layers[p["surface"]].append(f'<path id="{p["name"].replace(" ", "_").replace(",", "")}" d="{d}"/>')
     body = "\n".join(f'<g inkscape:groupmode="layer" inkscape:label="{k}" id="layer_{k}" fill="{COLOURS[k]}" fill-rule="evenodd" stroke="none">\n'
                      + "\n".join(v) + "\n</g>" for k, v in layers.items())
