@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Find single trees in the lidar around holes 8 and 9 and check them against the 2023 photo.
+"""Find single trees in the lidar on and around the course and check them against the 2023 photo.
 
     python3 tools/trees.py [--survey survey]
 
@@ -7,11 +7,15 @@ Writes handoff/trees.csv. Heights and crowns are from November 2019, when broadl
 dropping leaves. That is used to split evergreen from broadleaf: lidar reaches the ground through bare crowns.
 Position, height and crown are measured. kind is inferred. species_guess is a guess from shape, place and what
 is common around Ellensburg; nobody has checked it on site. Leave out rows marked GONE.
+to_play_m is the distance to the nearest tee, fairway, bunker or green, so far-off trees can be planted more simply.
+Run tools/buildings.py first: roofs are taken out using its list.
 """
 import argparse
 import csv
+import glob
 import heapq
 import json
+import multiprocessing
 import os
 import subprocess
 import tempfile
@@ -22,13 +26,17 @@ from osgeo import gdal, ogr
 gdal.UseExceptions()
 ogr.UseExceptions()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-W, S, E, N = 680335, 5209895, 680505, 5210290
+WHOLE = 680230, 5209720, 680990, 5210800  # west, south, east, north
+TILE, EDGE = 130, 14  # metres; EDGE is overlap, so crowns on a tile border are seen whole
 R = 0.5
 PHOTO_SHIFTS = {"2019": (0.65, 0.0), "2023": (0.65, -0.45)}  # move each photo onto the lidar, see data/SOURCES.md
 
+ROAD_LINE = ((680152.0, 5210033.0), (680865.0, 5209492.0))  # wires beside Thorp Highway, as in buildings.py
+
 # Seen by eye in the 2021 and 2023 photos: position and what it is.
 SEEN = [(680374.3, 5210040.5, "GONE: removed between July 2021 and July 2023"), (680366.6, 5210043.7, "GONE: removed between July 2021 and July 2023"),
-        (680488.0, 5210209.6, "Colorado blue spruce")]
+        (680409.0, 5209847.0, "GONE: removed between September 2019 and July 2021"), (680415.0, 5209839.0, "GONE: removed between September 2019 and July 2021"),
+        (680421.0, 5209843.0, "GONE: removed between September 2019 and July 2021"), (680488.0, 5210209.6, "Colorado blue spruce")]
 
 
 def blur(a, k=1):
@@ -37,17 +45,25 @@ def blur(a, k=1):
     return a
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--survey", default=os.path.join(ROOT, "survey"))
-    survey = ap.parse_args().survey
-    with tempfile.TemporaryDirectory() as tmp:
-        f = os.path.join(tmp, "p.csv")
-        steps = [os.path.join(survey, "lidar_WA_EasternCascades_1_2019.laz"), {"type": "filters.crop", "bounds": f"([{W},{E}],[{S},{N}])"},
-                 {"type": "filters.range", "limits": "Classification[1:2],Classification[20:20]"},
-                 {"type": "writers.text", "filename": f, "format": "csv", "order": "X:2,Y:2,Z:2,Classification:0", "keep_unspecified": False}]
-        subprocess.run(["pdal", "pipeline", "--stdin"], input=json.dumps(steps), text=True, check=True, capture_output=True)
-        p = np.loadtxt(f, delimiter=",", skiprows=1)
+def shapes():
+    for path in sorted(glob.glob(os.path.join(ROOT, "shapes", "*.geojson"))):
+        for f in json.load(open(path))["features"]:
+            yield f["properties"], ogr.CreateGeometryFromJson(json.dumps(f["geometry"]))
+
+
+def work(job):
+    p, (w0, s0, e0, n0), survey = job
+    W, S, E, N = w0 - EDGE, s0 - EDGE, e0 + EDGE, n0 + EDGE
+    canals, play = ogr.Geometry(ogr.wkbMultiPolygon), ogr.Geometry(ogr.wkbMultiPolygon)
+    for q, g in shapes():
+        if q["surface"] == "water" and not q["name"].startswith("pond"):
+            canals.AddGeometry(g)
+        if q["surface"] in ("tee", "fairway", "bunker", "green"):
+            play.AddGeometry(g)
+    roofs = []
+    for b in json.load(open(os.path.join(ROOT, "handoff", "surroundings.json")))["buildings"]:
+        ring = ",".join(f"{x} {y}" for x, y in b["corners"] + b["corners"][:1])
+        roofs.append(ogr.CreateGeometryFromWkt(f"POLYGON(({ring}))").Buffer(1.0))
     rows, cols = int((N - S) / R), int((E - W) / R)
     i = np.clip(((N - p[:, 1]) / R).astype(int), 0, rows - 1)
     j = np.clip(((p[:, 0] - W) / R).astype(int), 0, cols - 1)
@@ -70,10 +86,10 @@ def main():
         for s in (-1, 1):
             pad = np.maximum(pad, np.where(chm == 0, np.roll(chm, s, a) * 0.9, chm))
     top = blur(pad, 3)
+    top[:2] = top[-2:] = 0  # np.roll wraps round, so keep the border empty
+    top[:, :2] = top[:, -2:] = 0
     tall = top > 1.5
 
-    canal = next(ogr.CreateGeometryFromJson(json.dumps(f["geometry"])) for f in json.load(open(os.path.join(ROOT, "shapes/holes_8_9.geojson")))["features"]
-                 if f["properties"]["name"] == "canal")
     seeds = []
     for a, b in zip(*np.nonzero(tall)):
         k = max(2, int((0.9 + 0.11 * top[a, b]) / R))  # taller trees have wider crowns
@@ -126,15 +142,21 @@ def main():
         if area < 2 or pts.sum() < 15:
             continue
         a, b = np.nonzero(m)
+        ce, cn = W + (b.mean() + 0.5) * R, N - (a.mean() + 0.5) * R
+        if not (w0 <= ce < e0 and s0 <= cn < n0):
+            continue
+        spot = ogr.CreateGeometryFromWkt(f"POINT({ce} {cn})")
+        if any(r.Contains(spot) for r in roofs):
+            continue
         height = np.percentile(h[pts], 99.5)
         w = np.sqrt(4 * area / np.pi)
         hull = ogr.CreateGeometryFromWkt("MULTIPOINT(" + ",".join(f"{x} {y}" for x, y in p[pts][:, :2]) + ")").ConvexHull().GetArea()
-        crown = np.sqrt(4 * hull / np.pi)
+        crown = min(np.sqrt(4 * hull / np.pi), 1.4 * w)
         core = m & (np.hypot((np.arange(rows)[:, None] - a.mean()), (np.arange(cols)[None] - b.mean())) * R < max(0.3 * w, 0.7))
         under = ground_hits[core].sum() / max(1, ground_hits[core].sum() + hits[core].sum())
         slim = height > 2.2 * crown and height > 8 and np.percentile(h[pts], 5) < 3  # branches near the ground, so not a piece of a big crown
         kind = "column" if slim else "evergreen" if under < 0.15 else "broadleaf" if under > 0.25 else "unsure"
-        near_canal = canal.Distance(ogr.CreateGeometryFromWkt(f"POINT({p[pts][:, 0].mean()} {p[pts][:, 1].mean()})")) < 25
+        near_canal = canals.Distance(ogr.CreateGeometryFromWkt(f"POINT({p[pts][:, 0].mean()} {p[pts][:, 1].mean()})")) < 25
         species = ("Lombardy poplar" if slim else "ponderosa pine" if kind == "evergreen" else
                    "black cottonwood" if near_canal and height > 13 else "green ash" if kind == "broadleaf" else "open")
         e, nn = W + (b.mean() + 0.5) * R, N - (a.mean() + 0.5) * R
@@ -143,13 +165,51 @@ def main():
                 species, note = what, "seen in the photos"
                 break
         else:
-            note = "standing in 2023"
+            note = ""
         if height < 6:
             species = "shrub or young tree"
-        out.append({"id": len(out) + 1, "e": round(W + (b.mean() + 0.5) * R, 1), "n": round(N - (a.mean() + 0.5) * R, 1),
+        out.append({"e": round(W + (b.mean() + 0.5) * R, 1), "n": round(N - (a.mean() + 0.5) * R, 1),
                     "height_m": round(float(height), 1), "crown_m": round(float(crown), 1), "crown_base_m": round(float(np.percentile(h[pts], 5)), 1),
                     "light_through": round(float(under), 2), "green_2019": round(float(np.median(ndvi["2019"][m])), 2), "green_2023": round(float(np.median(ndvi["2023"][m])), 2),
-                    "kind": kind, "species_guess": species, "note": note})
+                    "kind": kind, "species_guess": species, "to_play_m": round(float(play.Distance(spot)), 1), "note": note,
+                    "single": round(float((p[pts][:, 4] == 1).mean()), 2)})
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--survey", default=os.path.join(ROOT, "survey"))
+    survey = ap.parse_args().survey
+    w, s, e, n = WHOLE
+    with tempfile.TemporaryDirectory() as tmp:
+        f = os.path.join(tmp, "p.csv")
+        steps = [os.path.join(survey, "lidar_WA_EasternCascades_1_2019.laz"), {"type": "filters.crop", "bounds": f"([{w - EDGE},{e + EDGE}],[{s - EDGE},{n + EDGE}])"},
+                 {"type": "filters.range", "limits": "Classification[1:2],Classification[20:20]"},
+                 {"type": "writers.text", "filename": f, "format": "csv", "order": "X:2,Y:2,Z:2,Classification:0,NumberOfReturns:0", "keep_unspecified": False}]
+        subprocess.run(["pdal", "pipeline", "--stdin"], input=json.dumps(steps), text=True, check=True, capture_output=True)
+        p = np.fromfile(f, dtype=np.uint8)
+        p = np.fromstring(bytes(p[np.flatnonzero(p == 10)[0] + 1:]).replace(b"\n", b",").rstrip(b",").decode(), sep=",").reshape(-1, 5)
+    jobs = []
+    for x in range(w, e, TILE):
+        for y in range(s, n, TILE):
+            box = (x, y, min(x + TILE, e), min(y + TILE, n))
+            m = (p[:, 0] > box[0] - EDGE) & (p[:, 0] < box[2] + EDGE) & (p[:, 1] > box[1] - EDGE) & (p[:, 1] < box[3] + EDGE)
+            if m.sum() > 1000:
+                jobs.append((p[m], box, survey))
+    with multiprocessing.get_context("spawn").Pool(min(8, os.cpu_count())) as pool:
+        out = [t for part in pool.imap(work, jobs) for t in part]
+    out.sort(key=lambda t: (-t["n"], t["e"]))
+    (ax, ay), (bx, by) = ROAD_LINE
+    kept = []
+    for t in out:
+        side = ((t["n"] - ay) * (bx - ax) - (t["e"] - ax) * (by - ay)) / np.hypot(bx - ax, by - ay)
+        dull = max(t["green_2019"], t["green_2023"]) < 0.15
+        if (dull and abs(side) < 14 and t["height_m"] > 9) or (t["single"] > 0.85 and t["height_m"] < 3 and t["green_2019"] < 0.15):
+            continue  # wires and poles beside the highway, parked cars
+        if dull and t["crown_m"] < 2.6 and t["height_m"] > 3 and not t["note"]:
+            t["note"] = "may be a pole or post, not a tree"
+        kept.append(t)
+    out = [{"id": i, **{k: v for k, v in t.items() if k != "single"}} for i, t in enumerate(kept, 1)]
     path = os.path.join(ROOT, "handoff", "trees.csv")
     with open(path, "w", newline="") as f:
         wr = csv.DictWriter(f, out[0].keys())

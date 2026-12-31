@@ -29,9 +29,14 @@
  },
  "water": [
   {
-   "what": "canal along holes 8 and 9",
+   "what": "canal beside holes 1, 2, 8 and 9",
    "type": "lateral hazard",
    "status": "shape measured. Lateral follows the card's local rules, but the stakes have not been seen"
+  },
+  {
+   "what": "Yakima River beside holes 4 and 5",
+   "type": "lateral hazard",
+   "status": "shape measured. Hazard type is a guess"
   }
  ],
  "out_of_bounds": {
@@ -39,6 +44,7 @@
   "status": "from the card. No line is mapped yet"
  },
  "to_settle": [
-  "Hole 6 is par 4 for men and par 5 for ladies, hole 16 likewise. Check whether GreenKeeper allows a par per tee set"
+  "Hole 6 is par 4 for men and par 5 for ladies, hole 16 likewise. Check whether GreenKeeper allows a par per tee set",
+  "Which ditches on holes 3, 5 and 6 hold water, and whether they are played as hazards"
  ]
 }
