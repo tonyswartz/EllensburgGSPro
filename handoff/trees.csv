@@ -1,0 +1,131 @@
+id,e,n,height_m,crown_m,crown_base_m,light_through,green_2019,green_2023,kind,species_guess,note
+1,680352.8,5210280.8,5.7,5.4,1.2,0.31,0.46,0.41,broadleaf,shrub or young tree,standing in 2023
+2,680460.9,5210279.8,15.5,58.3,2.0,0.0,0.41,0.37,evergreen,ponderosa pine,standing in 2023
+3,680362.3,5210279.8,8.3,7.5,1.2,0.25,0.39,0.38,unsure,open,standing in 2023
+4,680369.1,5210279.9,9.0,9.7,1.6,0.22,0.47,0.35,unsure,open,standing in 2023
+5,680392.8,5210276.7,1.8,1.2,1.3,0.53,0.05,0.15,broadleaf,shrub or young tree,standing in 2023
+6,680486.7,5210275.2,16.7,23.7,2.9,0.16,0.47,0.39,unsure,open,standing in 2023
+7,680499.8,5210269.1,16.8,10.2,3.9,0.23,0.41,0.34,unsure,open,standing in 2023
+8,680377.6,5210272.4,16.0,19.2,1.8,0.18,0.47,0.34,unsure,open,standing in 2023
+9,680400.9,5210268.6,5.5,3.7,1.2,0.22,0.28,0.44,unsure,shrub or young tree,standing in 2023
+10,680467.2,5210271.8,5.0,12.7,1.3,0.43,0.46,0.44,broadleaf,shrub or young tree,standing in 2023
+11,680341.6,5210274.4,14.0,17.6,1.5,0.1,0.52,0.44,evergreen,ponderosa pine,standing in 2023
+12,680443.7,5210269.9,13.2,21.0,2.1,0.15,0.41,0.32,evergreen,ponderosa pine,standing in 2023
+13,680379.8,5210263.5,16.5,17.7,1.6,0.15,0.47,0.39,evergreen,ponderosa pine,standing in 2023
+14,680363.6,5210265.7,18.0,8.5,1.8,0.11,0.47,0.45,evergreen,ponderosa pine,standing in 2023
+15,680341.0,5210263.9,14.8,8.1,1.8,0.16,0.56,0.44,unsure,black cottonwood,standing in 2023
+16,680354.5,5210267.1,18.2,23.3,2.0,0.1,0.49,0.4,evergreen,ponderosa pine,standing in 2023
+17,680342.4,5210256.4,14.0,8.5,2.2,0.21,0.37,0.36,unsure,black cottonwood,standing in 2023
+18,680402.1,5210260.2,18.5,13.2,4.0,0.16,0.51,0.45,unsure,open,standing in 2023
+19,680403.6,5210252.3,18.7,11.5,3.9,0.15,0.52,0.41,unsure,open,standing in 2023
+20,680377.8,5210248.2,15.6,11.1,4.0,0.24,0.47,0.43,unsure,open,standing in 2023
+21,680384.6,5210247.7,16.3,12.4,6.3,0.33,0.45,0.32,broadleaf,green ash,standing in 2023
+22,680402.5,5210222.8,13.6,13.7,4.0,0.29,0.51,0.47,broadleaf,green ash,standing in 2023
+23,680409.6,5210221.7,14.1,10.6,3.7,0.29,0.55,0.42,broadleaf,green ash,standing in 2023
+24,680389.5,5210222.9,16.2,13.5,4.3,0.27,0.35,0.34,broadleaf,green ash,standing in 2023
+25,680349.7,5210215.2,10.2,8.0,1.7,0.25,0.46,0.4,broadleaf,green ash,standing in 2023
+26,680413.1,5210214.8,14.1,8.2,4.2,0.3,0.53,0.45,broadleaf,green ash,standing in 2023
+27,680356.1,5210215.5,10.3,3.3,3.5,0.6,0.21,0.12,broadleaf,green ash,standing in 2023
+28,680418.6,5210214.1,11.5,7.7,3.8,0.39,0.52,0.44,broadleaf,green ash,standing in 2023
+29,680407.7,5210210.7,10.7,5.1,4.4,0.36,0.39,0.46,broadleaf,green ash,standing in 2023
+30,680488.0,5210209.6,8.4,5.8,2.9,0.15,0.37,0.22,evergreen,Colorado blue spruce,seen in the photos
+31,680497.9,5210210.2,4.2,3.6,1.4,0.58,0.51,0.45,broadleaf,shrub or young tree,standing in 2023
+32,680456.4,5210209.8,9.5,6.5,3.8,0.33,0.4,0.29,broadleaf,green ash,standing in 2023
+33,680451.4,5210209.2,6.9,2.3,2.7,0.0,0.06,0.45,evergreen,ponderosa pine,standing in 2023
+34,680357.4,5210209.2,12.3,7.2,3.1,0.21,0.46,0.39,unsure,open,standing in 2023
+35,680471.4,5210207.9,16.8,11.6,4.0,0.05,0.41,0.3,evergreen,ponderosa pine,standing in 2023
+36,680428.0,5210210.4,13.5,11.8,3.8,0.13,0.43,0.31,evergreen,ponderosa pine,standing in 2023
+37,680453.1,5210203.4,10.7,10.2,3.1,0.27,0.32,0.28,broadleaf,green ash,standing in 2023
+38,680397.6,5210206.1,16.8,13.1,4.4,0.28,0.37,0.34,broadleaf,green ash,standing in 2023
+39,680348.9,5210200.8,15.8,10.9,2.9,0.2,0.44,0.4,unsure,black cottonwood,standing in 2023
+40,680357.2,5210200.8,14.3,8.5,3.4,0.14,0.46,0.41,evergreen,ponderosa pine,standing in 2023
+41,680400.6,5210196.7,16.0,9.6,4.4,0.29,0.32,0.26,broadleaf,green ash,standing in 2023
+42,680348.9,5210189.3,14.4,7.6,3.1,0.15,0.52,0.39,unsure,black cottonwood,standing in 2023
+43,680435.6,5210190.1,13.0,7.5,3.4,0.29,0.27,0.16,broadleaf,green ash,standing in 2023
+44,680360.3,5210188.2,16.0,17.8,3.9,0.16,0.41,0.3,unsure,black cottonwood,standing in 2023
+45,680498.6,5210186.9,15.7,10.4,3.8,0.26,0.36,0.29,broadleaf,green ash,standing in 2023
+46,680405.7,5210184.1,8.8,2.3,1.1,0.29,0.16,0.13,column,Lombardy poplar,standing in 2023
+47,680489.4,5210183.2,16.3,9.6,3.6,0.17,0.37,0.35,unsure,open,standing in 2023
+48,680352.6,5210179.3,11.1,7.3,2.2,0.35,0.35,0.28,broadleaf,green ash,standing in 2023
+49,680477.5,5210178.2,13.4,9.7,3.4,0.26,0.52,0.44,broadleaf,green ash,standing in 2023
+50,680410.1,5210175.6,16.4,2.3,2.2,0.33,0.16,0.22,column,Lombardy poplar,standing in 2023
+51,680453.4,5210167.6,10.9,11.8,2.7,0.38,0.48,0.49,broadleaf,green ash,standing in 2023
+52,680461.1,5210167.6,10.9,6.7,3.2,0.4,0.57,0.43,broadleaf,green ash,standing in 2023
+53,680489.4,5210166.2,10.3,9.7,2.4,0.0,0.49,0.36,evergreen,ponderosa pine,standing in 2023
+54,680414.0,5210164.3,10.1,3.0,1.4,0.37,0.18,0.17,column,Lombardy poplar,standing in 2023
+55,680448.9,5210158.1,7.4,8.4,2.6,0.38,0.36,0.4,broadleaf,green ash,standing in 2023
+56,680364.3,5210162.9,15.4,15.6,4.3,0.22,0.41,0.28,unsure,black cottonwood,standing in 2023
+57,680416.6,5210156.1,9.7,2.5,1.8,0.28,0.19,0.16,column,Lombardy poplar,standing in 2023
+58,680485.2,5210155.2,14.5,6.3,4.0,0.38,0.43,0.45,broadleaf,green ash,standing in 2023
+59,680357.4,5210155.7,15.7,13.6,4.1,0.23,0.36,0.3,unsure,black cottonwood,standing in 2023
+60,680490.8,5210154.9,16.0,13.2,5.0,0.24,0.52,0.4,unsure,open,standing in 2023
+61,680369.5,5210150.0,15.5,16.8,4.2,0.37,0.4,0.3,broadleaf,black cottonwood,standing in 2023
+62,680420.3,5210146.0,10.4,3.2,1.3,0.28,0.35,0.37,column,Lombardy poplar,standing in 2023
+63,680353.0,5210145.0,13.6,9.4,4.0,0.25,0.4,0.17,unsure,black cottonwood,standing in 2023
+64,680358.9,5210142.6,14.6,8.0,4.6,0.27,0.39,0.3,broadleaf,black cottonwood,standing in 2023
+65,680484.6,5210139.8,15.5,11.8,3.7,0.02,0.42,0.33,evergreen,ponderosa pine,standing in 2023
+66,680363.7,5210137.6,14.8,14.3,3.6,0.23,0.37,0.31,unsure,black cottonwood,standing in 2023
+67,680427.0,5210138.3,12.3,9.7,3.3,0.19,0.39,0.27,unsure,open,standing in 2023
+68,680365.4,5210130.7,14.8,13.4,3.3,0.3,0.23,0.22,broadleaf,black cottonwood,standing in 2023
+69,680426.5,5210131.8,11.6,8.2,4.1,0.21,0.26,0.24,unsure,open,standing in 2023
+70,680372.0,5210126.7,10.8,6.3,5.6,0.38,0.22,0.05,broadleaf,green ash,standing in 2023
+71,680432.4,5210112.5,9.2,3.4,1.2,0.16,0.22,0.2,column,Lombardy poplar,standing in 2023
+72,680375.7,5210108.0,13.5,11.8,3.6,0.3,0.51,0.42,broadleaf,green ash,standing in 2023
+73,680485.8,5210105.1,13.3,8.4,2.0,0.26,0.49,0.38,broadleaf,green ash,standing in 2023
+74,680384.3,5210101.3,12.5,11.4,3.3,0.31,0.52,0.42,broadleaf,green ash,standing in 2023
+75,680485.6,5210096.7,13.4,9.4,2.2,0.22,0.46,0.34,unsure,open,standing in 2023
+76,680370.1,5210097.4,14.1,7.3,5.7,0.35,0.44,0.23,broadleaf,black cottonwood,standing in 2023
+77,680387.8,5210093.5,8.1,3.5,2.4,0.14,0.45,0.23,column,Lombardy poplar,standing in 2023
+78,680439.5,5210093.6,24.1,3.9,2.4,0.14,0.28,0.08,column,Lombardy poplar,standing in 2023
+79,680364.8,5210090.2,15.5,13.7,2.4,0.24,0.44,0.33,unsure,black cottonwood,standing in 2023
+80,680442.5,5210084.3,10.4,8.2,3.1,0.06,0.36,0.25,evergreen,ponderosa pine,standing in 2023
+81,680395.5,5210078.8,4.6,2.8,1.5,0.46,0.5,0.29,broadleaf,shrub or young tree,standing in 2023
+82,680400.0,5210061.3,9.6,8.1,3.4,0.34,0.5,0.37,broadleaf,green ash,standing in 2023
+83,680451.5,5210061.1,8.5,8.2,3.4,0.29,0.33,0.19,broadleaf,green ash,standing in 2023
+84,680365.5,5210059.1,10.5,12.0,3.5,0.25,0.34,0.23,broadleaf,green ash,standing in 2023
+85,680469.1,5210052.2,8.8,7.9,3.3,0.38,0.37,0.15,broadleaf,green ash,standing in 2023
+86,680462.6,5210055.0,9.1,7.4,2.5,0.38,0.42,0.32,broadleaf,green ash,standing in 2023
+87,680405.2,5210048.9,9.1,6.2,2.7,0.35,0.48,0.29,broadleaf,green ash,standing in 2023
+88,680459.0,5210047.9,20.2,13.7,3.6,0.2,0.4,0.32,unsure,open,standing in 2023
+89,680374.3,5210040.5,15.6,10.2,3.9,0.35,0.25,0.13,broadleaf,GONE: removed between July 2021 and July 2023,seen in the photos
+90,680366.6,5210043.7,15.5,17.7,3.7,0.18,0.32,0.04,unsure,GONE: removed between July 2021 and July 2023,seen in the photos
+91,680407.1,5210042.8,3.3,2.0,1.4,0.47,0.54,0.29,broadleaf,shrub or young tree,standing in 2023
+92,680488.7,5210036.1,15.1,10.8,4.4,0.08,0.42,0.33,evergreen,ponderosa pine,standing in 2023
+93,680411.7,5210036.3,10.4,10.6,3.4,0.32,0.51,0.41,broadleaf,green ash,standing in 2023
+94,680461.0,5210034.4,12.9,11.5,3.6,0.18,0.37,0.28,unsure,open,standing in 2023
+95,680413.0,5210025.5,13.5,7.2,3.3,0.29,0.49,0.37,broadleaf,green ash,standing in 2023
+96,680465.3,5210024.0,16.9,11.3,4.0,0.08,0.39,0.25,evergreen,ponderosa pine,standing in 2023
+97,680418.2,5210015.9,7.9,8.3,3.0,0.41,0.51,0.38,broadleaf,green ash,standing in 2023
+98,680470.0,5210010.5,6.2,9.6,3.0,0.25,0.42,0.32,broadleaf,green ash,standing in 2023
+99,680348.4,5210007.9,2.8,2.3,1.1,0.18,0.39,0.35,unsure,shrub or young tree,standing in 2023
+100,680421.0,5210005.6,20.2,2.9,1.9,0.22,0.43,0.2,column,Lombardy poplar,standing in 2023
+101,680490.9,5210000.6,7.2,7.6,2.4,0.37,0.47,0.34,broadleaf,green ash,standing in 2023
+102,680424.9,5209997.6,6.0,4.2,2.5,0.41,0.48,0.3,broadleaf,shrub or young tree,standing in 2023
+103,680383.9,5209996.6,16.2,19.8,3.3,0.23,0.47,0.33,unsure,black cottonwood,standing in 2023
+104,680397.2,5209985.6,18.5,12.6,6.5,0.19,0.41,0.3,unsure,black cottonwood,standing in 2023
+105,680479.0,5209986.2,6.2,8.6,2.7,0.4,0.44,0.29,broadleaf,green ash,standing in 2023
+106,680386.6,5209982.5,17.0,14.4,4.3,0.16,0.42,0.35,unsure,black cottonwood,standing in 2023
+107,680484.8,5209983.8,4.8,3.0,2.4,0.27,0.38,0.25,broadleaf,shrub or young tree,standing in 2023
+108,680398.1,5209979.4,18.2,6.6,8.0,0.32,0.38,0.32,broadleaf,black cottonwood,standing in 2023
+109,680403.4,5209981.8,17.9,6.7,11.3,0.46,0.41,0.22,broadleaf,black cottonwood,standing in 2023
+110,680491.4,5209970.4,5.2,5.9,2.7,0.3,0.33,0.24,broadleaf,shrub or young tree,standing in 2023
+111,680402.9,5209969.1,17.8,14.1,5.1,0.24,0.41,0.36,unsure,black cottonwood,standing in 2023
+112,680413.9,5209966.7,18.3,12.6,6.3,0.19,0.39,0.24,unsure,black cottonwood,standing in 2023
+113,680407.4,5209960.0,17.1,10.2,4.2,0.14,0.36,0.3,evergreen,ponderosa pine,standing in 2023
+114,680493.6,5209954.0,9.7,9.8,3.2,0.31,0.4,0.25,broadleaf,green ash,standing in 2023
+115,680492.2,5209947.2,9.7,7.3,3.1,0.2,0.38,0.23,unsure,open,standing in 2023
+116,680458.3,5209938.0,12.4,6.1,3.7,0.35,0.48,0.43,broadleaf,green ash,standing in 2023
+117,680491.7,5209934.4,8.9,10.2,3.0,0.3,0.4,0.26,broadleaf,green ash,standing in 2023
+118,680467.6,5209934.4,14.2,6.8,4.0,0.32,0.47,0.43,broadleaf,black cottonwood,standing in 2023
+119,680454.7,5209934.6,12.6,11.4,4.4,0.32,0.45,0.42,broadleaf,green ash,standing in 2023
+120,680467.0,5209924.8,13.8,9.7,3.6,0.3,0.46,0.44,broadleaf,black cottonwood,standing in 2023
+121,680474.3,5209926.3,15.8,12.3,4.0,0.24,0.47,0.39,unsure,black cottonwood,standing in 2023
+122,680409.8,5209927.9,8.8,8.6,2.7,0.14,0.47,0.35,evergreen,ponderosa pine,standing in 2023
+123,680482.4,5209927.6,13.6,11.8,2.8,0.29,0.43,0.29,broadleaf,green ash,standing in 2023
+124,680461.9,5209927.0,13.0,8.6,3.4,0.35,0.45,0.41,broadleaf,green ash,standing in 2023
+125,680444.2,5209924.5,2.5,3.9,1.1,0.33,0.36,0.32,broadleaf,shrub or young tree,standing in 2023
+126,680449.2,5209919.4,2.7,3.9,1.2,0.21,0.29,0.32,unsure,shrub or young tree,standing in 2023
+127,680357.5,5209912.3,13.5,11.2,4.2,0.0,0.36,0.29,evergreen,ponderosa pine,standing in 2023
+128,680462.9,5209908.3,2.4,4.7,1.2,0.25,0.34,0.37,broadleaf,shrub or young tree,standing in 2023
+129,680494.3,5209905.7,6.9,10.7,3.0,0.29,0.3,0.16,broadleaf,green ash,standing in 2023
+130,680361.5,5209984.8,7.7,3.2,2.2,0.0,0.43,0.11,evergreen,ponderosa pine,standing in 2023
