@@ -14,6 +14,7 @@ import glob
 import json
 import math
 import os
+from xml.etree import ElementTree
 
 from osgeo import ogr, osr
 
@@ -200,6 +201,19 @@ def faults(got, size):
     return bad
 
 
+def uncoloured(path):
+    """Read the finished file back: every path must carry its own layer's palette colour in both places."""
+    bad, ns = [], "{http://www.w3.org/2000/svg}"
+    colour = {LABEL.get(k, k): COLOURS[k].lower() for k in ORDER}
+    for layer in ElementTree.parse(path).getroot().iter(ns + "g"):
+        want = colour[layer.get("id").removeprefix("layer_")]
+        for p in layer.iter(ns + "path"):
+            style = dict(s.split(":") for s in (p.get("style") or "").split(";") if s)
+            if p.get("fill") != want or style.get("fill") != want:
+                bad.append(f"{p.get('id')}: does not carry its own colour {want}")
+    return bad
+
+
 def svg(size, out, holes=None):
     x, y, _ = frame()
     west, north = x - size / 2, y + size / 2
@@ -207,12 +221,15 @@ def svg(size, out, holes=None):
     bad = faults(got, size)
     body = []
     for k in ORDER:
-        label = LABEL.get(k, k)
-        lines = [f'<path id="{label}_{i}" d="M' + "L".join(f"{a - west:.2f},{north - b:.2f}" for a, b in nodes(g)) + 'Z"/>' for i, g in enumerate(got[k], 1)]
-        body.append(f'<g inkscape:groupmode="layer" inkscape:label="{label}" id="layer_{label}" fill="{COLOURS[k]}" stroke="none">\n' + "\n".join(lines) + "\n</g>")
+        label, colour = LABEL.get(k, k), COLOURS[k].lower()
+        # OPCD's converter reads the colour from each path, not from its layer: without this every surface comes out as Rough
+        look = f'fill="{colour}" style="fill:{colour};fill-opacity:1;stroke:none"'
+        lines = [f'<path id="{label}_{i}" {look} d="M' + "L".join(f"{a - west:.2f},{north - b:.2f}" for a, b in nodes(g)) + 'Z"/>' for i, g in enumerate(got[k], 1)]
+        body.append(f'<g inkscape:groupmode="layer" inkscape:label="{label}" id="layer_{label}" fill="{colour}" stroke="none">\n' + "\n".join(lines) + "\n</g>")
     with open(out, "w") as f:
         f.write(f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" '
                 f'width="{size}mm" height="{size}mm" viewBox="0 0 {size} {size}">\n' + "\n".join(body) + "\n</svg>\n")
+    bad += uncoloured(out)
     print("wrote", out, f"for a {size} m square:", {LABEL.get(k, k): len(v) for k, v in got.items()}, "Left out:", LEFT_OUT)
     print("shape faults:", len(bad), *bad, sep="\n  ")
     return len(bad)

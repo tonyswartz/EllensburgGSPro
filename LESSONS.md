@@ -10,3 +10,4 @@
 - 2026-12-30: When two photo tiles overlap, the blank edge of one can paint over the other. Tell gdal that 0 means no data, and look at the finished picture.
 - 2026-12-30: V4 gives Bunker and Lake an 18 cm inset that fails on sharp corners. `tools/shapes.py svg` rounds them and checks that the inset survives.
 - 2026-12-31: A 1 m ground model fits the greens but makes bunkers up to 20 cm too shallow. A terrain needs samples about every 0.35 m to keep them: 0.7 m is passable, 1.4 m is no better than the 1 m model.
+- 2026-12-31: OPCD's converter ignores a colour set on an SVG layer and turns those shapes into Rough. Put the colour on every path, and check the surface types after converting, not just the outlines.
