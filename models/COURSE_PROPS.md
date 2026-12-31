@@ -12,7 +12,11 @@ Use [course_props.csv](course_props.csv) for both levels of each object. Fir and
 4. The CSV gives EPSG:26910 positions and offsets from the southwest corner (679878.31 E, 5209551.51 N) in [the terrain package](../handoff/terrain_1400m.zip). For a southwest origin with Unity +X east and +Z north use the last two columns for X and Z. In [Jacob’s fitted scene](SURROUNDINGS.md), **Y = navd88_m − 457.663157545**. Use Y 30.136842 for Teal and 30.436842 for the main building. In Blender the buildings follow [the reference OBJ](../tools/terrain.py), with -X east and -Y north. The cart fronts point along local +Z in FBX. Pick their headings on site.
 5. Verify that the main building's north wing points toward the cart lot and Teal's three bays face northeast toward the first tee. The clubhouse entry faces the higher southwest patio. Align the main flat roof to 493.0 m. The pivots are at the low foundation elevations, so snapping their centres to terrain would raise the buildings. The road-side lot nearly covers the rear wall. Check the bank for gaps and the tires for contact after final terrain fitting.
 
-### Clear the cart bays in the terrain
+### Use the detailed bank around both buildings
+
+[ground_clubhouse.asc](../handoff/ground_clubhouse.asc) is a 0.25 m height grid of 680212 to 680296 E, 5209996 to 5210068 N, with the cart bays already cut to 487.80 m. The course grid stops at 680264 E, partway through Teal, and the 1 m model west of it is up to 32 cm off the raw ground points here. This patch keeps 95% of held-out points within 2.5 cm. The ground drops 2.1 to 2.3 m from the patio to the cart lot, about 1 in 3 at its steepest. Do not smooth it, or the hill up to floor 2 and to the white building looks too gentle. The outer 3 m blend into the course grid and the 1 m model. Ground under the buildings is filled in, not measured. Rebuild with `python3 tools/clubhouse_ground.py`.
+
+### Or clear the cart bays by hand
 
 The [course ground grid](../handoff/ground_course.zip) interpolates the bank through the building. It reaches about 488.8 m inside the parking area, enough to bury wheels. The FBX alone cannot cut the terrain. The terrain files in this repo are unchanged.
 
@@ -24,13 +28,14 @@ Use the four corners in [teal_bays.csv](teal_bays.csv) as a closed polygon in X/
 | Clay | 1.23 × 2.36 × 1.85 | 7,064 | 1,448 |
 | Flats | 1.32 × 2.36 × 1.85 | 7,108 | 1,460 |
 | Clubhouse | 38.74 × 44.87 × 5.37 | 7,164 | 1,836 |
-| Teal | 18.47 × 18.20 × 6.86 | 9,856 | 2,040 |
+| Teal | 18.47 × 18.20 × 6.86 | 11,512 | 2,580 |
 
 ## Evidence and estimates
 
 - [Survey and licences](../data/SOURCES.md) and [surroundings](../handoff/surroundings.json) supply the two main building roof outlines and 493.0 and 492.7 m roof levels, the cart spots and the initial clubhouse location. Ground returns near the wing drop to about 488.2 m. The main course-side wall meets grade near 490.1 m and the road-side lot is about 492.5 m. Skirts extend down to meet the slope.
 - The 2019 USGS 3DEP roof points on building 12 extend past its automatic 9.5 × 11.1 m rectangle. Fitting the two slopes near 680263.45 E, 5210023.65 N gave gradients of about ±(0.21, 0.26) and a ridge near 494.62 m. The model rounds the run to 6.05 m per side, the pitch to 1 in 3 and the ridge length to 13.9 m. The shifted July 2023 USDA NAIP view confirms the teal gable orientation and white main building roof. Both datasets are US public domain.
-- Tony confirmed the two stories and carts underneath. The tee-side ground is about 487.8 m and the patio about 490.1 m. The upper floor at 490.2 m is inferred. The three openings, timber posts, four parked carts, window banks and patio entrance are an interpretation. No balcony, signs or logos were added.
+- Tony confirmed the two stories and carts underneath. The tee-side ground is about 487.8 m and the patio about 490.1 m. The upper floor at 490.2 m is inferred. The three openings, timber posts, four parked carts, window banks and patio entrance are an interpretation. No signs or logos were added. Returns at 487.8 m and at cart-roof height inside the bays agree with open parking.
+- Tony also described the upstairs deck with a door. The lidar shows it on the north-west end: a level floor at 490.33 m, 8.9 m long, ending 7.83 m from the pivot, with rail returns 0.7 to 0.85 m above it. The ground falls from 490.0 m at its hill end to 488.3 m at the first-tee end, so that end hangs about 2 m above the slope. Returns under the eaves put the end walls about 6.05 m from the pivot, so the walls and `teal_bays.csv` moved in by 0.37 m. The double door's place in the wall, the posts, boards, pickets and two steps are guesses.
 - The [club photos](https://www.ellensburggolfclub.com/) show a cart but did not confirm the exterior elevations. Wall finishes, window and door layouts, roof accessories, benches, cart bodies, colours, damage and parking angles are estimates or artistic choices. Tony marked the spot on 7. Both lot positions are approximate. All geometry and procedural textures are original under the [repo licence](../LICENSE). No photos are used as textures.
 - Blender inspection only. Unity import, final ground contact, GSPro appearance, ball interaction and 4K performance remain untested.
 

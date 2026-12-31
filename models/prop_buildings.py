@@ -161,8 +161,12 @@ def main_building(data, low):
 
 # Teal's local +X faces the white tee. +Y runs along the ridge toward the NW.
 TEAL_FRAME = Matrix.Rotation(atan2(.7766,.63),4,'Z')
-BAY_BACK, BAY_FRONT, BAY_END = 1.20, 5.52, 6.42
+BAY_BACK, BAY_FRONT, BAY_END = 1.20, 5.52, 6.05  # end walls from lidar returns under the eaves
+BAY = 3.95  # spacing of the three openings
+POSTS = (-BAY_END+.24, -BAY/2, BAY/2, BAY_END-.24)
 SLAB, UPPER = .085, 2.40
+# Upstairs deck on the NW end, measured: top 490.33 m, tee end 5.20, hill end -3.70, outer edge 7.83 from the pivot.
+DECK_TOP, DECK_TEE, DECK_HILL, DECK_OUT, RAIL = 490.33-TEAL[2], 5.20, -3.70, 7.83, .80
 PARKED = ((3.91,-4.93,.024), (3.73,-3.18,-.061), (3.98,.48,.073), (3.80,4.04,-.04))
 
 
@@ -210,7 +214,7 @@ def cart_bays(m):
     for s in (-1,1):
         box(((front+back)/2,s*(end-.099),1.14),(front-back,.198,2.28),"brick")
     box((front,0,2.242),(.369,2*end,.237),"frame")
-    for y in (-6.18,-2.06,2.06,6.18):
+    for y in POSTS:
         box((front-.118,y,1.13),(.259,.253,2.216),"wood")
         box((front-.107,y,.33),(.41,.423,.66),"brick")
         box((front-.107,y,.672),(.457,.472,.071),"sill")
@@ -222,11 +226,58 @@ def cart_bays(m):
                 if abs(y+s*.67)<end:
                     m.beam((front-.121,y,1.72),(front-.121,y+s*.67,2.16),.119,"wood")
     if not m.low:
-        for y in (-4.12,0,4.12):
+        for y in (-BAY,0,BAY):
             box((3.31,y,2.19),(1.22,.177,.069),"trim")
             box((back+.12,y,1.43),(.09,1.04,.56),"vent")
     for n,pose in enumerate(PARKED):
         parked_cart(m,pose,n)
+
+
+def deck(m):
+    """Measured platform and rail height. Posts, boards, pickets and steps are illustrative."""
+    m.transform = TEAL_FRAME
+    box, top = m.box, DECK_TOP
+    mid, wide = (DECK_TEE+DECK_HILL)/2, DECK_TEE-DECK_HILL
+    y0 = BAY_END+.10
+    # Boards run along the wall. The low model has one slab of the same outline.
+    if m.low:
+        box((mid,(y0+DECK_OUT)/2,top-.02),(wide,DECK_OUT-y0,.04),"wood")
+    else:
+        n = 11
+        pitch = (DECK_OUT-y0)/n
+        for i in range(n):
+            box((mid,y0+(i+.5)*pitch,top-.019),(wide,pitch-.012,.038),"wood")
+        for i in range(12):
+            box((DECK_HILL+.06+i*(wide-.12)/11,(y0+DECK_OUT)/2,top-.14),(.05,DECK_OUT-y0-.10,.20),"frame")
+    box((mid,DECK_OUT-.03,top-.165),(wide,.06,.25),"trim")
+    for x in (DECK_HILL+.03,DECK_TEE-.03):
+        box((x,(y0+DECK_OUT)/2,top-.165),(.06,DECK_OUT-y0,.25),"trim")
+    # Carrying posts reach below the measured bank, which is 490.0 to 488.3 m along the outer edge.
+    for x in (DECK_HILL+.12,-.72,2.24,DECK_TEE-.12):
+        box((x,DECK_OUT-.14,(top-.29+.25)/2),(.14,.14,top-.29-.25),"wood")
+        if not m.low and x > 0:
+            for s in (-1,1):
+                if DECK_HILL < x+s*.6 < DECK_TEE:
+                    m.beam((x,DECK_OUT-.14,top-.95),(x+s*.6,DECK_OUT-.14,top-.32),.085,"wood")
+    # Rail on the outer and tee sides. The hill end stays open for two steps from the patio grade.
+    outer, end = DECK_OUT-.06, DECK_TEE-.06
+    for x in [DECK_HILL+.06+i*(wide-.12)/6 for i in range(7)]:
+        box((x,outer,top+RAIL/2),(.09,.09,RAIL),"trim")
+    for z,h in ((RAIL-.02,.045),(.11,.05)):
+        d = .14 if z > .5 else .05
+        box((mid,outer,top+z),(wide,d,h),"trim")
+        box((end,(y0+outer)/2,top+z),(d,outer-y0,h),"trim")
+    box((end,y0+.05,top+RAIL/2),(.09,.09,RAIL),"trim")
+    if m.low:
+        for i in range(1,18):
+            box((DECK_HILL+i*wide/18,outer,top+.44),(.045,.03,.62),"trim")
+    else:
+        for i in range(1,72):
+            box((DECK_HILL+.06+i*(wide-.12)/72,outer,top+.44),(.026,.026,.62),"trim")
+        for i in range(1,13):
+            box((end,y0+.05+i*(outer-y0-.05)/13,top+.44),(.026,.026,.62),"trim")
+    for i in range(2):
+        box((DECK_HILL-.15-.30*i,(y0+DECK_OUT)/2,(top-.13*(i+1)+1.95)/2),(.30,1.1,top-.13*(i+1)-1.95),"slab")
 
 
 def teal(low):
@@ -241,6 +292,7 @@ def teal(low):
     wall, end = BAY_FRONT, BAY_END
     h = peak-wall/3-.145
     cart_bays(m)
+    deck(m)
     m.transform = local
     box((0,0,(h+UPPER)/2),(2*wall,2*end,h-UPPER),"wall")
     # Roof infill, extruded toward -Y.
@@ -269,7 +321,12 @@ def teal(low):
         if i in (1,3):
             box((0,.063,h+.439),(1.059,.13,.694),"vent")
             for x in (-3.54,0,3.54):
-                window(m,x,3.011,2.22,1.311)
+                if i == 3 or x:
+                    window(m,x,3.011,2.22,1.311)
+            if i == 1:
+                # Pair of glazed doors from the main upstairs room onto the deck.
+                for s in (-1,1):
+                    window(m,s*.50,DECK_TOP+.03,.92,2.04,True)
             if not low:
                 for s in (-1,1):
                     m.beam((0,.133,h+1.642),(s*3.35,.133,h),.116,"wood")
@@ -285,17 +342,17 @@ def teal(low):
             continue
         # Three wide banks of windows above the open cart bays.
         box((0,.174,2.495),(w+.144,.44,.078),"trim")
-        for x in (-4.12,0,4.12):
+        for x in (-BAY,0,BAY):
             for s in (-1,1):
                 window(m,x+s*.925,2.914,1.705,1.466)
             box((x,.096,2.688),(3.638,.15,.24),"wood")
             if not low:
                 for k in range(-5,6):
                     box((x+k*.306,.185,2.688),(.038,.054,.241),"sill")
-        for y in (-6.18,-2.06,2.06,6.18):
+        for y in POSTS:
             box((y,.14,3.626),(.145,.255,2.212),"frame")
             if not low:
                 m.beam((y,.156,4.231),(y,.52,4.604),.097,"wood")
         for s in (-1,1):
-            box((s*6.315,.192,h/2),(.103,.104,h),"seam")
+            box((s*(BAY_END-.105),.192,h/2),(.103,.104,h),"seam")
     return m

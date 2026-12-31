@@ -14,7 +14,8 @@ sys.path.insert(0,str(ROOT))
 from prop_mesh import atlas
 from prop_carts import cart
 from prop_buildings import (main_building, teal, CLUB, TEAL, TEAL_FRAME,
-                            BAY_BACK, BAY_FRONT, BAY_END, SLAB, PARKED)
+                            BAY_BACK, BAY_FRONT, BAY_END, SLAB, PARKED,
+                            DECK_TOP, DECK_TEE, DECK_HILL, DECK_OUT)
 
 SURVEY = json.loads((ROOT.parent/"handoff"/"surroundings.json").read_text())
 ASSETS = ("Fir", "Clay", "Flats", "Clubhouse", "Teal")
@@ -83,6 +84,11 @@ def check(index, low, path, texture):
             assert hit(7,y,.55,(-1,0,0)).x < BAY_BACK+.20
             assert abs(hit(5.27,y,1,(0,0,-1)).z-SLAB) < .001
         assert abs(hit(0,0,8,(0,0,-1)).z+TEAL[2]-494.664)<.001
+        # The measured deck: level to its edges, open air under the tee end, doors in the wall behind it.
+        for x in (DECK_HILL+.20,.8,DECK_TEE-.20):
+            assert abs(hit(x,DECK_OUT-.25,3.2,(0,0,-1)).z-DECK_TOP) < .003
+        assert BAY_END-.02 < hit(DECK_TEE-.6,9.5,1.6,(0,-1,0)).y < BAY_END+.02
+        assert BAY_END+.10 < hit(.45,DECK_OUT-.3,DECK_TOP+1.5,(0,-1,0)).y < BAY_END+.20
     mat, = data.materials
     img, = [node.image for node in mat.node_tree.nodes if node.type == 'TEX_IMAGE']
     assert Path(bpy.path.abspath(img.filepath)).resolve() == texture
