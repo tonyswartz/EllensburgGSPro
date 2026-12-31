@@ -80,6 +80,7 @@ The hole 4 back tees and the 7 white tee were cleared or rebuilt after the 2019 
 
 ## Terrain package
 
+- `handoff/ground_8_9.zip` is a 0.25 m ground grid for holes 8 and 9, fitted to the raw 2019 lidar points (`tools/detail.py`). In the bunkers 95% of raw points lie within 2.8 to 3.8 cm of it, against 9.5 to 17 cm for the 1 m model. On the greens it is 1.5 cm against 2.1 to 2.5 cm. Those points were also used in the fit; the held-out test on the same method is above. It uses the 1 m model on the water and its banks, and joins it at the edge within 1.5 cm.
 - `handoff/terrain_1400m.zip` has a ground mesh for Blender, a Unity heightmap and an aerial picture of the 1,400 m square agreed with the build track.
 - The ground was checked against about 200,000 raw survey points on the course: 68% within 2 cm, 95% within 7 cm. The larger misses are on banks and bunker lips, so use `handoff/greens/` there.
 - Nobody has opened it in Blender or Unity yet. OPCD supplies the real terrain. This is for lining shapes up, and as a fallback.
