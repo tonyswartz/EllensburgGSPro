@@ -84,9 +84,19 @@ SEEN = [(680374.3, 5210040.5, "GONE: removed between July 2021 and July 2023"), 
         (680403.4, 5209981.9, "PART OF the tree at 680397.2, 5209985.6: no trunk of its own"),
         (680398.1, 5209979.3, "PART OF the tree at 680397.2, 5209985.6: no trunk of its own")]
 
-# Position and note, for crowns whose centre is over the water.
+# Position and note, for crowns whose trunk is not under the centre.
 CHECKED = [(680334.7, 5210268.0, "crown hangs over the canal: put the trunk on the bank near 680338.0, 5210269.1"),
-           (680341.1, 5210263.9, "crown hangs over the canal: put the trunk on the bank near 680343.4, 5210262.8")]
+           (680341.1, 5210263.9, "crown hangs over the canal: put the trunk on the bank near 680343.4, 5210262.8"),
+           # trunks picked from the lowest lidar returns, within a metre or two
+           (680544.3, 5210639.0, "trunk estimate 680541.1, 5210639.5: in the tree row west of the pad"),
+           (680794.8, 5210299.2, "trunk estimate 680790.6, 5210303.4: north-west of the pad and shared with the smaller crown there"),
+           (680937.4, 5210290.0, "nothing below 3 m within 4 m of the centre, so the pad is clear underneath: trunk estimate 680930.6, 5210288.0"),
+           (680941.0, 5210276.8, "almost nothing below 3 m within 4 m of the centre, so the pad is clear underneath: trunk estimate 680937.5, 5210272.3"),
+           (680669.1, 5210245.0, "a real tree standing alone, seen in all four photos: trunk estimate 680667.8, 5210248.1"),
+           (680242.7, 5210042.3, "trunk estimate 680241.7, 5210038.3: in the courtyard south-west of the north wing, crown over its roof"),
+           (680850.9, 5210315.2, "several stems: strongest at 680857.1, 5210316.7 and 680854.7, 5210318.4"),
+           (680933.7, 5210330.9, "several stems: strongest at 680935.9, 5210335.7 and 680937.5, 5210335.7"),
+           (680549.6, 5210738.7, "trunk estimate 680548.2, 5210739.2")]
 BROADLEAF = [(680334.7, 5210268.0), (680354.5, 5210267.1), (680363.6, 5210265.7), (680379.8, 5210263.5), (680407.4, 5209960.0)]  # dense, but round and leafy in the photos
 
 
