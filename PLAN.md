@@ -40,6 +40,8 @@ Green fairways and greens, some worn and dry spots, nothing manicured like a res
 | `handoff/surroundings.json` | Survey | Buildings, bridge decks, power line |
 | `handoff/ground_8_9.zip` | Survey | One seamless 0.25 m ground grid for holes 8 and 9. Use it in place of the 1 m terrain there, so bunkers keep their depth |
 | `handoff/ground_course.zip` | Survey | The same grid for all nine holes. Inside the 8 and 9 patch it is identical, apart from that patch's outer 6 m, where the old one fades out |
+| `handoff/water_bed.zip`, `handoff/water_levels.csv` | Survey | Ground under the water and the July water heights. See [models/WATER.md](models/WATER.md) |
+| `handoff/mower_route_2.csv`, `handoff/mower_route_7.csv` | Survey | Where the man on the mower drives. See [models/MOWER.md](models/MOWER.md) |
 | `handoff/terrain_1400m.zip` | Survey | Ground mesh, Unity heightmap and aerial picture of the agreed square |
 | `shapes/*.geojson` | Survey | The master shapes, with a source and confidence for each |
 | `captures/` | Build | GSPro screenshots, with frame rate, resolution and graphics card |

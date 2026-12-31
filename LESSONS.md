@@ -18,3 +18,4 @@
 - 2026-12-31: Look at the raw points before guessing. The highway wires were first noted as "wires at about 13 m", but the lidar holds all 13 poles, 5 wires and their sag.
 - 2026-12-31: Export every FBX with Blender's usual axis header (`-Z` forward, `Y` up) and turn the mesh instead. Blender's importer hides a wrong turn, so check the numbers in the file, then stand all the models together over the aerial photo.
 - 2026-12-31: Tony identified the teal-roofed building as the two-story clubhouse with carts below. The terrain grid interpolates through that space. Check a bank against both floor elevations and leave room for open bays. See [placement and bay clearance](models/COURSE_PROPS.md#clear-the-cart-bays-in-the-terrain).
+- 2026-12-31: Lidar ground stops at the water's surface, so water laid at the measured height is buried. Lower the bed, and set the water to the July level read off the photos. See [models/WATER.md](models/WATER.md).

@@ -5,7 +5,7 @@
     python3 tools/far_hills.py --check [--cache DIR]  only compares the shape with the USGS heights
 
 Heights are USGS 3DEP 1/3 arc-second, colours USDA NAIP through the USGS image service. Both are public domain.
-Writes models/far_hills/FarHills.fbx and four textures. The land out to 62 km is pulled in to 9.4 km, for cameras that
+Writes models/far_hills/FarHills.fbx and four textures. The land out to 95 km is pulled in to 9.5 km, for cameras that
 stop drawing far away. Seen from the middle of the course every ridge keeps its direction and height in the sky.
 """
 import json
@@ -21,8 +21,12 @@ CX, CY = 680578.31, 5210251.51  # middle of the 1,400 m square
 WEST, SOUTH, ZERO = 679878.31, 5209551.51, 457.663157545  # the build track's scene corner and zero height
 EYE = 476.0  # eye height near the middle of the course
 EDGE = 1666.0  # half the build track's outer terrain square
-SPOKES, RINGS, SECTORS = 720, 110, 4
-START, END = 1500.0, 62000.0
+SPOKES, SECTORS = 1080, 4
+START, FAR, END = 1500.0, 30000.0, 95000.0
+NEAR_RINGS, FAR_RINGS = 90, 130  # close rings widen with distance, the far ones are 500 m apart so no peak is skipped
+RINGS = NEAR_RINGS + FAR_RINGS
+HAZE = 95000.0  # metres. A clear day: the Stuart Range, 53 km off, keeps over half its own colour
+PHOTO = 96000  # half the side of the wide photo, metres
 BEND = 6371000 / 0.87  # earth radius, stretched for normal refraction
 NAMES = ("north_east", "south_east", "south_west", "north_west")
 
@@ -30,14 +34,14 @@ NAMES = ("north_east", "south_east", "south_west", "north_west")
 def rings():
     """Metres from the middle, spoke by ring. The inner rings are square, like the terrain they sit under."""
     az = np.arange(SPOKES + 1) * 2 * np.pi / SPOKES
-    d = START * (END / START) ** (np.arange(RINGS) / (RINGS - 1))
+    d = np.r_[START * (FAR / START) ** (np.arange(NEAR_RINGS) / NEAR_RINGS), np.linspace(FAR, END, FAR_RINGS)]
     square = 1 / np.maximum(abs(np.sin(az)), abs(np.cos(az)))
     k = np.clip((5000 - d) / 3400, 0, 1)
     return az, d[None] * (1 + (square[:, None] - 1) * k[None])
 
 
 def pulled_in(d):
-    return np.where(d <= 2500, d, 2500 + 2000 * np.log1p(np.maximum(d - 2500, 0) / 2000))
+    return np.where(d <= 2500, d, 2500 + 1750 * np.log1p(np.maximum(d - 2500, 0) / 1750))
 
 
 def heights(cache):
@@ -46,7 +50,7 @@ def heights(cache):
     gdal.SetConfigOption("GDAL_HTTP_TIMEOUT", "60")
     url = "/vsicurl/https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/{0}/USGS_13_{0}.tif"
     got = {}
-    for name, half, res in (("mid", 14000, 20), ("wide", 70000, 100)):
+    for name, half, res in (("mid", 14000, 20), ("wide", 100000, 100)):
         path = os.path.join(cache, name + ".tif")
         if not os.path.exists(path):
             tiles = [url.format(f"n{n}w{w}") for n in (47, 48) for w in (120, 121, 122)]
@@ -97,7 +101,7 @@ def mosaic(cache, key, n, half):
 def textures(cache):
     """Pictures laid out by direction (across) and ring (up), with the blue haze of distance painted in."""
     from PIL import Image
-    mid, wide = mosaic(cache, "m", 4, 14000), mosaic(cache, "w", 2, 62000)
+    mid, wide = mosaic(cache, "m", 4, 14000), mosaic(cache, "x", 4, PHOTO)
     az0, d0 = rings()
     w, h = 4096, 1024
     for s, name in enumerate(NAMES):
@@ -106,11 +110,11 @@ def textures(cache):
         F, Q = np.meshgrid(f, r)
         a, d = F * 2 * np.pi / SPOKES, bilinear(d0.astype(np.float32), Q, F)
         e, n = d * np.sin(a), d * np.cos(a)
-        far = bilinear(wide, (e + 62000) / 31 - .5, (62000 - n) / 31 - .5)
+        far = bilinear(wide, (e + PHOTO) / 24 - .5, (PHOTO - n) / 24 - .5)
         near = bilinear(mid, (e + 14000) / 3.5 - .5, (14000 - n) / 3.5 - .5)
         k = np.clip((13500 - np.maximum(abs(e), abs(n))) / 1500, 0, 1)[..., None]
         rgb = near * k + far * (1 - k)
-        haze = (1 - np.exp(-d / 38000))[..., None]
+        haze = (1 - np.exp(-d / HAZE))[..., None]
         rgb = rgb * (1 - haze) + np.array([158, 180, 208]) * haze
         Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).save(os.path.join(OUT, f"far_hills_{name}.jpg"), quality=88)
 
@@ -134,7 +138,7 @@ def geometry(at):
     # The first rings tuck under the terrain's edge, then rise to the real ground by 2.4 km.
     z = bent - np.interp(reach, [START, EDGE - 20, EDGE + 20, 2400], [25, 10, 5, 0])
     seen = np.zeros(d.shape, bool)
-    look = np.r_[np.arange(100, 14000, 40), np.arange(14000, 64000, 200)]
+    look = np.r_[np.arange(100, 14000, 40), np.arange(14000, 97000, 200)]
     for ex, ey, ez in eyes(at):
         a = np.radians(np.arange(0, 361, 1.0))
         line = at(ex + np.outer(np.sin(a), look), ey + np.outer(np.cos(a), look)) - look ** 2 / 2 / BEND
@@ -158,9 +162,9 @@ def geometry(at):
 
 def compare(at, v, cell):
     """How high the ridges stand from the course, in the model and in the USGS heights."""
-    look = np.r_[np.arange(1800, 14000, 20), np.arange(14000, 62000, 100)]
+    look = np.r_[np.arange(1800, 14000, 20), np.arange(14000, 95000, 100)]
     a = np.radians(np.arange(.25, 360, .5))
-    for name, spot in (("middle", (CX, CY)), ("2 white", None), ("3 white", None), ("8 white", None), ("9 white", None)):
+    for name, spot in (("middle", (CX, CY)), ("2 white", None), ("3 white", None), ("4 white", None), ("8 white", None), ("9 white", None)):
         if spot is None:
             h, s = name.split()
             with open(os.path.join(ROOT, "course_data", "tees.json")) as f:
@@ -177,6 +181,9 @@ def compare(at, v, cell):
         np.maximum.at(top, (np.degrees(np.arctan2(dx, dy)) % 360 / .5).astype(int) % 720, up)
         off = abs(top - real)[top > -5]
         print(f"{name:8} skyline off by {np.median(off):.2f} deg at the middle, 95% within {np.percentile(off, 95):.2f}; real skyline up to {real.max():.1f} deg")
+        if name == "4 white":
+            k = (np.degrees(a) > 308) & (np.degrees(a) < 346)
+            print(f"         toward the fairway, 308 to 346 degrees: mountains up to {real[k].max():.1f} deg, model up to {top[k].max():.1f}, off by {np.median(abs(top - real)[k]):.2f} at the middle")
 
 
 def blender(path):

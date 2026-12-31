@@ -66,6 +66,7 @@ The hole 4 back tees and the 7 white tee were cleared or rebuilt after the 2019 
 ## Water
 
 - The canal, the Yakima River and two ponds come from the lidar and match the photos. Outlines are for the November 2019 water level. Summer may be higher.
+- July levels are estimated from the 2021 and 2023 photos: about 0.45 m higher in the canal beside the course and 0.2 m in the river. See [models/WATER.md](../models/WATER.md).
 - Canal water falls from about 485.8 m to 485.1 m beside the course. Its outline is broken where the lidar shows a structure, such as the gate below the hole 1 bridge.
 - Five ditches are drawn as lines with a made-up 1.5 m width. Whether they hold water in summer is not known, so they are left out of the SVG.
 
