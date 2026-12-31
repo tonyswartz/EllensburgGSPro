@@ -7,7 +7,7 @@
  "axes": "Unity: x = metres east of west, y = metres above height zero, z = metres north of south",
  "files": {
   "buildings_near.fbx": {
-   "triangles": 3114,
+   "triangles": 40472,
    "objects": {
     "building_03": [
      377.29,
@@ -242,7 +242,7 @@
    }
   },
   "buildings_far.fbx": {
-   "triangles": 2718,
+   "triangles": 8968,
    "objects": {
     "building_01": [
      272.64,

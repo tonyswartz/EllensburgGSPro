@@ -119,6 +119,30 @@ def roof(p, r):
     return d
 
 
+def chimneys(p, d):
+    """Small upright things standing out of a fitted roof. p is x, y, z in the roof's own directions."""
+    x0, y0, x1, y1 = d["rect"]
+    W, H, cx, cy, off = x1 - x0, y1 - y0, (x0 + x1) / 2, (y0 + y1) / 2, d["ridge_offset"]
+    k = (p[:, 0] > x0 + .5) & (p[:, 0] < x1 - .5) & (p[:, 1] > y0 + .5) & (p[:, 1] < y1 - .5)
+    x, y, z = p[k].T
+    if d["kind"] == "flat" or d["misfit_m"][1] > .8 or not len(x):
+        return []
+    f = {"gable_x": H / 2 * (1 + 2 * abs(off)) - abs(y - cy - off * H), "gable_y": W / 2 * (1 + 2 * abs(off)) - abs(x - cx - off * W),
+         "hip": np.minimum(np.minimum(x - x0, x1 - x), np.minimum(y - y0, y1 - y))}[d["kind"]]
+    r = z - d["eave"] - d["pitch"] * f
+    q, r = np.c_[x, y][r > .4], r[r > .4]
+    out = []
+    while len(q):
+        near = np.hypot(*(q - q[r.argmax()]).T) < 1.3
+        g, h = q[near], r[near]
+        wide = np.ptp(g, axis=0)
+        if len(g) >= 5 and wide.max() < 1.7 and h.max() < 2.2 and near.sum() > .6 * (np.hypot(*(q - g.mean(0)).T) < 3).sum():
+            out.append({"x": round(float(np.median(g[:, 0])), 2), "y": round(float(np.median(g[:, 1])), 2), "above_roof": round(float(np.percentile(h, 90)), 2),
+                        "size": [round(float(max(.4, v)), 2) for v in wide], "points": int(len(g))})
+        q, r = q[~near], r[~near]
+    return out
+
+
 def photo_colour(survey, poly):
     for year, (dx, dy) in PHOTOS.items():
         parts = [os.path.join(survey, f) for f in sorted(os.listdir(survey)) if f.startswith("naip_" + year)]
@@ -157,7 +181,7 @@ def buildings(survey, ground, tmp):
             k = (abs(t) < abs(local).max(0) + 1).all(1) & np.isin(p[:, 3], (1, 6, 17, 20)) & (p[:, 2] - g > 1.8) & (p[:, 2] - g < b["ridge_m"] + 1.0)
             q = np.c_[t, p[:, 2]][k]
             boxes = rectangles(local) if r is c else [[*local.min(0), *local.max(0)]]
-            parts += [{"mid": np.round(mid, 2).tolist(), "along": np.round(u, 5).tolist(), **d} for d in (roof(q, x) for x in boxes) if d]
+            parts += [{"mid": np.round(mid, 2).tolist(), "along": np.round(u, 5).tolist(), **d, "chimneys": chimneys(q, d)} for d in (roof(q, x) for x in boxes) if d]
         rgb, year = photo_colour(survey, o)
         gr = ground(o[:, 0], o[:, 1])
         out.append({"id": b["id"], "mid": np.round(c.mean(0), 2).tolist(), "ground": [round(float(gr.min()), 2), round(float(gr.max()), 2)],

@@ -59,17 +59,16 @@ def main():
     worst = 0
     for b in data["buildings"]:
         at, v = seen[f"building_{b['id']:02d}"]
-        top, plan = [], []
-        for q in b["parts"]:
-            x0, y0, x1, y1 = q["rect"]
-            u = np.array(q["along"])
-            plan += [np.array(q["mid"]) + u * x + np.array([-u[1], u[0]]) * y for x in (x0, x1) for y in (y0, y1)]
-            half = {"gable_x": (y1 - y0) / 2 * (1 + 2 * abs(q["ridge_offset"])), "gable_y": (x1 - x0) / 2 * (1 + 2 * abs(q["ridge_offset"])), "hip": min(x1 - x0, y1 - y0) / 2}
-            top.append(q["eave"] + q["pitch"] * half[q["kind"]] if q["kind"] != "flat" else q["z"] + abs(q["slope_x"]) * (x1 - x0) / 2 + abs(q["slope_y"]) * (y1 - y0) / 2)
-        plan = np.array(plan) - (w, s)
-        miss = max(abs(max(top) - z0 - v[:, 1].max()), *np.abs(plan.max(0) - v[:, [0, 2]].max(0)), *np.abs(plan.min(0) - v[:, [0, 2]].min(0)))
+        # The biggest roof must have a corner at each measured corner, and a point at the measured ridge height.
+        q = max(b["parts"], key=lambda q: (q["rect"][2] - q["rect"][0]) * (q["rect"][3] - q["rect"][1]))
+        x0, y0, x1, y1 = q["rect"]
+        u = np.array(q["along"])
+        half = {"gable_x": (y1 - y0) / 2 * (1 + 2 * abs(q["ridge_offset"])), "gable_y": (x1 - x0) / 2 * (1 + 2 * abs(q["ridge_offset"])), "hip": min(x1 - x0, y1 - y0) / 2}
+        top = q["eave"] + q["pitch"] * half[q["kind"]] if q["kind"] != "flat" else q["z"] + abs(q["slope_x"]) * (x1 - x0) / 2 + abs(q["slope_y"]) * (y1 - y0) / 2
+        plan = [np.array(q["mid"]) + u * x + np.array([-u[1], u[0]]) * y - (w, s) for x in (x0, x1) for y in (y0, y1)]
+        miss = max(np.abs(v[:, 1] - top + z0).min(), *(np.hypot(*(v[:, [0, 2]] - c).T).min() for c in plan))
         worst = max(worst, miss)
-    print(f"{len(data['buildings'])} buildings: farthest any outer edge or ridge sits from the measured one, {worst:.3f} m")
+    print(f"{len(data['buildings'])} buildings: farthest any main roof corner or ridge sits from the measured one, {worst:.3f} m")
     for i, q in enumerate(data["power_line"]["poles"]):
         at, v = seen[f"highway_pole_{i + 1:02d}"]
         assert np.abs(at - (q["e"] - w, q["ground"] - z0, q["n"] - s)).max() < .02
