@@ -16,6 +16,8 @@ Use [course_props.csv](course_props.csv) for both levels of each object. Fir and
 
 [ground_clubhouse.asc](../handoff/ground_clubhouse.asc) is a 0.25 m height grid of 680212 to 680296 E, 5209996 to 5210068 N, with the cart bays already cut to 487.80 m. The course grid stops at 680264 E, partway through Teal, and the 1 m model west of it is up to 32 cm off the raw ground points here. This patch keeps 95% of held-out points within 2.5 cm. The ground drops 2.1 to 2.3 m from the patio to the cart lot, about 1 in 3 at its steepest. Do not smooth it, or the hill up to floor 2 and to the white building looks too gentle. The outer 3 m blend into the course grid and the 1 m model. Ground under the buildings is filled in, not measured. Rebuild with `python3 tools/clubhouse_ground.py`.
 
+The cart lot in front of the bays is gravel, not grass. Its outline, the patio and the car park are in [clubhouse.geojson](../shapes/clubhouse.geojson) and the Concrete layer of [course.svg](../handoff/course.svg). The bank under the deck and the courtyard are grass.
+
 ### Or clear the cart bays by hand
 
 The [course ground grid](../handoff/ground_course.zip) interpolates the bank through the building. It reaches about 488.8 m inside the parking area, enough to bury wheels. The FBX alone cannot cut the terrain. The terrain files in this repo are unchanged.

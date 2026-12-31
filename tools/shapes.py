@@ -163,7 +163,9 @@ def layers(size, holes=None):
         out[k] = low
     # Rough: a band around everything in play, carried up to any water within 15 m and 2 m under it.
     # Pieces with nothing in play are dropped, so no thin strips are left on a far bank.
-    play = joined([out[k] for k in ORDER[1:-1]])
+    # The car park and cart lot do not count as play, or rough would run across the highway.
+    lots = joined([g for p, g in shapes() if p.get("lot")]).Buffer(1.5)
+    play = joined([out[k] for k in ORDER[1:-1]]).Difference(lots)
     lake = out["water"]
     band = play.Buffer(ROUGH + 15).Buffer(-15).Union(lake).Buffer(15).Buffer(-15).Intersection(play.Buffer(ROUGH + 25))
     keep = [solid(q.Buffer(2)).Intersection(q.Union(lake)) for q in polygons(band.Difference(lake)) if q.Intersects(play)]
