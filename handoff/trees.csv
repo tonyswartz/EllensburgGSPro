@@ -827,7 +827,7 @@ id,e,n,height_m,crown_m,crown_base_m,light_through,green_2019,green_2023,kind,sp
 826,680707.2,5210475.3,6.6,11.9,1.2,0.25,0.43,0.4,broadleaf,green ash,26.4,
 827,680874.5,5210475.0,4.5,2.7,1.1,0.19,0.42,0.32,unsure,shrub or young tree,52.4,
 828,680724.8,5210474.3,20.1,17.2,1.6,0.17,0.55,0.49,unsure,open,31.5,
-829,680765.2,5210474.2,21.4,8.7,6.3,0.3,0.43,0.36,broadleaf,green ash,9.9,
+829,680765.2,5210474.2,21.4,8.7,6.3,0.3,0.43,0.36,broadleaf,GONE: removed between November 2019 and July 2021,9.9,seen in the photos
 830,680551.1,5210474.0,14.7,14.9,1.9,0.14,0.43,0.3,unsure,open,60.9,
 831,680732.9,5210473.0,21.4,7.2,2.2,0.22,0.55,0.46,column,Lombardy poplar,36.9,
 832,680840.2,5210472.9,8.5,4.2,1.6,0.27,0.54,0.38,broadleaf,green ash,18.9,
@@ -840,7 +840,7 @@ id,e,n,height_m,crown_m,crown_base_m,light_through,green_2019,green_2023,kind,sp
 839,680257.3,5210469.9,4.2,4.6,1.3,0.46,0.38,0.32,broadleaf,shrub or young tree,231.7,
 840,680857.8,5210469.8,13.4,6.5,1.2,0.44,0.43,0.46,broadleaf,green ash,35.1,
 841,680909.3,5210469.5,22.7,14.0,2.5,0.22,0.47,0.43,unsure,open,85.6,
-842,680759.2,5210469.4,21.3,8.2,8.0,0.37,0.42,0.26,broadleaf,green ash,17.5,
+842,680759.2,5210469.4,21.3,8.2,8.0,0.37,0.42,0.26,broadleaf,GONE: removed between November 2019 and July 2021,17.5,seen in the photos
 843,680868.3,5210468.7,28.3,10.9,4.3,0.08,0.35,0.33,evergreen,ponderosa pine,45.2,
 844,680748.7,5210468.4,24.1,11.2,2.0,0.18,0.51,0.39,unsure,open,27.4,
 845,680847.4,5210468.0,13.7,5.2,1.7,0.21,0.57,0.38,column,Lombardy poplar,24.5,
@@ -860,7 +860,7 @@ id,e,n,height_m,crown_m,crown_base_m,light_through,green_2019,green_2023,kind,sp
 859,680237.2,5210461.6,2.9,7.5,1.3,0.05,-0.09,0.01,evergreen,shrub or young tree,233.9,
 860,680864.7,5210460.8,26.4,10.0,1.8,0.17,0.4,0.31,column,Lombardy poplar,41.1,
 861,680891.5,5210460.6,12.0,3.8,2.2,0.2,0.53,0.55,column,Lombardy poplar,66.0,
-862,680760.5,5210460.5,20.2,9.0,4.7,0.31,0.41,0.3,broadleaf,green ash,18.3,
+862,680760.5,5210460.5,20.2,9.0,4.7,0.31,0.41,0.3,broadleaf,GONE: removed between November 2019 and July 2021,18.3,seen in the photos
 863,680257.7,5210459.5,5.5,4.9,1.4,0.37,0.3,0.32,broadleaf,shrub or young tree,222.2,
 864,680584.8,5210459.4,8.0,8.1,3.0,0.34,0.5,0.44,broadleaf,green ash,31.3,
 865,680905.7,5210458.1,25.0,9.1,2.9,0.23,0.51,0.44,column,Lombardy poplar,75.7,
@@ -890,7 +890,7 @@ id,e,n,height_m,crown_m,crown_base_m,light_through,green_2019,green_2023,kind,sp
 889,680247.4,5210446.1,7.6,13.1,2.1,0.2,0.41,0.4,unsure,open,215.4,
 890,680757.0,5210443.5,8.3,4.8,1.2,0.2,0.54,0.46,unsure,open,20.5,
 891,680949.5,5210442.8,18.5,12.8,2.1,0.26,0.46,0.44,broadleaf,green ash,98.4,
-892,680760.0,5210441.5,8.2,2.6,1.3,0.47,0.5,0.38,column,Lombardy poplar,18.2,
+892,680760.0,5210441.5,8.2,2.6,1.3,0.47,0.5,0.38,column,GONE: removed between November 2019 and July 2021,18.2,seen in the photos
 893,680928.7,5210441.2,22.9,6.4,5.4,0.61,0.26,0.19,broadleaf,green ash,81.4,
 894,680273.3,5210440.6,5.1,7.2,1.5,0.33,0.31,0.38,broadleaf,shrub or young tree,198.4,
 895,680901.6,5210440.4,27.5,22.1,1.9,0.09,0.52,0.47,unsure,open,60.7,
@@ -901,7 +901,7 @@ id,e,n,height_m,crown_m,crown_base_m,light_through,green_2019,green_2023,kind,sp
 900,680845.0,5210438.3,12.3,7.2,3.0,0.26,0.53,0.46,broadleaf,green ash,15.0,
 901,680850.7,5210437.8,11.7,10.7,1.6,0.19,0.56,0.48,unsure,open,19.5,
 902,680239.1,5210437.3,7.6,10.7,2.4,0.32,0.47,0.42,broadleaf,green ash,212.3,
-903,680758.0,5210436.8,12.4,6.4,1.3,0.23,0.58,0.38,unsure,open,22.1,
+903,680758.0,5210436.8,12.4,6.4,1.3,0.23,0.58,0.38,unsure,GONE: removed between November 2019 and July 2021,22.1,seen in the photos
 904,680598.4,5210436.7,9.5,4.6,2.9,0.33,0.39,0.32,broadleaf,green ash,28.7,
 905,680397.9,5210436.0,2.7,1.7,1.3,0.45,0.35,0.24,broadleaf,shrub or young tree,177.0,
 906,680752.6,5210435.5,11.4,6.8,1.4,0.2,0.55,0.53,unsure,open,27.4,
@@ -977,7 +977,7 @@ id,e,n,height_m,crown_m,crown_base_m,light_through,green_2019,green_2023,kind,sp
 976,680872.1,5210404.1,9.7,6.4,1.3,0.24,0.49,0.45,unsure,open,14.4,
 977,680972.1,5210404.1,3.1,2.3,1.4,0.53,0.28,0.39,broadleaf,shrub or young tree,83.8,
 978,680931.2,5210403.2,27.5,20.1,4.9,0.19,0.51,0.43,unsure,open,59.8,
-979,680282.6,5210402.9,9.9,1.7,1.5,0.67,0.16,0.32,column,Lombardy poplar,160.5,
+979,680282.6,5210402.9,9.9,1.7,1.5,0.67,0.16,0.32,column,"NOT A TREE: power pole, see surroundings.json",160.5,seen in the photos
 980,680774.3,5210402.8,21.3,22.4,1.7,0.04,0.59,0.51,unsure,open,22.7,
 981,680755.5,5210402.7,14.1,13.8,1.4,0.31,0.53,0.45,broadleaf,green ash,39.8,
 982,680320.5,5210402.4,3.0,8.5,1.3,0.01,-0.24,-0.05,evergreen,shrub or young tree,146.4,
@@ -1125,15 +1125,15 @@ id,e,n,height_m,crown_m,crown_base_m,light_through,green_2019,green_2023,kind,sp
 1124,680967.2,5210326.8,12.8,12.1,1.6,0.11,0.5,0.37,unsure,open,23.4,
 1125,680984.8,5210325.7,13.6,10.6,1.6,0.23,0.52,0.41,unsure,open,40.4,
 1126,680844.9,5210325.6,11.3,6.1,2.2,0.28,0.4,0.43,broadleaf,green ash,22.1,
-1127,680893.2,5210324.6,6.0,14.9,1.2,0.23,0.41,0.39,unsure,open,14.6,
+1127,680893.2,5210324.6,6.0,14.9,1.2,0.23,0.41,0.39,unsure,GONE: removed between July 2021 and July 2023,14.6,seen in the photos
 1128,680294.2,5210324.2,20.0,13.6,9.7,0.13,0.47,0.38,evergreen,ponderosa pine,88.8,
 1129,680679.9,5210323.4,14.0,9.0,4.6,0.21,0.48,0.45,unsure,open,18.8,
 1130,680783.8,5210322.5,14.4,11.2,3.9,0.22,0.55,0.45,unsure,open,20.6,
-1131,680940.1,5210322.0,12.2,10.1,2.7,0.35,0.44,0.14,broadleaf,green ash,0.0,
-1132,680897.5,5210321.8,5.2,6.2,1.1,0.2,0.43,0.42,unsure,shrub or young tree,14.9,
+1131,680940.1,5210322.0,12.2,10.1,2.7,0.35,0.44,0.14,broadleaf,GONE: removed between July 2021 and July 2023,0.0,seen in the photos
+1132,680897.5,5210321.8,5.2,6.2,1.1,0.2,0.43,0.42,unsure,GONE: removed between July 2021 and July 2023,14.9,seen in the photos
 1133,680954.4,5210321.6,15.8,19.6,1.3,0.11,0.5,0.37,unsure,open,9.8,
-1134,680859.5,5210320.9,18.1,7.7,2.0,0.45,0.52,0.05,column,Lombardy poplar,6.8,
-1135,680908.3,5210320.8,2.9,1.8,1.1,0.33,0.4,0.4,broadleaf,shrub or young tree,10.5,
+1134,680859.5,5210320.9,18.1,7.7,2.0,0.45,0.52,0.05,column,GONE: removed between November 2019 and July 2021,6.8,seen in the photos
+1135,680908.3,5210320.8,2.9,1.8,1.1,0.33,0.4,0.4,broadleaf,GONE: removed between July 2021 and July 2023,10.5,seen in the photos
 1136,680303.1,5210320.4,19.5,16.8,5.9,0.05,0.47,0.35,unsure,black cottonwood,80.0,
 1137,680878.9,5210319.4,5.1,11.0,1.2,0.3,0.38,0.37,broadleaf,shrub or young tree,4.6,
 1138,680685.6,5210318.4,14.1,16.6,5.7,0.23,0.46,0.38,unsure,open,18.7,
@@ -1142,10 +1142,10 @@ id,e,n,height_m,crown_m,crown_base_m,light_through,green_2019,green_2023,kind,sp
 1141,680790.8,5210315.9,13.9,9.9,2.8,0.19,0.55,0.43,unsure,open,15.7,
 1142,680850.9,5210315.2,17.6,14.1,2.1,0.25,0.49,0.46,broadleaf,green ash,16.0,
 1143,680697.2,5210315.1,16.7,13.2,5.3,0.21,0.49,0.31,unsure,open,14.0,
-1144,680904.5,5210315.1,5.4,8.0,1.3,0.36,0.37,0.41,broadleaf,shrub or young tree,17.3,
+1144,680904.5,5210315.1,5.4,8.0,1.3,0.36,0.37,0.41,broadleaf,GONE: removed between July 2021 and July 2023,17.3,seen in the photos
 1145,680883.6,5210313.2,5.4,6.6,1.2,0.51,0.43,0.42,broadleaf,shrub or young tree,9.6,
 1146,680944.9,5210312.9,4.6,3.5,1.2,0.24,0.34,0.41,unsure,shrub or young tree,3.6,
-1147,680866.3,5210312.4,18.4,8.2,3.4,0.28,0.51,0.38,broadleaf,green ash,4.1,
+1147,680866.3,5210312.4,18.4,8.2,3.4,0.28,0.51,0.38,broadleaf,GONE: removed between November 2019 and July 2021,4.1,seen in the photos
 1148,680959.5,5210312.0,5.8,8.5,1.2,0.24,0.51,0.38,unsure,shrub or young tree,16.2,
 1149,680989.1,5210311.2,4.0,5.1,1.1,0.17,0.42,0.37,unsure,shrub or young tree,44.9,
 1150,680687.1,5210310.2,14.7,9.7,6.5,0.33,0.49,0.44,broadleaf,green ash,24.1,
@@ -1270,7 +1270,7 @@ id,e,n,height_m,crown_m,crown_base_m,light_through,green_2019,green_2023,kind,sp
 1269,680402.5,5210222.8,13.6,13.7,4.0,0.29,0.51,0.47,broadleaf,green ash,17.8,
 1270,680548.5,5210221.8,14.8,7.0,6.8,0.28,0.39,0.37,broadleaf,green ash,14.7,
 1271,680409.6,5210221.7,14.1,10.6,3.7,0.29,0.55,0.42,broadleaf,green ash,14.0,
-1272,680356.1,5210215.5,10.3,3.3,3.5,0.6,0.21,0.12,broadleaf,green ash,7.0,
+1272,680356.1,5210215.5,10.3,3.3,3.5,0.6,0.21,0.12,broadleaf,"NOT A TREE: power pole, see surroundings.json",7.0,seen in the photos
 1273,680349.7,5210215.2,10.2,8.0,1.7,0.25,0.46,0.4,broadleaf,green ash,13.5,
 1274,680551.2,5210215.1,17.4,19.2,7.0,0.23,0.44,0.34,unsure,open,21.8,
 1275,680413.1,5210214.8,14.1,8.2,4.2,0.3,0.53,0.45,broadleaf,green ash,18.7,
@@ -1352,7 +1352,7 @@ id,e,n,height_m,crown_m,crown_base_m,light_through,green_2019,green_2023,kind,sp
 1351,680952.6,5210154.7,11.1,4.5,2.6,0.2,0.46,0.44,column,Lombardy poplar,111.6,
 1352,680546.8,5210154.6,9.8,7.0,3.1,0.36,0.52,0.45,broadleaf,green ash,17.4,
 1353,680724.3,5210154.0,6.4,10.3,1.5,0.22,0.4,0.38,unsure,open,66.6,
-1354,680292.9,5210153.9,10.2,1.8,3.2,0.64,0.11,0.25,broadleaf,green ash,80.6,
+1354,680292.9,5210153.9,10.2,1.8,3.2,0.64,0.11,0.25,broadleaf,"NOT A TREE: power pole, see surroundings.json",80.6,seen in the photos
 1355,680634.6,5210153.5,4.2,4.7,1.3,0.5,0.47,0.43,broadleaf,shrub or young tree,50.7,
 1356,680941.3,5210152.4,13.1,16.8,2.5,0.21,0.33,0.33,unsure,open,108.9,
 1357,680961.0,5210152.4,16.2,13.5,2.1,0.23,0.45,0.33,unsure,open,117.7,
@@ -1394,7 +1394,7 @@ id,e,n,height_m,crown_m,crown_base_m,light_through,green_2019,green_2023,kind,sp
 1393,680748.3,5210119.1,3.1,4.4,1.1,0.12,0.24,0.26,evergreen,shrub or young tree,105.0,
 1394,680939.1,5210117.4,11.3,7.6,1.7,0.25,0.31,0.27,broadleaf,green ash,141.3,
 1395,680927.9,5210116.2,5.2,4.1,1.7,0.41,0.25,0.31,broadleaf,shrub or young tree,139.8,
-1396,680594.1,5210115.7,2.8,1.4,1.5,0.57,0.02,0.23,broadleaf,shrub or young tree,9.7,
+1396,680594.1,5210115.7,2.8,1.4,1.5,0.57,0.02,0.23,broadleaf,NOT A TREE: something small by the trailer,9.7,seen in the photos
 1397,680973.3,5210114.1,9.2,6.0,1.2,0.0,0.39,0.24,evergreen,ponderosa pine,157.2,
 1398,680939.9,5210112.9,11.3,7.4,2.0,0.28,0.23,0.25,broadleaf,green ash,145.9,
 1399,680432.4,5210112.5,9.2,3.4,1.2,0.16,0.22,0.2,column,Lombardy poplar,8.0,
@@ -1486,14 +1486,14 @@ id,e,n,height_m,crown_m,crown_base_m,light_through,green_2019,green_2023,kind,sp
 1485,680459.0,5210047.9,20.2,13.7,3.6,0.2,0.4,0.32,unsure,open,16.5,
 1486,680982.2,5210047.7,2.5,1.3,1.3,0.67,0.36,0.31,broadleaf,shrub or young tree,221.3,
 1487,680955.6,5210047.0,3.4,3.6,1.3,0.48,0.39,0.35,broadleaf,shrub or young tree,213.6,
-1488,680250.0,5210046.5,1.8,1.2,1.4,0.0,-0.15,-0.04,evergreen,shrub or young tree,29.8,
+1488,680250.0,5210046.5,1.8,1.2,1.4,0.0,-0.15,-0.04,evergreen,NOT A TREE: parked golf cart,29.8,seen in the photos
 1489,680575.4,5210046.4,13.6,7.1,1.8,0.1,0.47,0.36,evergreen,ponderosa pine,34.3,
 1490,680545.6,5210046.2,5.3,6.0,2.5,0.49,0.55,0.41,broadleaf,shrub or young tree,4.8,
 1491,680581.8,5210045.6,15.0,11.3,2.2,0.03,0.41,0.28,evergreen,ponderosa pine,40.6,
 1492,680569.3,5210045.0,9.8,10.4,2.4,0.27,0.54,0.5,broadleaf,green ash,28.1,
 1493,680641.9,5210044.5,2.6,2.6,1.2,0.52,0.46,0.44,broadleaf,shrub or young tree,95.4,
 1494,680366.6,5210043.7,15.5,17.7,3.7,0.18,0.32,0.04,unsure,GONE: removed between July 2021 and July 2023,8.5,seen in the photos
-1495,680258.6,5210043.3,1.8,3.7,1.5,0.28,-0.11,-0.04,broadleaf,shrub or young tree,20.9,
+1495,680258.6,5210043.3,1.8,3.7,1.5,0.28,-0.11,-0.04,broadleaf,NOT A TREE: parked golf cart,20.9,seen in the photos
 1496,680407.1,5210042.8,3.3,2.0,1.4,0.47,0.54,0.29,broadleaf,shrub or young tree,8.3,
 1497,680611.8,5210042.6,7.0,9.9,1.6,0.32,0.49,0.43,broadleaf,green ash,70.5,
 1498,680242.7,5210042.3,10.8,13.1,1.4,0.06,0.26,0.26,unsure,open,36.9,
@@ -1548,7 +1548,7 @@ id,e,n,height_m,crown_m,crown_base_m,light_through,green_2019,green_2023,kind,sp
 1547,680265.3,5209995.7,16.5,11.4,1.3,0.01,0.44,0.37,evergreen,ponderosa pine,3.4,
 1548,680658.3,5209995.3,11.4,6.7,2.2,0.02,0.48,0.42,evergreen,ponderosa pine,124.2,
 1549,680693.7,5209993.2,6.2,9.8,1.3,0.03,0.48,0.42,unsure,open,159.3,
-1550,680233.1,5209992.9,10.9,0.7,2.5,0.59,-0.02,0.04,column,Lombardy poplar,35.4,"may be a pole or post, not a tree"
+1550,680233.1,5209992.9,10.9,0.7,2.5,0.59,-0.02,0.04,column,"NOT A TREE: power pole, see surroundings.json",35.4,seen in the photos
 1551,680652.8,5209992.9,11.8,6.5,2.5,0.05,0.51,0.47,evergreen,ponderosa pine,118.5,
 1552,680686.4,5209991.1,5.1,8.3,1.3,0.5,0.48,0.44,broadleaf,shrub or young tree,151.8,
 1553,680647.5,5209990.3,12.0,7.9,2.4,0.07,0.51,0.43,evergreen,ponderosa pine,113.0,
@@ -1590,14 +1590,14 @@ id,e,n,height_m,crown_m,crown_base_m,light_through,green_2019,green_2023,kind,sp
 1589,680407.4,5209960.0,17.1,10.2,4.2,0.14,0.36,0.3,broadleaf,willow or cottonwood,15.0,
 1590,680624.8,5209958.4,4.6,3.4,1.9,0.29,0.45,0.42,broadleaf,shrub or young tree,89.0,
 1591,680301.7,5209956.1,8.3,9.9,2.6,0.25,0.39,0.29,unsure,open,17.6,
-1592,680253.0,5209955.4,13.0,4.4,1.3,0.9,0.09,0.15,column,Lombardy poplar,40.9,
+1592,680253.0,5209955.4,13.0,4.4,1.3,0.9,0.09,0.15,column,NOT A TREE: highway power wires,40.9,seen in the photos
 1593,680619.7,5209954.9,4.0,6.6,1.3,0.34,0.55,0.32,broadleaf,shrub or young tree,83.8,
 1594,680493.6,5209954.0,9.7,9.8,3.2,0.31,0.4,0.25,broadleaf,green ash,6.7,
 1595,680591.4,5209953.0,18.2,11.8,3.1,0.05,0.44,0.35,evergreen,ponderosa pine,55.5,
-1596,680256.6,5209952.3,12.8,3.7,1.1,0.78,0.41,0.29,column,Lombardy poplar,41.9,
+1596,680256.6,5209952.3,12.8,3.7,1.1,0.78,0.41,0.29,column,NOT A TREE: highway power wires,41.9,seen in the photos
 1597,680716.4,5209952.2,2.4,5.7,1.3,0.32,0.35,0.31,broadleaf,shrub or young tree,180.3,
 1598,680698.0,5209950.0,8.9,7.3,2.8,0.11,0.5,0.43,unsure,open,161.9,
-1599,680564.9,5209948.7,10.4,2.1,1.7,0.57,0.3,0.16,column,Lombardy poplar,28.9,
+1599,680564.9,5209948.7,10.4,2.1,1.7,0.57,0.3,0.16,column,"NOT A TREE: power pole, see surroundings.json",28.9,seen in the photos
 1600,680963.0,5209948.4,3.6,3.0,1.2,0.72,0.3,0.35,broadleaf,shrub or young tree,311.3,
 1601,680983.6,5209947.8,4.1,2.5,1.2,0.03,0.38,0.32,evergreen,shrub or young tree,316.6,
 1602,680548.2,5209947.3,3.9,4.1,2.5,0.53,0.49,0.41,broadleaf,shrub or young tree,12.0,
@@ -1748,19 +1748,19 @@ id,e,n,height_m,crown_m,crown_base_m,light_through,green_2019,green_2023,kind,sp
 1747,680414.7,5209839.4,12.9,10.0,2.5,0.23,0.34,0.04,unsure,GONE: removed between September 2019 and July 2021,8.2,seen in the photos
 1748,680323.0,5209837.9,26.0,21.8,3.0,0.05,0.25,0.16,unsure,open,71.8,
 1749,680953.8,5209837.4,18.2,18.0,4.7,0.12,0.38,0.23,unsure,open,406.3,
-1750,680392.6,5209837.1,13.8,6.9,7.5,0.81,0.34,-0.02,broadleaf,green ash,26.5,
-1751,680567.0,5209832.9,10.1,2.3,4.1,0.53,0.01,0.02,broadleaf,green ash,23.2,"may be a pole or post, not a tree"
+1750,680392.6,5209837.1,13.8,6.9,7.5,0.81,0.34,-0.02,broadleaf,NOT A TREE: highway power wires,26.5,seen in the photos
+1751,680567.0,5209832.9,10.1,2.3,4.1,0.53,0.01,0.02,broadleaf,"NOT A TREE: power pole, see surroundings.json",23.2,seen in the photos
 1752,680811.9,5209832.4,3.8,5.3,1.5,0.3,0.21,0.08,broadleaf,shrub or young tree,264.7,
-1753,680560.4,5209832.2,4.0,2.6,1.1,0.43,0.03,-0.02,broadleaf,shrub or young tree,18.2,
+1753,680560.4,5209832.2,4.0,2.6,1.1,0.43,0.03,-0.02,broadleaf,NOT A TREE: equipment by the pole,18.2,seen in the photos
 1754,680952.2,5209831.3,18.0,12.6,4.9,0.13,0.45,0.27,evergreen,ponderosa pine,404.9,
 1755,680310.1,5209830.8,23.9,15.0,2.6,0.08,0.3,0.27,evergreen,ponderosa pine,85.9,
-1756,680399.0,5209830.8,13.7,3.7,7.4,0.8,0.33,0.29,broadleaf,green ash,25.7,
-1757,680558.8,5209829.5,5.4,1.6,1.5,0.84,0.09,0.02,broadleaf,shrub or young tree,18.8,"may be a pole or post, not a tree"
+1756,680399.0,5209830.8,13.7,3.7,7.4,0.8,0.33,0.29,broadleaf,NOT A TREE: highway power wires,25.7,seen in the photos
+1757,680558.8,5209829.5,5.4,1.6,1.5,0.84,0.09,0.02,broadleaf,NOT A TREE: equipment by the pole,18.8,seen in the photos
 1758,680879.0,5209829.0,2.8,2.5,1.1,0.64,0.35,0.4,broadleaf,shrub or young tree,332.0,
 1759,680434.2,5209828.6,5.1,5.7,1.5,0.39,0.51,0.05,broadleaf,shrub or young tree,11.5,
-1760,680402.8,5209827.7,14.1,4.5,6.6,0.77,0.38,0.31,broadleaf,green ash,24.9,
+1760,680402.8,5209827.7,14.1,4.5,6.6,0.77,0.38,0.31,broadleaf,NOT A TREE: highway power wires,24.9,seen in the photos
 1761,680952.5,5209826.0,16.3,10.0,5.2,0.12,0.46,0.32,evergreen,ponderosa pine,405.5,
-1762,680406.8,5209823.9,14.7,3.8,4.8,0.39,0.1,0.18,broadleaf,green ash,25.3,
+1762,680406.8,5209823.9,14.7,3.8,4.8,0.39,0.1,0.18,broadleaf,"NOT A TREE: power pole, see surroundings.json",25.3,seen in the photos
 1763,680440.6,5209823.8,3.8,2.8,1.3,0.38,0.49,0.07,broadleaf,shrub or young tree,11.2,
 1764,680646.3,5209822.6,9.1,11.1,1.6,0.26,0.4,0.41,broadleaf,green ash,101.5,
 1765,680402.8,5209819.7,2.5,3.3,1.5,0.17,0.44,0.34,unsure,shrub or young tree,31.1,
@@ -1781,7 +1781,7 @@ id,e,n,height_m,crown_m,crown_base_m,light_through,green_2019,green_2023,kind,sp
 1780,680821.1,5209808.1,1.9,1.7,1.2,0.18,0.5,0.16,unsure,shrub or young tree,276.2,
 1781,680887.5,5209807.4,2.4,3.8,1.5,0.52,0.38,0.37,broadleaf,shrub or young tree,342.2,
 1782,680933.4,5209806.7,6.5,5.7,1.4,0.35,0.33,0.39,broadleaf,green ash,388.0,
-1783,680426.8,5209806.2,13.9,9.5,1.4,0.75,0.13,0.08,broadleaf,green ash,33.6,
+1783,680426.8,5209806.2,13.9,9.5,1.4,0.75,0.13,0.08,broadleaf,NOT A TREE: highway power wires,33.6,seen in the photos
 1784,680552.1,5209806.1,7.6,14.0,1.4,0.12,0.43,0.3,unsure,open,30.1,
 1785,680460.6,5209805.5,7.7,5.3,2.2,0.38,0.44,0.15,broadleaf,green ash,14.9,
 1786,680630.2,5209805.0,15.6,11.6,2.7,0.0,0.32,0.28,evergreen,ponderosa pine,92.1,
@@ -1817,7 +1817,7 @@ id,e,n,height_m,crown_m,crown_base_m,light_through,green_2019,green_2023,kind,sp
 1816,680915.5,5209788.1,2.0,1.9,1.4,0.0,-0.01,0.07,evergreen,shrub or young tree,372.0,
 1817,680612.3,5209787.0,4.7,4.7,1.6,0.17,0.27,0.05,unsure,shrub or young tree,74.0,
 1818,680907.8,5209787.0,2.9,4.8,1.5,0.13,-0.09,0.17,evergreen,shrub or young tree,364.2,
-1819,680576.3,5209786.9,6.7,12.8,1.3,0.28,0.45,0.06,broadleaf,green ash,43.1,
+1819,680576.3,5209786.9,6.7,12.8,1.3,0.28,0.45,0.06,broadleaf,GONE: removed between November 2019 and July 2021,43.1,seen in the photos
 1820,680849.8,5209786.5,4.9,4.0,1.1,0.36,0.43,0.44,broadleaf,shrub or young tree,306.4,
 1821,680891.8,5209786.3,3.4,6.3,1.5,0.28,-0.08,0.02,broadleaf,shrub or young tree,348.2,
 1822,680436.3,5209784.7,17.5,9.4,4.2,0.06,0.24,0.22,evergreen,ponderosa pine,43.8,
@@ -1858,7 +1858,7 @@ id,e,n,height_m,crown_m,crown_base_m,light_through,green_2019,green_2023,kind,sp
 1857,680383.8,5209765.1,6.5,8.0,2.6,0.45,0.48,0.34,broadleaf,green ash,88.2,
 1858,680867.8,5209765.1,6.8,12.8,1.4,0.44,0.52,0.47,broadleaf,green ash,323.0,
 1859,680465.0,5209764.9,4.3,7.4,1.8,0.23,0.53,0.31,unsure,shrub or young tree,44.1,
-1860,680408.9,5209764.8,14.3,2.1,1.0,0.71,-0.11,0.02,column,Lombardy poplar,76.2,"may be a pole or post, not a tree"
+1860,680408.9,5209764.8,14.3,2.1,1.0,0.71,-0.11,0.02,column,"NOT A TREE: power pole, see surroundings.json",76.2,seen in the photos
 1861,680876.2,5209763.9,5.4,10.3,1.3,0.38,0.49,0.43,broadleaf,shrub or young tree,331.3,
 1862,680574.6,5209763.8,2.4,1.9,1.7,0.1,0.18,0.49,evergreen,shrub or young tree,30.7,
 1863,680393.6,5209763.5,17.7,9.3,4.9,0.05,0.39,0.3,evergreen,ponderosa pine,86.1,
@@ -1877,7 +1877,7 @@ id,e,n,height_m,crown_m,crown_base_m,light_through,green_2019,green_2023,kind,sp
 1876,680411.4,5209754.0,19.9,12.5,4.2,0.1,0.32,0.32,evergreen,ponderosa pine,83.2,
 1877,680426.4,5209753.4,18.7,12.9,4.4,0.09,0.28,0.17,evergreen,ponderosa pine,75.9,
 1878,680473.5,5209753.4,19.9,14.9,6.4,0.09,0.33,0.29,evergreen,ponderosa pine,50.0,
-1879,680572.5,5209753.3,3.0,6.3,2.1,0.13,-0.06,0.28,evergreen,shrub or young tree,27.5,
+1879,680572.5,5209753.3,3.0,6.3,2.1,0.13,-0.06,0.28,evergreen,NOT A TREE: shed or vehicle,27.5,seen in the photos
 1880,680460.0,5209753.1,4.4,8.2,1.7,0.22,0.5,0.4,unsure,shrub or young tree,56.6,
 1881,680598.2,5209753.1,19.0,10.6,2.9,0.33,0.37,0.33,broadleaf,black cottonwood,53.2,
 1882,680450.6,5209752.1,6.8,8.6,1.7,0.28,0.46,0.42,broadleaf,green ash,63.0,
@@ -1890,7 +1890,7 @@ id,e,n,height_m,crown_m,crown_base_m,light_through,green_2019,green_2023,kind,sp
 1889,680488.3,5209745.0,20.0,6.8,5.3,0.15,0.34,0.21,evergreen,ponderosa pine,44.9,
 1890,680614.0,5209744.6,14.0,6.5,3.6,0.2,0.49,0.47,unsure,black cottonwood,69.5,
 1891,680463.4,5209744.5,14.2,7.9,4.0,0.15,0.36,0.32,unsure,open,62.3,
-1892,680513.6,5209744.3,12.3,4.2,1.1,0.76,0.18,0.13,column,Lombardy poplar,21.4,
+1892,680513.6,5209744.3,12.3,4.2,1.1,0.76,0.18,0.13,column,NOT A TREE: highway power wires,21.4,seen in the photos
 1893,680499.9,5209744.2,5.1,0.3,1.2,0.61,0.19,0.09,broadleaf,shrub or young tree,34.0,
 1894,680472.3,5209744.0,15.8,9.0,5.6,0.09,0.34,0.26,evergreen,ponderosa pine,59.2,
 1895,680443.2,5209742.2,5.2,4.4,1.9,0.47,0.15,0.26,broadleaf,shrub or young tree,75.4,
@@ -1902,22 +1902,22 @@ id,e,n,height_m,crown_m,crown_base_m,light_through,green_2019,green_2023,kind,sp
 1901,680803.6,5209740.4,3.9,1.3,1.5,0.42,0.4,0.35,broadleaf,shrub or young tree,258.9,
 1902,680392.2,5209739.6,8.4,6.8,1.3,0.0,0.35,0.3,unsure,open,106.3,
 1903,680622.5,5209739.4,15.5,7.4,3.8,0.26,0.29,0.26,broadleaf,black cottonwood,78.7,
-1904,680521.2,5209738.0,12.8,4.3,1.3,0.56,0.23,0.28,column,Lombardy poplar,19.4,
+1904,680521.2,5209738.0,12.8,4.3,1.3,0.56,0.23,0.28,column,"PART OF the tree at 680526.9, 5209723.4: the height is the power wires above it",19.4,seen in the photos
 1905,680462.5,5209737.8,16.0,10.1,5.2,0.12,0.41,0.34,evergreen,ponderosa pine,68.7,
 1906,680478.6,5209735.9,18.1,10.8,5.2,0.16,0.27,0.23,unsure,open,56.8,
 1907,680553.5,5209735.6,15.7,13.2,4.3,0.15,0.38,0.24,unsure,open,18.2,
-1908,680526.8,5209735.2,13.2,7.2,2.3,0.37,0.43,0.41,broadleaf,green ash,18.6,
+1908,680526.8,5209735.2,13.2,7.2,2.3,0.37,0.43,0.41,broadleaf,"PART OF the tree at 680526.9, 5209723.4: the height is the power wires above it",18.6,seen in the photos
 1909,680442.4,5209735.1,6.1,8.5,1.2,0.18,0.44,0.39,unsure,open,81.5,
 1910,680821.6,5209732.3,6.0,8.9,1.9,0.13,0.24,0.26,unsure,open,277.4,
 1911,680452.1,5209731.9,4.6,6.4,1.6,0.14,0.5,0.29,evergreen,shrub or young tree,78.8,
-1912,680531.8,5209731.3,13.6,5.6,1.6,0.17,0.43,0.38,column,Lombardy poplar,20.2,
+1912,680531.8,5209731.3,13.6,5.6,1.6,0.17,0.43,0.38,column,"PART OF the tree at 680526.9, 5209723.4: the height is the power wires above it",20.2,seen in the photos
 1913,680573.9,5209730.6,13.4,7.2,2.8,0.33,0.24,0.25,broadleaf,green ash,36.2,
 1914,680519.2,5209730.1,7.9,7.8,1.9,0.39,0.38,0.46,broadleaf,green ash,27.0,
 1915,680958.4,5209730.0,3.8,2.7,1.2,0.0,0.27,0.15,evergreen,shrub or young tree,414.0,
 1916,680768.2,5209729.8,14.3,12.5,3.0,0.11,0.36,0.31,unsure,open,224.4,
 1917,680642.4,5209728.8,7.1,10.4,1.4,0.11,0.36,0.32,unsure,open,100.4,
 1918,680487.9,5209728.6,13.0,11.9,3.7,0.35,0.37,0.31,broadleaf,green ash,51.5,
-1919,680535.4,5209728.4,14.1,5.3,1.5,0.43,0.25,0.11,column,Lombardy poplar,22.2,
+1919,680535.4,5209728.4,14.1,5.3,1.5,0.43,0.25,0.11,column,"NOT A TREE: power pole, see surroundings.json",22.2,seen in the photos
 1920,680814.0,5209728.3,5.7,7.6,1.8,0.17,0.28,0.3,unsure,shrub or young tree,270.2,
 1921,680494.3,5209727.6,15.0,7.9,3.5,0.34,0.4,0.27,broadleaf,green ash,46.6,
 1922,680985.3,5209724.1,4.4,9.3,1.2,0.42,0.42,0.42,broadleaf,shrub or young tree,441.3,

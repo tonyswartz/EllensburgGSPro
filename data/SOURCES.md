@@ -73,17 +73,20 @@ The hole 4 back tees and the 7 white tee were cleared or rebuilt after the 2019 
 - `handoff/trees.csv` covers the whole course and the woods around it: 1,930 trees and shrubs. `to_play_m` is the distance to the nearest tee, fairway, bunker or green. Position, height and crown width are measured. In the woods, crowns that touch may be split or joined wrongly.
 - Evergreen or broadleaf is worked out from how much lidar passed through the crown in November. The species is a guess for Ellensburg, except the blue spruce by hole 8.
 - **The first list for holes 8 and 9 had six trees that don't exist.** The program wrapped around the edge of its window and made ghosts. That is fixed. Use the current file.
-- Six rows are marked GONE: three crowns by hole 9 (one of them beside the 9 tees, there in July 2021 and bare ground in July 2023) and three trees beside the highway on hole 1. Leave them out.
-- Four rows are marked PART OF. They have no lidar returns near the ground, so they are limbs of the tree named there. Leave them out too. Both marks are in the `species_guess` column.
-- On 2026-12-31 the 98 rows within 30 m of play on holes 8 and 9 were looked at one by one on the 2021 and 2023 photos. The other holes have only had the first look for missing trees, so expect more GONE rows there.
+- 19 rows are marked GONE: trees and brush in the lidar that a later photo shows removed. Most are by hole 9, by the 7 white and 13 red and yellow tees, right of hole 4, and beside the highway on hole 1.
+- Seven rows are marked PART OF: limbs, or bits of a crown under the power wires, that belong to the tree named there. 22 are marked NOT A TREE: power poles, highway wires, parked golf carts and small objects. Leave out all rows starting with these three marks, which are in the `species_guess` column. That leaves 1,882 of 1,930, and 516 of them are within 30 m of play.
+- On 2026-12-31 every row within 30 m of play was looked at on the 2021 and 2023 photos. Farther out, only rows that are sparse like a wire or pole, or that lost their green since 2019, were looked at. Tree ids stay the same from now on.
 - A dense broadleaf that still had its leaves in November 2019 looks like an evergreen to the lidar. Evergreens wider than 0.8 of their height are now marked `unsure`. Five by the 8 rear tee and the 9 tees are marked broadleaf because they are round and leafy in the photos.
 - A few rows say "may be a pole or post".
-- `handoff/surroundings.json` has 77 buildings, the wires beside Thorp Highway about 12 to 13 m up, and the deck heights of both canal bridges. Seven more buildings are traced from the photo, six of them built after the lidar.
-- Not done: fences, nets, tee signs, the out-of-bounds line, and the hills beyond the square.
+- `handoff/surroundings.json` has 76 measured buildings with roof outlines, and the clubhouse drawn by hand from the lidar roof and the photo. The first file had the clubhouse at a wrong angle. It is dug in: the flat roof is at 493.0 m, about 0.5 m above the car park and 3 m above the ground on the course side. Outlines have rounded corners because they come from a 0.5 m grid. Seven more buildings are traced from the photo, six of them built after the lidar.
+- It also has the wires beside Thorp Highway, 12 single power poles, both bridge decks, one rail fence traced by eye from the photo, and the spots for the old golf carts Tony asked for. Carts are parked in the clubhouse lot in every photo from 2017 to 2023. The hole 7 cart spot is a guess.
+- Not done: other fences, nets, tee signs, the out-of-bounds line, and the hills beyond the square. No nets show in the lidar or photos.
 
 ## Terrain package
 
 - `handoff/ground_8_9.zip` is a 0.25 m ground grid for holes 8 and 9, fitted to the raw 2019 lidar points (`tools/detail.py`). In the bunkers 95% of raw points lie within 2.8 to 3.8 cm of it, against 9.5 to 17 cm for the 1 m model. On the greens it is 1.5 cm against 2.1 to 2.5 cm. Those points were also used in the fit; the held-out test on the same method is above. It uses the 1 m model on the water and its banks, and joins it at the edge within 1.5 cm.
+- `handoff/ground_course.zip` is the same for all nine holes. Compared with 8.75 million raw points, 95% lie within 2.2 cm. Worst bunker 4.3 cm (3 front right), worst green 1.6 cm, worst tee 2.7 cm (15 red). Those points were also used in the fit.
+- The 7 white, 13 yellow and hole 4 back tees show fresh bare ground in 2023, so their real heights may differ from this 2019 ground.
 - `handoff/terrain_1400m.zip` has a ground mesh for Blender, a Unity heightmap and an aerial picture of the 1,400 m square agreed with the build track.
 - The ground was checked against about 200,000 raw survey points on the course: 68% within 2 cm, 95% within 7 cm. The larger misses are on banks and bunker lips, so use `handoff/greens/` there.
 - Nobody has opened it in Blender or Unity yet. OPCD supplies the real terrain. This is for lining shapes up, and as a fallback.

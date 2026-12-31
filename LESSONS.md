@@ -12,3 +12,5 @@
 - 2026-12-31: A 1 m ground model fits the greens but makes bunkers up to 20 cm too shallow. A terrain needs samples about every 0.35 m to keep them: 0.7 m is passable, 1.4 m is no better than the 1 m model.
 - 2026-12-31: OPCD's converter ignores a colour set on an SVG layer and turns those shapes into Rough. Put the colour on every path, and check the surface types after converting, not just the outlines.
 - 2026-12-31: Look at each tree on the newest photo before planting it. The tree picked to go first on hole 9 had been cut down, and the first look missed it.
+- 2026-12-31: Power poles and wires pass a "tall and slim" tree test. Check how much of the height is filled: a wire has returns only at the top.
+- 2026-12-31: Heights measured from filled-in ground go wrong on a building dug into a bank. Half the clubhouse was missed that way. Lay every building outline over the photo.

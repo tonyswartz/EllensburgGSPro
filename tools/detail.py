@@ -7,11 +7,13 @@ The usual 1 m ground model smooths bunker floors and lips by up to 20 cm. This p
 lidar points, falls back to the 1 m model where there are none and on the water and its banks (brush there
 makes the fine fit rough, except where a path meets a bridge), and fades into the
 1 m model over its outer 6 m, so it can replace that area of a terrain without leaving a step.
-Writes handoff/ground_<holes>.zip, holding one .asc grid in NAVD88 metres, EPSG:26910.
+Writes handoff/ground_<holes>.zip (ground_course.zip for all nine; allow a few minutes), holding one .asc grid in NAVD88 metres, EPSG:26910.
 """
 import argparse
 import multiprocessing
 import os
+
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")  # one thread per worker, or the workers fight over the processor
 import zipfile
 
 import numpy as np
@@ -87,7 +89,7 @@ def main():
     r, c = np.mgrid[0:rows, 0:cols]
     edge = np.minimum(np.minimum(r, rows - 1 - r), np.minimum(c, cols - 1 - c)) * CELL
     out = coarse + extra * np.clip(edge / FADE, 0, 1)
-    label = a.holes.replace(",", "_")
+    label = "course" if len(set(a.holes.split(","))) == 9 else a.holes.replace(",", "_")
     name = f"ground_{label}.asc"
     text = [f"ncols {cols}", f"nrows {rows}", f"xllcorner {w}", f"yllcorner {s}", f"cellsize {CELL}", "NODATA_value -9999"]
     text += [" ".join(f"{v:.3f}" for v in row) for row in out]

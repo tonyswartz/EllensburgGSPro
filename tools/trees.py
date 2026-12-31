@@ -7,7 +7,7 @@ Writes handoff/trees.csv. Heights and crowns are from November 2019, when broadl
 dropping leaves. That is used to split evergreen from broadleaf: lidar reaches the ground through bare crowns.
 Position, height and crown are measured. kind is inferred. species_guess is a guess from shape, place and what
 is common around Ellensburg; nobody has checked it on site. Leave out rows whose
-species_guess starts with GONE or PART OF.
+species_guess starts with GONE, PART OF or NOT A TREE.
 to_play_m is the distance to the nearest tee, fairway, bunker or green, so far-off trees can be planted more simply.
 Run tools/buildings.py first: roofs are taken out using its list.
 """
@@ -34,11 +34,50 @@ PHOTO_SHIFTS = {"2019": (0.65, 0.0), "2023": (0.65, -0.45)}  # move each photo o
 
 ROAD_LINE = ((680152.0, 5210033.0), (680865.0, 5209492.0))  # wires beside Thorp Highway, as in buildings.py
 
-# Checked by eye on the 2021 and 2023 photos: position and what it is. Every tree near holes 8 and 9 was looked at; the rest only for obvious gaps.
+# Checked by eye on the 2021 and 2023 photos: position and what it is. Every row within 30 m of play was looked at. Farther out only rows that
+# are sparse like a wire or pole, or have lost their green since 2019.
 SEEN = [(680374.3, 5210040.5, "GONE: removed between July 2021 and July 2023"), (680366.6, 5210043.7, "GONE: removed between July 2021 and July 2023"),
         (680409.0, 5209847.0, "GONE: removed between September 2019 and July 2021"), (680415.0, 5209839.0, "GONE: removed between September 2019 and July 2021"),
         (680421.0, 5209843.0, "GONE: removed between September 2019 and July 2021"), (680413.9, 5209966.7, "GONE: removed between July 2021 and July 2023"),
         (680488.0, 5210209.6, "Colorado blue spruce"),
+        (680893.2, 5210324.6, "GONE: removed between July 2021 and July 2023"),
+        (680940.1, 5210322.0, "GONE: removed between July 2021 and July 2023"),
+        (680897.5, 5210321.8, "GONE: removed between July 2021 and July 2023"),
+        (680908.3, 5210320.8, "GONE: removed between July 2021 and July 2023"),
+        (680904.5, 5210315.1, "GONE: removed between July 2021 and July 2023"),
+        (680859.5, 5210320.9, "GONE: removed between November 2019 and July 2021"),
+        (680866.3, 5210312.4, "GONE: removed between November 2019 and July 2021"),
+        (680576.3, 5209786.9, "GONE: removed between November 2019 and July 2021"),
+        (680765.2, 5210474.2, "GONE: removed between November 2019 and July 2021"),
+        (680759.2, 5210469.4, "GONE: removed between November 2019 and July 2021"),
+        (680760.5, 5210460.5, "GONE: removed between November 2019 and July 2021"),
+        (680760.0, 5210441.5, "GONE: removed between November 2019 and July 2021"),
+        (680758.0, 5210436.8, "GONE: removed between November 2019 and July 2021"),
+        (680560.4, 5209832.2, "NOT A TREE: equipment by the pole"),
+        (680558.8, 5209829.5, "NOT A TREE: equipment by the pole"),
+        (680253.0, 5209955.4, "NOT A TREE: highway power wires"),
+        (680256.6, 5209952.3, "NOT A TREE: highway power wires"),
+        (680392.6, 5209837.1, "NOT A TREE: highway power wires"),
+        (680399.0, 5209830.8, "NOT A TREE: highway power wires"),
+        (680402.8, 5209827.7, "NOT A TREE: highway power wires"),
+        (680426.8, 5209806.2, "NOT A TREE: highway power wires"),
+        (680513.6, 5209744.3, "NOT A TREE: highway power wires"),
+        (680250.0, 5210046.5, "NOT A TREE: parked golf cart"),
+        (680258.6, 5210043.3, "NOT A TREE: parked golf cart"),
+        (680356.1, 5210215.5, "NOT A TREE: power pole, see surroundings.json"),
+        (680292.9, 5210153.9, "NOT A TREE: power pole, see surroundings.json"),
+        (680233.1, 5209992.9, "NOT A TREE: power pole, see surroundings.json"),
+        (680564.9, 5209948.7, "NOT A TREE: power pole, see surroundings.json"),
+        (680567.0, 5209832.9, "NOT A TREE: power pole, see surroundings.json"),
+        (680406.8, 5209823.9, "NOT A TREE: power pole, see surroundings.json"),
+        (680408.9, 5209764.8, "NOT A TREE: power pole, see surroundings.json"),
+        (680535.4, 5209728.4, "NOT A TREE: power pole, see surroundings.json"),
+        (680282.6, 5210402.9, "NOT A TREE: power pole, see surroundings.json"),
+        (680572.5, 5209753.3, "NOT A TREE: shed or vehicle"),
+        (680594.1, 5210115.7, "NOT A TREE: something small by the trailer"),
+        (680521.2, 5209738.0, "PART OF the tree at 680526.9, 5209723.4: the height is the power wires above it"),
+        (680526.8, 5209735.2, "PART OF the tree at 680526.9, 5209723.4: the height is the power wires above it"),
+        (680531.8, 5209731.3, "PART OF the tree at 680526.9, 5209723.4: the height is the power wires above it"),
         # no lidar returns near the ground, so limbs of the tree named, not trees
         (680372.0, 5210126.7, "PART OF the tree at 680365.4, 5210130.7: no trunk of its own"),
         (680370.0, 5210097.3, "PART OF the tree at 680364.8, 5210090.2: no trunk of its own"),
@@ -73,7 +112,8 @@ def work(job):
         if q["surface"] in ("tee", "fairway", "bunker", "green"):
             play.AddGeometry(g)
     roofs = []
-    for b in json.load(open(os.path.join(ROOT, "handoff", "surroundings.json")))["buildings"]:
+    around = json.load(open(os.path.join(ROOT, "handoff", "surroundings.json")))
+    for b in around["buildings"] + around["buildings_by_hand"][:1]:  # a real tree stands over the north wing
         ring = ",".join(f"{x} {y}" for x, y in b["corners"] + b["corners"][:1])
         roofs.append(ogr.CreateGeometryFromWkt(f"POLYGON(({ring}))").Buffer(1.0))
     rows, cols = int((N - S) / R), int((E - W) / R)
@@ -177,12 +217,12 @@ def work(job):
                    "black cottonwood" if near_canal and height > 13 else "green ash" if kind == "broadleaf" else "open")
         e, nn = W + (b.mean() + 0.5) * R, N - (a.mean() + 0.5) * R
         for x, y, what in SEEN:
-            if np.hypot(e - x, nn - y) < 4:
+            if np.hypot(e - x, nn - y) < 1.5:
                 species, note = what, "seen in the photos"
                 break
         else:
             note = next((what for x, y, what in CHECKED if np.hypot(e - x, nn - y) < 1), "")
-        if height < 6:
+        if height < 6 and not note:
             species = "shrub or young tree"
         out.append({"e": round(W + (b.mean() + 0.5) * R, 1), "n": round(N - (a.mean() + 0.5) * R, 1),
                     "height_m": round(float(height), 1), "crown_m": round(float(crown), 1), "crown_base_m": round(float(np.percentile(h[pts], 5)), 1),
@@ -225,8 +265,15 @@ def main():
         if dull and t["crown_m"] < 2.6 and t["height_m"] > 3 and not t["note"]:
             t["note"] = "may be a pole or post, not a tree"
         kept.append(t)
-    out = [{"id": i, **{k: v for k, v in t.items() if k != "single"}} for i, t in enumerate(kept, 1)]
     path = os.path.join(ROOT, "handoff", "trees.csv")
+    old = list(csv.DictReader(open(path))) if os.path.exists(path) else []  # keep each tree's id for good, the build uses them
+    spots = np.array([[float(t["e"]), float(t["n"])] for t in old]).reshape(-1, 2)
+    free, out = max([int(t["id"]) for t in old], default=0), []
+    for t in kept:
+        d = np.hypot(spots[:, 0] - t["e"], spots[:, 1] - t["n"]) if old else np.array([9.0])
+        free += d.min() > 0.3
+        out.append({"id": int(old[d.argmin()]["id"]) if d.min() <= 0.3 else free, **{k: v for k, v in t.items() if k != "single"}})
+    out.sort(key=lambda t: t["id"])
     with open(path, "w", newline="") as f:
         wr = csv.DictWriter(f, out[0].keys())
         wr.writeheader()
