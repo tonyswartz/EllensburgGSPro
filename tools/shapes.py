@@ -23,12 +23,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # OPCD V4 palette, posted by the build track on issue 2, 2026-12-30.
 COLOURS = {"rough": "#278438", "fairway": "#43E561", "path": "#BEBEBB", "tee": "#A0E5B8", "green": "#BCE5A4", "bunker": "#E5E5AA", "water": "#0000C0"}
 ORDER = list(COLOURS)  # bottom to top: V4 wants Bunker and Lake above everything else
-LABEL = {"path": "concrete", "water": "lake"}
+LABEL = {"path": "concrete", "water": "lake"}  # the paths are gravel (Tony, 2026-12-30): Concrete is only the OPCD colour, the build track gives it a gravel material
 ROUND = {"bunker": 0.5, "water": 1.0}  # corner radius in metres. These two get an 18 cm inset, which fails on sharp corners
 EDGE = 20  # metres kept clear inside the square's edge
 GAP = 0.6  # two surfaces closer than this are joined, the lower one running under the upper
 ROUGH = 25  # metres of rough around everything in play. A choice, not a survey: no rough line shows in the photos
-LEFT_OUT = {"bridge": "a built object, added in Unity", "ditch": "wet or dry is not known", "gravel lane and cart tracks": "not paved"}
+LEFT_OUT = {"bridge": "a built object, added in Unity", "ditch": "wet or dry is not known", "cart tracks": "worn grass, not built paths"}
 
 
 def load(name):
@@ -142,7 +142,7 @@ def layers(size, holes=None):
     got = {k: [] for k in ORDER}
     for p, g in shapes():
         k = p["surface"]
-        if k not in got or p["name"] == "gravel lane" or p["name"].startswith("cart track"):
+        if k not in got or p["name"].startswith("cart track"):
             continue
         if holes and not (p["hole"] in holes or p["name"] == "canal"):
             continue
