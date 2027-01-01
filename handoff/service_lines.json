@@ -1,0 +1,527 @@
+{
+ "crs": "EPSG:26910 metres, heights NAVD88 metres",
+ "note": "points is how many raw lidar points the wire was fitted to; 0 means it was only seen in the next span",
+ "poles": {
+  "field": {
+   "e": 680293.25,
+   "n": 5210154.2,
+   "ground": 486.55,
+   "top_m": 10.55,
+   "hidden_in_trees": false
+  },
+  "by_8_tees": {
+   "e": 680356.1,
+   "n": 5210215.5,
+   "ground": 485.84,
+   "top_m": 10.59,
+   "hidden_in_trees": false
+  },
+  "by_7_green": {
+   "e": 680448.0,
+   "n": 5210265.0,
+   "ground": 484.2,
+   "top_m": 10.2,
+   "hidden_in_trees": true
+  },
+  "canal_trees": {
+   "e": 680316.2,
+   "n": 5210273.9,
+   "ground": 487.18,
+   "top_m": 10.38,
+   "hidden_in_trees": true
+  },
+  "canal_gate": {
+   "e": 680263.8,
+   "n": 5210368.2,
+   "ground": 486.88,
+   "top_m": 10.31,
+   "hidden_in_trees": false
+  },
+  "farm": {
+   "e": 680206.5,
+   "n": 5210470.7,
+   "ground": 487.12,
+   "top_m": 9.97,
+   "hidden_in_trees": false
+  },
+  "lane_south": {
+   "e": 680567.2,
+   "n": 5209833.2,
+   "ground": 486.54,
+   "top_m": 10.27,
+   "hidden_in_trees": false
+  },
+  "lane_middle": {
+   "e": 680564.8,
+   "n": 5209948.7,
+   "ground": 485.06,
+   "top_m": 10.52,
+   "hidden_in_trees": false
+  },
+  "lane_north": {
+   "e": 680563.0,
+   "n": 5210055.7,
+   "ground": 484.39,
+   "top_m": 10.17,
+   "hidden_in_trees": false
+  },
+  "lane_canal": {
+   "e": 680641.0,
+   "n": 5209765.0,
+   "ground": 486.81,
+   "top_m": 9.34,
+   "hidden_in_trees": true
+  },
+  "car_park": {
+   "e": 680232.9,
+   "n": 5209992.8,
+   "ground": 494.17,
+   "top_m": 10.62,
+   "hidden_in_trees": false
+  }
+ },
+ "wires": [
+  {
+   "from": "highway_03",
+   "to": "field",
+   "wire": "right",
+   "start": [
+    680163.19,
+    5210025.4,
+    508.82
+   ],
+   "end": [
+    680294.23,
+    5210153.2,
+    496.76
+   ],
+   "sag_m": 5.97,
+   "points": 84
+  },
+  {
+   "from": "highway_03",
+   "to": "field",
+   "wire": "middle",
+   "start": [
+    680162.63,
+    5210025.98,
+    508.78
+   ],
+   "end": [
+    680293.73,
+    5210153.71,
+    496.75
+   ],
+   "sag_m": 6.18,
+   "points": 29
+  },
+  {
+   "from": "highway_03",
+   "to": "field",
+   "wire": "left",
+   "start": [
+    680161.45,
+    5210027.19,
+    508.58
+   ],
+   "end": [
+    680292.47,
+    5210155.0,
+    496.88
+   ],
+   "sag_m": 5.73,
+   "points": 31
+  },
+  {
+   "from": "highway_03",
+   "to": "field",
+   "wire": "telephone",
+   "start": [
+    680162.15,
+    5210026.47,
+    509.57
+   ],
+   "end": [
+    680292.92,
+    5210154.54,
+    496.9
+   ],
+   "sag_m": 9.0,
+   "points": 44
+  },
+  {
+   "from": "field",
+   "to": "by_8_tees",
+   "wire": "right",
+   "start": [
+    680294.23,
+    5210153.2,
+    496.76
+   ],
+   "end": [
+    680356.77,
+    5210214.58,
+    496.23
+   ],
+   "sag_m": 0.92,
+   "points": 10
+  },
+  {
+   "from": "field",
+   "to": "by_8_tees",
+   "wire": "middle",
+   "start": [
+    680293.73,
+    5210153.71,
+    496.75
+   ],
+   "end": [
+    680356.4,
+    5210215.08,
+    496.21
+   ],
+   "sag_m": 1.34,
+   "points": 23
+  },
+  {
+   "from": "field",
+   "to": "by_8_tees",
+   "wire": "left",
+   "start": [
+    680292.47,
+    5210155.0,
+    496.88
+   ],
+   "end": [
+    680355.48,
+    5210216.65,
+    495.98
+   ],
+   "sag_m": 1.2,
+   "points": 0
+  },
+  {
+   "from": "field",
+   "to": "by_8_tees",
+   "wire": "telephone",
+   "start": [
+    680292.92,
+    5210154.54,
+    496.9
+   ],
+   "end": [
+    680356.03,
+    5210215.58,
+    493.56
+   ],
+   "sag_m": 1.95,
+   "points": 14
+  },
+  {
+   "from": "by_8_tees",
+   "to": "by_7_green",
+   "wire": "right",
+   "start": [
+    680356.77,
+    5210214.58,
+    496.23
+   ],
+   "end": [
+    680448.96,
+    5210263.21,
+    494.02
+   ],
+   "sag_m": 1.7,
+   "points": 29
+  },
+  {
+   "from": "by_8_tees",
+   "to": "by_7_green",
+   "wire": "middle",
+   "start": [
+    680356.4,
+    5210215.08,
+    496.21
+   ],
+   "end": [
+    680448.34,
+    5210264.37,
+    494.2
+   ],
+   "sag_m": 2.34,
+   "points": 23
+  },
+  {
+   "from": "by_8_tees",
+   "to": "by_7_green",
+   "wire": "left",
+   "start": [
+    680355.48,
+    5210216.65,
+    495.98
+   ],
+   "end": [
+    680447.73,
+    5210265.49,
+    494.14
+   ],
+   "sag_m": 1.67,
+   "points": 13
+  },
+  {
+   "from": "by_8_tees",
+   "to": "by_7_green",
+   "wire": "telephone",
+   "start": [
+    680356.03,
+    5210215.58,
+    493.56
+   ],
+   "end": [
+    680448.22,
+    5210264.6,
+    491.08
+   ],
+   "sag_m": 2.48,
+   "points": 39
+  },
+  {
+   "from": "by_8_tees",
+   "to": "canal_trees",
+   "wire": "north_right",
+   "start": [
+    680357.15,
+    5210216.22,
+    495.37
+   ],
+   "end": [
+    680316.91,
+    5210274.34,
+    497.37
+   ],
+   "sag_m": 0.78,
+   "points": 26
+  },
+  {
+   "from": "by_8_tees",
+   "to": "canal_trees",
+   "wire": "north_left",
+   "start": [
+    680355.02,
+    5210214.76,
+    495.24
+   ],
+   "end": [
+    680314.8,
+    5210273.03,
+    497.29
+   ],
+   "sag_m": 0.74,
+   "points": 20
+  },
+  {
+   "from": "canal_trees",
+   "to": "canal_gate",
+   "wire": "north_right",
+   "start": [
+    680316.91,
+    5210274.34,
+    497.37
+   ],
+   "end": [
+    680264.9,
+    5210368.81,
+    496.98
+   ],
+   "sag_m": 1.85,
+   "points": 22
+  },
+  {
+   "from": "canal_trees",
+   "to": "canal_gate",
+   "wire": "north_left",
+   "start": [
+    680314.8,
+    5210273.03,
+    497.29
+   ],
+   "end": [
+    680262.71,
+    5210367.59,
+    496.98
+   ],
+   "sag_m": 1.82,
+   "points": 22
+  },
+  {
+   "from": "canal_gate",
+   "to": "farm",
+   "wire": "north_right",
+   "start": [
+    680264.9,
+    5210368.81,
+    496.98
+   ],
+   "end": [
+    680207.8,
+    5210471.42,
+    496.89
+   ],
+   "sag_m": 3.14,
+   "points": 23
+  },
+  {
+   "from": "canal_gate",
+   "to": "farm",
+   "wire": "north_left",
+   "start": [
+    680262.71,
+    5210367.59,
+    496.98
+   ],
+   "end": [
+    680205.53,
+    5210470.16,
+    496.8
+   ],
+   "sag_m": 3.06,
+   "points": 27
+  },
+  {
+   "from": "lane_south",
+   "to": "lane_middle",
+   "wire": "right",
+   "start": [
+    680568.07,
+    5209833.22,
+    496.6
+   ],
+   "end": [
+    680566.19,
+    5209948.73,
+    495.32
+   ],
+   "sag_m": 3.97,
+   "points": 23
+  },
+  {
+   "from": "lane_south",
+   "to": "lane_middle",
+   "wire": "left",
+   "start": [
+    680565.75,
+    5209833.17,
+    496.35
+   ],
+   "end": [
+    680563.58,
+    5209948.68,
+    495.38
+   ],
+   "sag_m": 3.99,
+   "points": 25
+  },
+  {
+   "from": "lane_middle",
+   "to": "lane_north",
+   "wire": "right",
+   "start": [
+    680566.19,
+    5209948.73,
+    495.32
+   ],
+   "end": [
+    680564.05,
+    5210055.72,
+    494.1
+   ],
+   "sag_m": 2.0,
+   "points": 0
+  },
+  {
+   "from": "lane_middle",
+   "to": "lane_north",
+   "wire": "left",
+   "start": [
+    680563.58,
+    5209948.68,
+    495.38
+   ],
+   "end": [
+    680561.58,
+    5210055.68,
+    494.37
+   ],
+   "sag_m": 2.04,
+   "points": 8
+  },
+  {
+   "from": "lane_south",
+   "to": "lane_canal",
+   "wire": "canal_right",
+   "start": [
+    680566.16,
+    5209832.08,
+    496.43
+   ],
+   "end": [
+    680640.57,
+    5209764.54,
+    495.95
+   ],
+   "sag_m": 1.9,
+   "points": 59
+  },
+  {
+   "from": "lane_south",
+   "to": "lane_canal",
+   "wire": "canal_left",
+   "start": [
+    680567.86,
+    5209833.92,
+    496.49
+   ],
+   "end": [
+    680642.22,
+    5209766.32,
+    495.83
+   ],
+   "sag_m": 1.96,
+   "points": 41
+  },
+  {
+   "from": "highway_04",
+   "to": "car_park",
+   "wire": "drop",
+   "start": [
+    680222.79,
+    5209978.73,
+    503.64
+   ],
+   "end": [
+    680233.14,
+    5209992.76,
+    504.59
+   ],
+   "sag_m": 1.61,
+   "points": 8
+  },
+  {
+   "from": "car_park",
+   "to": "clubhouse_wall",
+   "wire": "drop",
+   "start": [
+    680233.14,
+    5209992.76,
+    504.59
+   ],
+   "end": [
+    680232.47,
+    5210020.0,
+    499.94
+   ],
+   "sag_m": 2.33,
+   "points": 15
+  }
+ ]
+}
