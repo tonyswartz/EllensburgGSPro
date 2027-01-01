@@ -82,6 +82,7 @@ The hole 4 back tees and the 7 white tee were cleared or rebuilt after the 2019 
 - A few rows say "may be a pole or post".
 - `handoff/surroundings.json` has 76 measured buildings with roof outlines, and the clubhouse drawn by hand from the lidar roof and the photo. The first file had the clubhouse at a wrong angle. It is dug in: the flat roof is at 493.0 m, about 0.5 m above the car park and 3 m above the ground on the course side. Outlines have rounded corners because they come from a 0.5 m grid. Seven more buildings are traced from the photo, six of them built after the lidar.
 - It also has the wires beside Thorp Highway, 12 single power poles, both bridge decks, one rail fence traced by eye from the photo, and the spots for the old golf carts Tony asked for. Carts are parked in the clubhouse lot in every photo from 2017 to 2023. Tony marked the hole 7 cart spot on the photo.
+- `handoff/service_lines.json` has the branch power lines inside the course, measured from the raw 2019 lidar (`tools/service_lines.py`): 11 poles, 26 wires with sag, and how many points each wire was fitted to. Two wires had no points of their own and were carried on from the next span; they are marked 0. OpenStreetMap has no power lines here. Google Earth and Street View were only looked at, to see that the line still stands. Nothing was traced from them.
 - Not done: other fences, nets, tee signs, the out-of-bounds line, and the hills beyond the square. No nets show in the lidar or photos.
 
 ## Terrain package

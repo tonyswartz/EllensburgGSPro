@@ -285,7 +285,7 @@ def main():
         b = buildings(survey, ground, tmp)
     src = json.load(open(os.path.join(ROOT, "handoff", "surroundings.json")))
     at = lambda e, n: round(float(ground(e, n)), 2)
-    # The highway poles are measured above, so only the others are listed here. No wires show in the lidar between these.
+    # The highway poles are measured above, so only the others are listed here. Their wires are measured in tools/service_lines.py.
     others = [{"e": e, "n": n, "ground": at(e, n), "top_m": h} for e, n, h in src["poles"] if min(np.hypot(e - q["e"], n - q["n"]) for q in line["poles"]) > 3]
     posts = []
     for a, c in zip(src["fences"][0]["line"], src["fences"][0]["line"][1:]):

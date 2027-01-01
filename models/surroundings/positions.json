@@ -427,7 +427,7 @@
    }
   },
   "power_line.fbx": {
-   "triangles": 7932,
+   "triangles": 11904,
    "objects": {
     "highway_pole_01": [
      177.24,
@@ -554,35 +554,115 @@
      27.37,
      -0.34
     ],
-    "pole_01_233_-7": [
-     354.79,
-     36.46,
-     441.49
-    ],
-    "pole_02_263_368": [
-     384.89,
-     29.21,
-     816.99
-    ],
-    "pole_03_293_154": [
-     414.99,
+    "branch_pole_field": [
+     414.94,
      28.89,
-     602.49
+     602.69
     ],
-    "pole_04_356_216": [
+    "branch_pole_by_8_tees": [
      477.79,
      28.18,
      663.99
     ],
-    "pole_05_565_-51": [
+    "branch_pole_by_7_green_place_estimated": [
+     569.69,
+     26.54,
+     713.49
+    ],
+    "branch_pole_canal_trees_place_estimated": [
+     437.89,
+     29.52,
+     722.39
+    ],
+    "branch_pole_canal_gate": [
+     385.49,
+     29.22,
+     816.69
+    ],
+    "branch_pole_farm": [
+     328.19,
+     29.46,
+     919.19
+    ],
+    "branch_pole_lane_south": [
+     688.89,
+     28.88,
+     281.69
+    ],
+    "branch_pole_lane_middle": [
      686.49,
      27.4,
      397.19
     ],
-    "pole_06_567_-167": [
-     688.49,
-     28.9,
-     281.69
+    "branch_pole_lane_north": [
+     684.69,
+     26.73,
+     504.19
+    ],
+    "branch_pole_lane_canal_place_estimated": [
+     762.69,
+     29.15,
+     213.49
+    ],
+    "branch_pole_car_park": [
+     354.59,
+     36.51,
+     441.29
+    ],
+    "branch_wires_highway_03_to_field": [
+     350.4,
+     45.13,
+     537.79
+    ],
+    "branch_wires_field_to_by_8_tees": [
+     447.19,
+     38.83,
+     632.38
+    ],
+    "branch_wires_by_8_tees_to_by_7_green": [
+     524.55,
+     37.46,
+     687.39
+    ],
+    "branch_wires_by_8_tees_to_canal_trees": [
+     458.72,
+     38.71,
+     693.77
+    ],
+    "branch_wires_canal_trees_to_canal_gate": [
+     412.6,
+     39.51,
+     770.07
+    ],
+    "branch_wires_canal_gate_to_farm": [
+     358.04,
+     39.27,
+     868.6
+    ],
+    "branch_wires_lane_south_to_lane_middle": [
+     688.82,
+     38.3,
+     339.46
+    ],
+    "branch_wires_lane_middle_to_lane_north": [
+     686.81,
+     37.05,
+     450.71
+    ],
+    "branch_wires_lane_south_to_lane_canal": [
+     725.05,
+     38.53,
+     246.8
+    ],
+    "branch_wires_highway_04_to_car_park": [
+     349.65,
+     46.45,
+     434.23
+    ],
+    "branch_wires_car_park_to_clubhouse_wall": [
+     354.49,
+     44.6,
+     454.87
     ],
     "pole_07_776_-291": [
      897.69,

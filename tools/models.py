@@ -4,7 +4,7 @@
 
 Reads handoff/model_data.json (tools/model_data.py), handoff/surroundings.json and shapes/. Writes models/surroundings/.
 In Unity 0,0,0 is the south-west corner of the 1,400 m square, +X is east, +Z is north, and --zero is the NAVD88 height of Y = 0 (the default is the build track's fitted scene, issue 2, 2026-12-31).
-Measured: positions, footprints, roof shapes and heights, poles and wires along the highway, bridge decks and their low side rails.
+Measured: positions, footprints, roof shapes and heights, poles and wires, bridge decks and their low side rails.
 Guessed: wall colours and boards, windows, doors, porches, garages, crossarms on the other poles, fence height, and everything named *_height_guessed.
 """
 import argparse
@@ -668,8 +668,46 @@ def main():
             pts = [w[i].lerp(w[i + 1], t) - UP * 4 * g * t * (1 - t) for t in np.linspace(0, 1, 13)]
             s.tube(pts, [.02 if k == "telephone" else .012] * 13, 4, mats["wire"], cap=False)
         groups["power_line"].append(s.build())
+    # The branch lines: one crossarm for each direction the wires leave a pole, wires measured one by one.
+    branch = json.load(open(os.path.join(ROOT, "handoff", "service_lines.json")))
+    for name, q in branch["poles"].items():
+        p = local(q["e"], q["n"], q["ground"], zero)
+        arms = []
+        for w in branch["wires"]:
+            for end, other in (("start", "end"), ("end", "start")):
+                if w["from" if end == "start" else "to"] != name:
+                    continue
+                c, along = local(*w[end], zero), local(*w[other], zero) - local(*w[end], zero)
+                x = Vector((-along.y, along.x, 0)).normalized()
+                for a in arms:
+                    if abs(a[0].dot(x)) > .9 and abs(a[2] - c.z) < .6:
+                        a[1].append(c)
+                        break
+                else:
+                    arms.append((x, [c], c.z))
+        s = Shape("branch_pole_" + name + ("_place_estimated" if q["hidden_in_trees"] else ""), p)
+        pole(s, p, q["top_m"], Vector((1, 0, 0)), mats, [])
+        for x, ends, _ in arms:
+            t = [(c - p).dot(x) for c in ends]
+            z = sum(c.z for c in ends) / len(ends) - .2
+            lo, hi = min(t + [0]) - .12, max(t + [0]) + .12
+            if hi - lo > .5:
+                s.box(Vector((p.x, p.y, z)) + x * (lo + hi) / 2, x * (hi - lo) / 2, UP * .06, x.cross(UP) * -.05, mats["pole_wood"])
+            for c in ends:
+                s.tube([c - UP * .2, c - UP * .02], [.05, .035], 6, mats["insulator"])
+        groups["power_line"].append(s.build())
+    for a, b in dict.fromkeys((w["from"], w["to"]) for w in branch["wires"]):
+        mine = [w for w in branch["wires"] if (w["from"], w["to"]) == (a, b)]
+        s = Shape(f"branch_wires_{a}_to_{b}", (local(*mine[0]["start"], zero) + local(*mine[0]["end"], zero)) / 2)
+        for w in mine:
+            c, d = local(*w["start"], zero), local(*w["end"], zero)
+            s.tube([c.lerp(d, t) - UP * 4 * w["sag_m"] * t * (1 - t) for t in np.linspace(0, 1, 17)], [.02 if w["wire"] in ("telephone", "drop") else .012] * 17, 4, mats["wire"], cap=False)
+        groups["power_line"].append(s.build())
+    wired = [local(q["e"], q["n"], q["ground"], zero) for q in branch["poles"].values()]
     O = [local(q["e"], q["n"], q["ground"], zero) for q in data["other_poles"]]
     for i, (p, q) in enumerate(zip(O, data["other_poles"])):
+        if min((p - w).length for w in wired) < 3:
+            continue
         d = min((o - p for o in O if o is not p), key=lambda t: t.length)
         x = Vector((-d.y, d.x, 0)).normalized()
         s = Shape(f"pole_{i + 1:02d}_{q['e'] - 680000:.0f}_{q['n'] - 5210000:.0f}", p)

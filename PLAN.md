@@ -38,6 +38,7 @@ Green fairways and greens, some worn and dry spots, nothing manicured like a res
 | `course_data/tees.json`, `course_data/pins.json` | Survey | Positions in EPSG:26910 metres. `tools/shapes.py check` lists distances against the card |
 | `handoff/trees.csv` | Survey | Position, height, crown width, species and how sure we are |
 | `handoff/surroundings.json` | Survey | Buildings, bridge decks, power line |
+| `handoff/service_lines.json` | Survey | The power wires that cross in front of the 8 and 17 tees, and the other branch lines. See [models/SURROUNDINGS.md](models/SURROUNDINGS.md#wires-across-the-course) |
 | `handoff/ground_8_9.zip` | Survey | One seamless 0.25 m ground grid for holes 8 and 9. Use it in place of the 1 m terrain there, so bunkers keep their depth |
 | `handoff/ground_course.zip` | Survey | The same grid for all nine holes. Inside the 8 and 9 patch it is identical, apart from that patch's outer 6 m, where the old one fades out |
 | `handoff/water_bed.zip`, `handoff/water_levels.csv` | Survey | Ground under the water and the July water heights. See [models/WATER.md](models/WATER.md) |

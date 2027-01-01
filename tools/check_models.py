@@ -73,6 +73,16 @@ def main():
     for i, q in enumerate(data["power_line"]["poles"]):
         at, v = seen[f"highway_pole_{i + 1:02d}"]
         assert np.abs(at - (q["e"] - w, q["ground"] - z0, q["n"] - s)).max() < .02
+    branch = json.load(open(os.path.join(ROOT, "handoff", "service_lines.json")))
+    for name, q in branch["poles"].items():
+        at, v = seen[f"branch_pole_{name}" + ("_place_estimated" if q["hidden_in_trees"] else "")]
+        assert np.abs(at - (q["e"] - w, q["ground"] - z0, q["n"] - s)).max() < .02, name
+    for q in branch["wires"]:
+        v = seen[f"branch_wires_{q['from']}_to_{q['to']}"][1]
+        for end in ("start", "end"):
+            e, n, z = q[end]
+            assert np.linalg.norm(v - (e - w, z - z0, n - s), axis=1).min() < .05, (q["from"], q["to"], q["wire"])
+    print(f"{len(branch['poles'])} branch poles and {len(branch['wires'])} wires at the measured spots")
     for name, h in (("canal_bridge_by_green_1", 486.78), ("canal_bridge_by_9", 487.0)):
         top = seen[name + "_deck"][1][:, 1].max()
         assert abs(top + z0 - h) < .001
